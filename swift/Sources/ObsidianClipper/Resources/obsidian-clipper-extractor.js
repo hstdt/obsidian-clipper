@@ -1948,17 +1948,20 @@ ${null === (a2 = l2.textContent) || void 0 === a2 ? void 0 : a2.trim()}`, u2 = n
             const i2 = r3.createElement("figure");
             for (const e4 of t3) i2.appendChild(e4.cloneNode(true));
             const s2 = r3.createElement("figcaption"), a2 = (function(t4) {
-              const e4 = [], r4 = /* @__PURE__ */ new Set(), i3 = (t5) => {
+              const e4 = [], r4 = /* @__PURE__ */ new Set();
+              let i3 = false;
+              const s3 = (t5) => {
                 var o2;
                 if ((0, n2.isTextNode)(t5)) {
                   const n3 = (null === (o2 = t5.textContent) || void 0 === o2 ? void 0 : o2.trim()) || "";
-                  n3 && !r4.has(n3) && (e4.push(n3), r4.add(n3));
+                  r4.has(n3) ? i3 = true : n3 && (e4.push(n3), n3.length >= 10 && r4.add(n3));
                 } else if ((0, n2.isElement)(t5)) {
                   const e5 = t5.childNodes;
-                  for (let t6 = 0; t6 < e5.length; t6++) i3(e5[t6]);
+                  for (let t6 = 0; t6 < e5.length; t6++) s3(e5[t6]);
                 }
-              }, s3 = t4.childNodes;
-              for (let t5 = 0; t5 < s3.length; t5++) i3(s3[t5]);
+              }, a3 = t4.childNodes;
+              for (let t5 = 0; t5 < a3.length; t5++) s3(a3[t5]);
+              if (!i3 && !t4.querySelector("img, picture, video, figure")) return (0, o.serializeHTML)(t4).trim();
               if (e4.length > 0) return e4.join(" ");
               return (0, o.serializeHTML)(t4);
             })(e3);
@@ -7908,7 +7911,7 @@ ${l.join("\n")}`);
                       const o5 = r6[n3], i3 = r6[n3 + 1];
                       if ((0, c.isElement)(o5) || (0, c.isElement)(i3)) {
                         if (D(o5) || D(i3)) continue;
-                        const r7 = i3.textContent || "", n4 = o5.textContent || "", s5 = M(i3), a4 = r7.match(/^[,.!?:;)\]\u201d\u2019\u2014\u2013]/), l4 = n4.match(/[,.!?:;(\[\u201c\u2018\u2014\u2013]\s*$/), u3 = (0, c.isTextNode)(o5) && (o5.textContent || "").endsWith(" ") || (0, c.isTextNode)(i3) && (i3.textContent || "").startsWith(" ");
+                        const r7 = i3.textContent || "", n4 = o5.textContent || "", s5 = M(i3), a4 = r7.match(/^[,.!?:;)\]\u201d\u2019'\u2014\u2013]/), l4 = n4.match(/[,.!?:;(\[\u201c\u2018'\u2014\u2013]\s*$/), u3 = (0, c.isTextNode)(o5) && (o5.textContent || "").endsWith(" ") || (0, c.isTextNode)(i3) && (i3.textContent || "").startsWith(" ");
                         if (!(s5 || a4 || l4 || u3)) {
                           const r8 = e4.createTextNode(" ");
                           t5.insertBefore(r8, i3);
@@ -8566,7 +8569,7 @@ ${a.join("\n")}
             return c.indexOf(t3) > -1;
           }, e2.MIME_TYPE = l, e2.NAMESPACE = u;
         }, 5752(t2, e2, r2) {
-          var n2 = r2(4582), o = r2(4722), i = r2(2983), a = r2(6559), s = r2(4466), l = o.DOMImplementation, c = n2.hasDefaultHTMLNamespace, u = n2.isHTMLMimeType, d = n2.isValidMimeType, h = n2.MIME_TYPE, m = n2.NAMESPACE, p = i.ParseError, f = s.XMLReader;
+          var n2 = r2(4582), o = r2(4722), i = r2(2983), a = r2(6559), s = r2(4466), l = o.DOMImplementation, c = n2.hasDefaultHTMLNamespace, u = n2.isHTMLMimeType, d = n2.isValidMimeType, m = n2.MIME_TYPE, h = n2.NAMESPACE, p = i.ParseError, f = s.XMLReader;
           function g(t3) {
             return t3.replace(/\r[\n\u0085]/g, "\n").replace(/[\r\u0085\u2028\u2029]/g, "\n");
           }
@@ -8576,7 +8579,7 @@ ${a.join("\n")}
           }
           function b(t3) {
             var e3 = t3 || {};
-            this.mimeType = e3.mimeType || h.XML_APPLICATION, this.defaultNamespace = e3.defaultNamespace || null, this.cdata = false, this.currentElement = void 0, this.doc = void 0, this.locator = void 0, this.onError = e3.onError;
+            this.mimeType = e3.mimeType || m.XML_APPLICATION, this.defaultNamespace = e3.defaultNamespace || null, this.cdata = false, this.currentElement = void 0, this.doc = void 0, this.locator = void 0, this.onError = e3.onError;
           }
           function v(t3, e3) {
             e3.lineNumber = t3.lineNumber, e3.columnNumber = t3.columnNumber;
@@ -8590,7 +8593,7 @@ ${a.join("\n")}
           x.prototype.parseFromString = function(t3, e3) {
             if (!d(e3)) throw new TypeError('DOMParser.parseFromString: the provided mimeType "' + e3 + '" is not valid.');
             var r3 = this.assign(/* @__PURE__ */ Object.create(null), this.xmlns), o2 = a.XML_ENTITIES, i2 = r3[""] || null;
-            c(e3) ? (o2 = a.HTML_ENTITIES, i2 = m.HTML) : e3 === h.XML_SVG_IMAGE && (i2 = m.SVG), r3[""] = i2, r3.xml = r3.xml || m.XML;
+            c(e3) ? (o2 = a.HTML_ENTITIES, i2 = h.HTML) : e3 === m.XML_SVG_IMAGE && (i2 = h.SVG), r3[""] = i2, r3.xml = r3.xml || h.XML;
             var s2 = new this.domHandler({ mimeType: e3, defaultNamespace: i2, onError: this.onError }), l2 = this.locator ? {} : void 0;
             this.locator && s2.setDocumentLocator(l2);
             var u2 = new f();
@@ -8664,9 +8667,9 @@ ${a.join("\n")}
             throw "onWarningStopParsing";
           };
         }, 4722(t2, e2, r2) {
-          var n2 = r2(4582), o = n2.find, i = n2.hasDefaultHTMLNamespace, a = n2.hasOwn, s = n2.isHTMLMimeType, l = n2.isHTMLRawTextElement, c = n2.isHTMLVoidElement, u = n2.MIME_TYPE, d = n2.NAMESPACE, h = /* @__PURE__ */ Symbol(), m = r2(2983), p = m.DOMException, f = m.DOMExceptionName, g = r2(2763);
+          var n2 = r2(4582), o = n2.find, i = n2.hasDefaultHTMLNamespace, a = n2.hasOwn, s = n2.isHTMLMimeType, l = n2.isHTMLRawTextElement, c = n2.isHTMLVoidElement, u = n2.MIME_TYPE, d = n2.NAMESPACE, m = /* @__PURE__ */ Symbol(), h = r2(2983), p = h.DOMException, f = h.DOMExceptionName, g = r2(2763);
           function x(t3) {
-            if (t3 !== h) throw new TypeError("Illegal constructor");
+            if (t3 !== m) throw new TypeError("Illegal constructor");
           }
           function b(t3) {
             return "" !== t3;
@@ -8886,7 +8889,7 @@ ${a.join("\n")}
               if (r3 && n3.indexOf(s2) < n3.indexOf(r3)) throw new p(p.HIERARCHY_REQUEST_ERR, "Doctype can only be inserted before an element");
             }
           }
-          function ht(t3, e3, r3, n3) {
+          function mt(t3, e3, r3, n3) {
             ct(t3, e3, r3), t3.nodeType === Y.DOCUMENT_NODE && (n3 || ut)(t3, e3, r3);
             var o2 = e3.parentNode;
             if (o2 && o2.removeChild(e3), e3.nodeType === R) {
@@ -8901,7 +8904,7 @@ ${a.join("\n")}
             } while (i2 !== a2 && (i2 = i2.nextSibling));
             return rt(t3.ownerDocument || t3, t3, e3), e3.nodeType == R && (e3.firstChild = e3.lastChild = null), e3;
           }
-          function mt(t3) {
+          function ht(t3) {
             x(t3), this._nsMap = /* @__PURE__ */ Object.create(null);
           }
           function pt(t3) {
@@ -8971,10 +8974,10 @@ ${a.join("\n")}
               }
               switch (t4.nodeType) {
                 case T:
-                  var h2 = t4.attributes, m2 = h2.length, x2 = t4.tagName, b2 = x2;
+                  var m2 = t4.attributes, h2 = m2.length, x2 = t4.tagName, b2 = x2;
                   if (!s2 && !t4.prefix && t4.namespaceURI) {
-                    for (var v2, y2 = 0; y2 < h2.length; y2++) if ("xmlns" === h2.item(y2).name) {
-                      v2 = h2.item(y2).value;
+                    for (var v2, y2 = 0; y2 < m2.length; y2++) if ("xmlns" === m2.item(y2).name) {
+                      v2 = m2.item(y2).value;
                       break;
                     }
                     if (!v2) for (var w2 = u2.length - 1; w2 >= 0; w2--) {
@@ -8993,12 +8996,12 @@ ${a.join("\n")}
                   }
                   if (i2 && !g.QName_exact.test(b2)) throw new p('The element name "' + b2 + '" is not a valid XML QName', f.InvalidStateError);
                   e3.push("<", b2);
-                  for (var A2 = u2.slice(), C2 = 0; C2 < m2; C2++) {
-                    "xmlns" == (S2 = h2.item(C2)).prefix ? A2.push({ prefix: S2.localName, namespace: S2.value }) : "xmlns" == S2.nodeName && A2.push({ prefix: "", namespace: S2.value });
+                  for (var A2 = u2.slice(), C2 = 0; C2 < h2; C2++) {
+                    "xmlns" == (S2 = m2.item(C2)).prefix ? A2.push({ prefix: S2.localName, namespace: S2.value }) : "xmlns" == S2.nodeName && A2.push({ prefix: "", namespace: S2.value });
                   }
-                  for (C2 = 0; C2 < m2; C2++) {
+                  for (C2 = 0; C2 < h2; C2++) {
                     var S2;
-                    if (_t(S2 = h2.item(C2), 0, A2)) {
+                    if (_t(S2 = m2.item(C2), 0, A2)) {
                       var L2 = S2.prefix || "", M2 = S2.namespaceURI;
                       Nt(e3, L2 ? "xmlns:" + L2 : "xmlns", M2, i2), A2.push({ prefix: L2, namespace: M2 });
                     }
@@ -9064,7 +9067,7 @@ ${a.join("\n")}
           function kt(t3, e3, r3) {
             var n3;
             return Q(e3, null, { enter: function(e4, o2) {
-              var i2 = new e4.constructor(h);
+              var i2 = new e4.constructor(m);
               for (var s2 in e4) if (a(e4, s2)) {
                 var l2 = e4[s2];
                 "object" != typeof l2 && l2 != i2[s2] && (i2[s2] = l2);
@@ -9073,9 +9076,9 @@ ${a.join("\n")}
               var c2 = r3;
               switch (i2.nodeType) {
                 case T:
-                  var u2 = e4.attributes, d2 = i2.attributes = new z(), m2 = u2.length;
+                  var u2 = e4.attributes, d2 = i2.attributes = new z(), h2 = u2.length;
                   d2._ownerElement = i2;
-                  for (var p2 = 0; p2 < m2; p2++) i2.setAttributeNode(kt(t3, u2.item(p2), true));
+                  for (var p2 = 0; p2 < h2; p2++) i2.setAttributeNode(kt(t3, u2.item(p2), true));
                   break;
                 case _:
                   c2 = true;
@@ -9153,7 +9156,7 @@ ${a.join("\n")}
           }, createDocument: function(t3, e3, r3) {
             var n3 = u.XML_APPLICATION;
             t3 === d.HTML ? n3 = u.XML_XHTML_APPLICATION : t3 === d.SVG && (n3 = u.XML_SVG_IMAGE);
-            var o2 = new tt(h, { contentType: n3 });
+            var o2 = new tt(m, { contentType: n3 });
             if (o2.implementation = this, o2.childNodes = new H(), o2.doctype = r3 || null, r3 && o2.appendChild(r3), e3) {
               var i2 = o2.createElementNS(t3, e3);
               o2.appendChild(i2);
@@ -9161,10 +9164,10 @@ ${a.join("\n")}
             return o2;
           }, createDocumentType: function(t3, e3, r3, n3) {
             w(t3);
-            var o2 = new vt(h);
+            var o2 = new vt(m);
             return o2.name = t3, o2.nodeName = t3, o2.publicId = e3 || "", o2.systemId = r3 || "", o2.internalSubset = n3 || "", o2.childNodes = new H(), o2;
           }, createHTMLDocument: function(t3) {
-            var e3 = new tt(h, { contentType: u.HTML });
+            var e3 = new tt(m, { contentType: u.HTML });
             if (e3.implementation = this, e3.childNodes = new H(), false !== t3) {
               e3.doctype = this.createDocumentType("html"), e3.doctype.ownerDocument = e3, e3.appendChild(e3.doctype);
               var r3 = e3.createElement("html");
@@ -9238,9 +9241,9 @@ ${a.join("\n")}
           }, isSameNode: function(t3) {
             return this === t3;
           }, insertBefore: function(t3, e3) {
-            return ht(this, t3, e3);
+            return mt(this, t3, e3);
           }, replaceChild: function(t3, e3) {
-            ht(this, t3, e3, dt), e3 && this.removeChild(e3);
+            mt(this, t3, e3, dt), e3 && this.removeChild(e3);
           }, removeChild: function(t3) {
             return nt(this, t3);
           }, appendChild: function(t3) {
@@ -9305,12 +9308,12 @@ ${a.join("\n")}
             }
             c2.reverse();
             var d2 = P(s2, c2);
-            for (var h2 in d2.childNodes) {
-              var m2 = d2.childNodes[h2];
-              if (m2 === r3) return B.DOCUMENT_POSITION_FOLLOWING;
-              if (m2 === e3) return B.DOCUMENT_POSITION_PRECEDING;
-              if (c2.indexOf(m2) >= 0) return B.DOCUMENT_POSITION_FOLLOWING;
-              if (s2.indexOf(m2) >= 0) return B.DOCUMENT_POSITION_PRECEDING;
+            for (var m2 in d2.childNodes) {
+              var h2 = d2.childNodes[m2];
+              if (h2 === r3) return B.DOCUMENT_POSITION_FOLLOWING;
+              if (h2 === e3) return B.DOCUMENT_POSITION_PRECEDING;
+              if (c2.indexOf(h2) >= 0) return B.DOCUMENT_POSITION_FOLLOWING;
+              if (s2.indexOf(h2) >= 0) return B.DOCUMENT_POSITION_PRECEDING;
             }
             return 0;
           } }, A(S, Y), A(S, Y.prototype), A(B, Y), A(B, Y.prototype), Q.STOP = /* @__PURE__ */ Symbol("walkDOM.STOP"), Q.ENTER = 0, Q.EXIT = 1, tt.prototype = { implementation: null, nodeName: "#document", nodeType: I, doctype: null, documentElement: null, _inc: 1, insertBefore: function(t3, e3) {
@@ -9321,12 +9324,12 @@ ${a.join("\n")}
               }
               return t3;
             }
-            return ht(this, t3, e3), t3.ownerDocument = this, null === this.documentElement && t3.nodeType === T && (this.documentElement = t3), t3;
+            return mt(this, t3, e3), t3.ownerDocument = this, null === this.documentElement && t3.nodeType === T && (this.documentElement = t3), t3;
           }, removeChild: function(t3) {
             var e3 = nt(this, t3);
             return e3 === this.documentElement && (this.documentElement = null), e3;
           }, replaceChild: function(t3, e3) {
-            ht(this, t3, e3, dt), t3.ownerDocument = this, e3 && this.removeChild(e3), it(t3) && (this.documentElement = t3);
+            mt(this, t3, e3, dt), t3.ownerDocument = this, e3 && this.removeChild(e3), it(t3) && (this.documentElement = t3);
           }, importNode: function(t3, e3) {
             return (function(t4, e4, r3) {
               var n3;
@@ -9341,42 +9344,42 @@ ${a.join("\n")}
               if (r3.nodeType == T && r3.getAttribute("id") == t3) return e3 = r3, true;
             })), e3;
           }, createElement: function(t3) {
-            var e3 = new mt(h);
+            var e3 = new ht(m);
             return e3.ownerDocument = this, "html" === this.type && (t3 = t3.toLowerCase()), i(this.contentType) && (e3.namespaceURI = d.HTML), e3.nodeName = t3, e3.tagName = t3, e3.localName = t3, e3.childNodes = new H(), (e3.attributes = new z())._ownerElement = e3, e3;
           }, createDocumentFragment: function() {
-            var t3 = new At(h);
+            var t3 = new At(m);
             return t3.ownerDocument = this, t3.childNodes = new H(), t3;
           }, createTextNode: function(t3) {
-            var e3 = new gt(h);
+            var e3 = new gt(m);
             return e3.ownerDocument = this, e3.childNodes = new H(), e3.appendData(t3), e3;
           }, createComment: function(t3) {
-            var e3 = new xt(h);
+            var e3 = new xt(m);
             return e3.ownerDocument = this, e3.childNodes = new H(), e3.appendData(t3), e3;
           }, createCDATASection: function(t3) {
             if (-1 !== t3.indexOf("]]>")) throw new p(p.INVALID_CHARACTER_ERR, 'data contains "]]>"');
-            var e3 = new bt(h);
+            var e3 = new bt(m);
             return e3.ownerDocument = this, e3.childNodes = new H(), e3.appendData(t3), e3;
           }, createProcessingInstruction: function(t3, e3) {
-            var r3 = new Ct(h);
+            var r3 = new Ct(m);
             return r3.ownerDocument = this, r3.childNodes = new H(), r3.nodeName = r3.target = t3, r3.nodeValue = r3.data = e3, r3;
           }, createAttribute: function(t3) {
             if (!g.QName_exact.test(t3)) throw new p(p.INVALID_CHARACTER_ERR, 'invalid character in name "' + t3 + '"');
             return "html" === this.type && (t3 = t3.toLowerCase()), this._createAttribute(t3);
           }, _createAttribute: function(t3) {
-            var e3 = new pt(h);
+            var e3 = new pt(m);
             return e3.ownerDocument = this, e3.childNodes = new H(), e3.name = t3, e3.nodeName = t3, e3.localName = t3, e3.specified = true, e3;
           }, createEntityReference: function(t3) {
             if (!g.Name_exact.test(t3)) throw new p(p.INVALID_CHARACTER_ERR, 'not a valid xml name "' + t3 + '"');
             if ("html" === this.type) throw new p("document is an html document", f.NotSupportedError);
-            var e3 = new Et(h);
+            var e3 = new Et(m);
             return e3.ownerDocument = this, e3.childNodes = new H(), e3.nodeName = t3, e3;
           }, createElementNS: function(t3, e3) {
-            var r3 = E(t3, e3), n3 = new mt(h), o2 = n3.attributes = new z();
+            var r3 = E(t3, e3), n3 = new ht(m), o2 = n3.attributes = new z();
             return n3.childNodes = new H(), n3.ownerDocument = this, n3.nodeName = e3, n3.tagName = e3, n3.namespaceURI = r3[0], n3.prefix = r3[1], n3.localName = r3[2], o2._ownerElement = n3, n3;
           }, createAttributeNS: function(t3, e3) {
-            var r3 = E(t3, e3), n3 = new pt(h);
+            var r3 = E(t3, e3), n3 = new pt(m);
             return n3.ownerDocument = this, n3.childNodes = new H(), n3.nodeName = e3, n3.name = e3, n3.specified = true, n3.namespaceURI = r3[0], n3.prefix = r3[1], n3.localName = r3[2], n3;
-          } }, C(tt, Y), mt.prototype = { nodeType: T, attributes: null, getQualifiedName: function() {
+          } }, C(tt, Y), ht.prototype = { nodeType: T, attributes: null, getQualifiedName: function() {
             return this.prefix ? this.prefix + ":" + this.localName : this.localName;
           }, _isInHTMLDocumentAndNamespace: function() {
             return "html" === this.ownerDocument.type && this.namespaceURI === d.HTML;
@@ -9451,7 +9454,7 @@ ${a.join("\n")}
                 o2 === r3 || o2.nodeType !== T || "*" !== t3 && o2.namespaceURI !== t3 || "*" !== e3 && o2.localName != e3 || n3.push(o2);
               })), n3;
             }));
-          } }, tt.prototype.getElementsByClassName = mt.prototype.getElementsByClassName, tt.prototype.getElementsByTagName = mt.prototype.getElementsByTagName, tt.prototype.getElementsByTagNameNS = mt.prototype.getElementsByTagNameNS, C(mt, Y), pt.prototype.nodeType = _, C(pt, Y), ft.prototype = { data: "", substringData: function(t3, e3) {
+          } }, tt.prototype.getElementsByClassName = ht.prototype.getElementsByClassName, tt.prototype.getElementsByTagName = ht.prototype.getElementsByTagName, tt.prototype.getElementsByTagNameNS = ht.prototype.getElementsByTagNameNS, C(ht, Y), pt.prototype.nodeType = _, C(pt, Y), ft.prototype = { data: "", substringData: function(t3, e3) {
             return this.data.substring(t3, t3 + e3);
           }, appendData: function(t3) {
             t3 = this.data + t3, this.nodeValue = this.data = t3, this.length = t3.length;
@@ -9498,7 +9501,7 @@ ${a.join("\n")}
               return this.data;
             }, set: function(t3) {
               this.data = t3;
-            }, enumerable: true, configurable: true }), Object.defineProperty(mt.prototype, "children", { get: function() {
+            }, enumerable: true, configurable: true }), Object.defineProperty(ht.prototype, "children", { get: function() {
               return new U(this, Dt);
             } }), Object.defineProperty(tt.prototype, "children", { get: function() {
               return new U(this, Dt);
@@ -9509,7 +9512,7 @@ ${a.join("\n")}
             });
           } catch (t3) {
           }
-          e2._updateLiveList = j, e2.Attr = pt, e2.CDATASection = bt, e2.CharacterData = ft, e2.Comment = xt, e2.Document = tt, e2.DocumentFragment = At, e2.DocumentType = vt, e2.DOMImplementation = J, e2.Element = mt, e2.Entity = wt, e2.EntityReference = Et, e2.LiveNodeList = U, e2.NamedNodeMap = z, e2.Node = Y, e2.NodeList = H, e2.Notation = yt, e2.Text = gt, e2.ProcessingInstruction = Ct, e2.walkDOM = Q, e2.XMLSerializer = St;
+          e2._updateLiveList = j, e2.Attr = pt, e2.CDATASection = bt, e2.CharacterData = ft, e2.Comment = xt, e2.Document = tt, e2.DocumentFragment = At, e2.DocumentType = vt, e2.DOMImplementation = J, e2.Element = ht, e2.Entity = wt, e2.EntityReference = Et, e2.LiveNodeList = U, e2.NamedNodeMap = z, e2.Node = Y, e2.NodeList = H, e2.Notation = yt, e2.Text = gt, e2.ProcessingInstruction = Ct, e2.walkDOM = Q, e2.XMLSerializer = St;
         }, 6559(t2, e2, r2) {
           var n2 = r2(4582).freeze;
           e2.XML_ENTITIES = n2({ amp: "&", apos: "'", gt: ">", lt: "<", quot: '"' }), e2.HTML_ENTITIES = n2({ Aacute: "\xC1", aacute: "\xE1", Abreve: "\u0102", abreve: "\u0103", ac: "\u223E", acd: "\u223F", acE: "\u223E\u0333", Acirc: "\xC2", acirc: "\xE2", acute: "\xB4", Acy: "\u0410", acy: "\u0430", AElig: "\xC6", aelig: "\xE6", af: "\u2061", Afr: "\u{1D504}", afr: "\u{1D51E}", Agrave: "\xC0", agrave: "\xE0", alefsym: "\u2135", aleph: "\u2135", Alpha: "\u0391", alpha: "\u03B1", Amacr: "\u0100", amacr: "\u0101", amalg: "\u2A3F", AMP: "&", amp: "&", And: "\u2A53", and: "\u2227", andand: "\u2A55", andd: "\u2A5C", andslope: "\u2A58", andv: "\u2A5A", ang: "\u2220", ange: "\u29A4", angle: "\u2220", angmsd: "\u2221", angmsdaa: "\u29A8", angmsdab: "\u29A9", angmsdac: "\u29AA", angmsdad: "\u29AB", angmsdae: "\u29AC", angmsdaf: "\u29AD", angmsdag: "\u29AE", angmsdah: "\u29AF", angrt: "\u221F", angrtvb: "\u22BE", angrtvbd: "\u299D", angsph: "\u2222", angst: "\xC5", angzarr: "\u237C", Aogon: "\u0104", aogon: "\u0105", Aopf: "\u{1D538}", aopf: "\u{1D552}", ap: "\u2248", apacir: "\u2A6F", apE: "\u2A70", ape: "\u224A", apid: "\u224B", apos: "'", ApplyFunction: "\u2061", approx: "\u2248", approxeq: "\u224A", Aring: "\xC5", aring: "\xE5", Ascr: "\u{1D49C}", ascr: "\u{1D4B6}", Assign: "\u2254", ast: "*", asymp: "\u2248", asympeq: "\u224D", Atilde: "\xC3", atilde: "\xE3", Auml: "\xC4", auml: "\xE4", awconint: "\u2233", awint: "\u2A11", backcong: "\u224C", backepsilon: "\u03F6", backprime: "\u2035", backsim: "\u223D", backsimeq: "\u22CD", Backslash: "\u2216", Barv: "\u2AE7", barvee: "\u22BD", Barwed: "\u2306", barwed: "\u2305", barwedge: "\u2305", bbrk: "\u23B5", bbrktbrk: "\u23B6", bcong: "\u224C", Bcy: "\u0411", bcy: "\u0431", bdquo: "\u201E", becaus: "\u2235", Because: "\u2235", because: "\u2235", bemptyv: "\u29B0", bepsi: "\u03F6", bernou: "\u212C", Bernoullis: "\u212C", Beta: "\u0392", beta: "\u03B2", beth: "\u2136", between: "\u226C", Bfr: "\u{1D505}", bfr: "\u{1D51F}", bigcap: "\u22C2", bigcirc: "\u25EF", bigcup: "\u22C3", bigodot: "\u2A00", bigoplus: "\u2A01", bigotimes: "\u2A02", bigsqcup: "\u2A06", bigstar: "\u2605", bigtriangledown: "\u25BD", bigtriangleup: "\u25B3", biguplus: "\u2A04", bigvee: "\u22C1", bigwedge: "\u22C0", bkarow: "\u290D", blacklozenge: "\u29EB", blacksquare: "\u25AA", blacktriangle: "\u25B4", blacktriangledown: "\u25BE", blacktriangleleft: "\u25C2", blacktriangleright: "\u25B8", blank: "\u2423", blk12: "\u2592", blk14: "\u2591", blk34: "\u2593", block: "\u2588", bne: "=\u20E5", bnequiv: "\u2261\u20E5", bNot: "\u2AED", bnot: "\u2310", Bopf: "\u{1D539}", bopf: "\u{1D553}", bot: "\u22A5", bottom: "\u22A5", bowtie: "\u22C8", boxbox: "\u29C9", boxDL: "\u2557", boxDl: "\u2556", boxdL: "\u2555", boxdl: "\u2510", boxDR: "\u2554", boxDr: "\u2553", boxdR: "\u2552", boxdr: "\u250C", boxH: "\u2550", boxh: "\u2500", boxHD: "\u2566", boxHd: "\u2564", boxhD: "\u2565", boxhd: "\u252C", boxHU: "\u2569", boxHu: "\u2567", boxhU: "\u2568", boxhu: "\u2534", boxminus: "\u229F", boxplus: "\u229E", boxtimes: "\u22A0", boxUL: "\u255D", boxUl: "\u255C", boxuL: "\u255B", boxul: "\u2518", boxUR: "\u255A", boxUr: "\u2559", boxuR: "\u2558", boxur: "\u2514", boxV: "\u2551", boxv: "\u2502", boxVH: "\u256C", boxVh: "\u256B", boxvH: "\u256A", boxvh: "\u253C", boxVL: "\u2563", boxVl: "\u2562", boxvL: "\u2561", boxvl: "\u2524", boxVR: "\u2560", boxVr: "\u255F", boxvR: "\u255E", boxvr: "\u251C", bprime: "\u2035", Breve: "\u02D8", breve: "\u02D8", brvbar: "\xA6", Bscr: "\u212C", bscr: "\u{1D4B7}", bsemi: "\u204F", bsim: "\u223D", bsime: "\u22CD", bsol: "\\", bsolb: "\u29C5", bsolhsub: "\u27C8", bull: "\u2022", bullet: "\u2022", bump: "\u224E", bumpE: "\u2AAE", bumpe: "\u224F", Bumpeq: "\u224E", bumpeq: "\u224F", Cacute: "\u0106", cacute: "\u0107", Cap: "\u22D2", cap: "\u2229", capand: "\u2A44", capbrcup: "\u2A49", capcap: "\u2A4B", capcup: "\u2A47", capdot: "\u2A40", CapitalDifferentialD: "\u2145", caps: "\u2229\uFE00", caret: "\u2041", caron: "\u02C7", Cayleys: "\u212D", ccaps: "\u2A4D", Ccaron: "\u010C", ccaron: "\u010D", Ccedil: "\xC7", ccedil: "\xE7", Ccirc: "\u0108", ccirc: "\u0109", Cconint: "\u2230", ccups: "\u2A4C", ccupssm: "\u2A50", Cdot: "\u010A", cdot: "\u010B", cedil: "\xB8", Cedilla: "\xB8", cemptyv: "\u29B2", cent: "\xA2", CenterDot: "\xB7", centerdot: "\xB7", Cfr: "\u212D", cfr: "\u{1D520}", CHcy: "\u0427", chcy: "\u0447", check: "\u2713", checkmark: "\u2713", Chi: "\u03A7", chi: "\u03C7", cir: "\u25CB", circ: "\u02C6", circeq: "\u2257", circlearrowleft: "\u21BA", circlearrowright: "\u21BB", circledast: "\u229B", circledcirc: "\u229A", circleddash: "\u229D", CircleDot: "\u2299", circledR: "\xAE", circledS: "\u24C8", CircleMinus: "\u2296", CirclePlus: "\u2295", CircleTimes: "\u2297", cirE: "\u29C3", cire: "\u2257", cirfnint: "\u2A10", cirmid: "\u2AEF", cirscir: "\u29C2", ClockwiseContourIntegral: "\u2232", CloseCurlyDoubleQuote: "\u201D", CloseCurlyQuote: "\u2019", clubs: "\u2663", clubsuit: "\u2663", Colon: "\u2237", colon: ":", Colone: "\u2A74", colone: "\u2254", coloneq: "\u2254", comma: ",", commat: "@", comp: "\u2201", compfn: "\u2218", complement: "\u2201", complexes: "\u2102", cong: "\u2245", congdot: "\u2A6D", Congruent: "\u2261", Conint: "\u222F", conint: "\u222E", ContourIntegral: "\u222E", Copf: "\u2102", copf: "\u{1D554}", coprod: "\u2210", Coproduct: "\u2210", COPY: "\xA9", copy: "\xA9", copysr: "\u2117", CounterClockwiseContourIntegral: "\u2233", crarr: "\u21B5", Cross: "\u2A2F", cross: "\u2717", Cscr: "\u{1D49E}", cscr: "\u{1D4B8}", csub: "\u2ACF", csube: "\u2AD1", csup: "\u2AD0", csupe: "\u2AD2", ctdot: "\u22EF", cudarrl: "\u2938", cudarrr: "\u2935", cuepr: "\u22DE", cuesc: "\u22DF", cularr: "\u21B6", cularrp: "\u293D", Cup: "\u22D3", cup: "\u222A", cupbrcap: "\u2A48", CupCap: "\u224D", cupcap: "\u2A46", cupcup: "\u2A4A", cupdot: "\u228D", cupor: "\u2A45", cups: "\u222A\uFE00", curarr: "\u21B7", curarrm: "\u293C", curlyeqprec: "\u22DE", curlyeqsucc: "\u22DF", curlyvee: "\u22CE", curlywedge: "\u22CF", curren: "\xA4", curvearrowleft: "\u21B6", curvearrowright: "\u21B7", cuvee: "\u22CE", cuwed: "\u22CF", cwconint: "\u2232", cwint: "\u2231", cylcty: "\u232D", Dagger: "\u2021", dagger: "\u2020", daleth: "\u2138", Darr: "\u21A1", dArr: "\u21D3", darr: "\u2193", dash: "\u2010", Dashv: "\u2AE4", dashv: "\u22A3", dbkarow: "\u290F", dblac: "\u02DD", Dcaron: "\u010E", dcaron: "\u010F", Dcy: "\u0414", dcy: "\u0434", DD: "\u2145", dd: "\u2146", ddagger: "\u2021", ddarr: "\u21CA", DDotrahd: "\u2911", ddotseq: "\u2A77", deg: "\xB0", Del: "\u2207", Delta: "\u0394", delta: "\u03B4", demptyv: "\u29B1", dfisht: "\u297F", Dfr: "\u{1D507}", dfr: "\u{1D521}", dHar: "\u2965", dharl: "\u21C3", dharr: "\u21C2", DiacriticalAcute: "\xB4", DiacriticalDot: "\u02D9", DiacriticalDoubleAcute: "\u02DD", DiacriticalGrave: "`", DiacriticalTilde: "\u02DC", diam: "\u22C4", Diamond: "\u22C4", diamond: "\u22C4", diamondsuit: "\u2666", diams: "\u2666", die: "\xA8", DifferentialD: "\u2146", digamma: "\u03DD", disin: "\u22F2", div: "\xF7", divide: "\xF7", divideontimes: "\u22C7", divonx: "\u22C7", DJcy: "\u0402", djcy: "\u0452", dlcorn: "\u231E", dlcrop: "\u230D", dollar: "$", Dopf: "\u{1D53B}", dopf: "\u{1D555}", Dot: "\xA8", dot: "\u02D9", DotDot: "\u20DC", doteq: "\u2250", doteqdot: "\u2251", DotEqual: "\u2250", dotminus: "\u2238", dotplus: "\u2214", dotsquare: "\u22A1", doublebarwedge: "\u2306", DoubleContourIntegral: "\u222F", DoubleDot: "\xA8", DoubleDownArrow: "\u21D3", DoubleLeftArrow: "\u21D0", DoubleLeftRightArrow: "\u21D4", DoubleLeftTee: "\u2AE4", DoubleLongLeftArrow: "\u27F8", DoubleLongLeftRightArrow: "\u27FA", DoubleLongRightArrow: "\u27F9", DoubleRightArrow: "\u21D2", DoubleRightTee: "\u22A8", DoubleUpArrow: "\u21D1", DoubleUpDownArrow: "\u21D5", DoubleVerticalBar: "\u2225", DownArrow: "\u2193", Downarrow: "\u21D3", downarrow: "\u2193", DownArrowBar: "\u2913", DownArrowUpArrow: "\u21F5", DownBreve: "\u0311", downdownarrows: "\u21CA", downharpoonleft: "\u21C3", downharpoonright: "\u21C2", DownLeftRightVector: "\u2950", DownLeftTeeVector: "\u295E", DownLeftVector: "\u21BD", DownLeftVectorBar: "\u2956", DownRightTeeVector: "\u295F", DownRightVector: "\u21C1", DownRightVectorBar: "\u2957", DownTee: "\u22A4", DownTeeArrow: "\u21A7", drbkarow: "\u2910", drcorn: "\u231F", drcrop: "\u230C", Dscr: "\u{1D49F}", dscr: "\u{1D4B9}", DScy: "\u0405", dscy: "\u0455", dsol: "\u29F6", Dstrok: "\u0110", dstrok: "\u0111", dtdot: "\u22F1", dtri: "\u25BF", dtrif: "\u25BE", duarr: "\u21F5", duhar: "\u296F", dwangle: "\u29A6", DZcy: "\u040F", dzcy: "\u045F", dzigrarr: "\u27FF", Eacute: "\xC9", eacute: "\xE9", easter: "\u2A6E", Ecaron: "\u011A", ecaron: "\u011B", ecir: "\u2256", Ecirc: "\xCA", ecirc: "\xEA", ecolon: "\u2255", Ecy: "\u042D", ecy: "\u044D", eDDot: "\u2A77", Edot: "\u0116", eDot: "\u2251", edot: "\u0117", ee: "\u2147", efDot: "\u2252", Efr: "\u{1D508}", efr: "\u{1D522}", eg: "\u2A9A", Egrave: "\xC8", egrave: "\xE8", egs: "\u2A96", egsdot: "\u2A98", el: "\u2A99", Element: "\u2208", elinters: "\u23E7", ell: "\u2113", els: "\u2A95", elsdot: "\u2A97", Emacr: "\u0112", emacr: "\u0113", empty: "\u2205", emptyset: "\u2205", EmptySmallSquare: "\u25FB", emptyv: "\u2205", EmptyVerySmallSquare: "\u25AB", emsp: "\u2003", emsp13: "\u2004", emsp14: "\u2005", ENG: "\u014A", eng: "\u014B", ensp: "\u2002", Eogon: "\u0118", eogon: "\u0119", Eopf: "\u{1D53C}", eopf: "\u{1D556}", epar: "\u22D5", eparsl: "\u29E3", eplus: "\u2A71", epsi: "\u03B5", Epsilon: "\u0395", epsilon: "\u03B5", epsiv: "\u03F5", eqcirc: "\u2256", eqcolon: "\u2255", eqsim: "\u2242", eqslantgtr: "\u2A96", eqslantless: "\u2A95", Equal: "\u2A75", equals: "=", EqualTilde: "\u2242", equest: "\u225F", Equilibrium: "\u21CC", equiv: "\u2261", equivDD: "\u2A78", eqvparsl: "\u29E5", erarr: "\u2971", erDot: "\u2253", Escr: "\u2130", escr: "\u212F", esdot: "\u2250", Esim: "\u2A73", esim: "\u2242", Eta: "\u0397", eta: "\u03B7", ETH: "\xD0", eth: "\xF0", Euml: "\xCB", euml: "\xEB", euro: "\u20AC", excl: "!", exist: "\u2203", Exists: "\u2203", expectation: "\u2130", ExponentialE: "\u2147", exponentiale: "\u2147", fallingdotseq: "\u2252", Fcy: "\u0424", fcy: "\u0444", female: "\u2640", ffilig: "\uFB03", fflig: "\uFB00", ffllig: "\uFB04", Ffr: "\u{1D509}", ffr: "\u{1D523}", filig: "\uFB01", FilledSmallSquare: "\u25FC", FilledVerySmallSquare: "\u25AA", fjlig: "fj", flat: "\u266D", fllig: "\uFB02", fltns: "\u25B1", fnof: "\u0192", Fopf: "\u{1D53D}", fopf: "\u{1D557}", ForAll: "\u2200", forall: "\u2200", fork: "\u22D4", forkv: "\u2AD9", Fouriertrf: "\u2131", fpartint: "\u2A0D", frac12: "\xBD", frac13: "\u2153", frac14: "\xBC", frac15: "\u2155", frac16: "\u2159", frac18: "\u215B", frac23: "\u2154", frac25: "\u2156", frac34: "\xBE", frac35: "\u2157", frac38: "\u215C", frac45: "\u2158", frac56: "\u215A", frac58: "\u215D", frac78: "\u215E", frasl: "\u2044", frown: "\u2322", Fscr: "\u2131", fscr: "\u{1D4BB}", gacute: "\u01F5", Gamma: "\u0393", gamma: "\u03B3", Gammad: "\u03DC", gammad: "\u03DD", gap: "\u2A86", Gbreve: "\u011E", gbreve: "\u011F", Gcedil: "\u0122", Gcirc: "\u011C", gcirc: "\u011D", Gcy: "\u0413", gcy: "\u0433", Gdot: "\u0120", gdot: "\u0121", gE: "\u2267", ge: "\u2265", gEl: "\u2A8C", gel: "\u22DB", geq: "\u2265", geqq: "\u2267", geqslant: "\u2A7E", ges: "\u2A7E", gescc: "\u2AA9", gesdot: "\u2A80", gesdoto: "\u2A82", gesdotol: "\u2A84", gesl: "\u22DB\uFE00", gesles: "\u2A94", Gfr: "\u{1D50A}", gfr: "\u{1D524}", Gg: "\u22D9", gg: "\u226B", ggg: "\u22D9", gimel: "\u2137", GJcy: "\u0403", gjcy: "\u0453", gl: "\u2277", gla: "\u2AA5", glE: "\u2A92", glj: "\u2AA4", gnap: "\u2A8A", gnapprox: "\u2A8A", gnE: "\u2269", gne: "\u2A88", gneq: "\u2A88", gneqq: "\u2269", gnsim: "\u22E7", Gopf: "\u{1D53E}", gopf: "\u{1D558}", grave: "`", GreaterEqual: "\u2265", GreaterEqualLess: "\u22DB", GreaterFullEqual: "\u2267", GreaterGreater: "\u2AA2", GreaterLess: "\u2277", GreaterSlantEqual: "\u2A7E", GreaterTilde: "\u2273", Gscr: "\u{1D4A2}", gscr: "\u210A", gsim: "\u2273", gsime: "\u2A8E", gsiml: "\u2A90", Gt: "\u226B", GT: ">", gt: ">", gtcc: "\u2AA7", gtcir: "\u2A7A", gtdot: "\u22D7", gtlPar: "\u2995", gtquest: "\u2A7C", gtrapprox: "\u2A86", gtrarr: "\u2978", gtrdot: "\u22D7", gtreqless: "\u22DB", gtreqqless: "\u2A8C", gtrless: "\u2277", gtrsim: "\u2273", gvertneqq: "\u2269\uFE00", gvnE: "\u2269\uFE00", Hacek: "\u02C7", hairsp: "\u200A", half: "\xBD", hamilt: "\u210B", HARDcy: "\u042A", hardcy: "\u044A", hArr: "\u21D4", harr: "\u2194", harrcir: "\u2948", harrw: "\u21AD", Hat: "^", hbar: "\u210F", Hcirc: "\u0124", hcirc: "\u0125", hearts: "\u2665", heartsuit: "\u2665", hellip: "\u2026", hercon: "\u22B9", Hfr: "\u210C", hfr: "\u{1D525}", HilbertSpace: "\u210B", hksearow: "\u2925", hkswarow: "\u2926", hoarr: "\u21FF", homtht: "\u223B", hookleftarrow: "\u21A9", hookrightarrow: "\u21AA", Hopf: "\u210D", hopf: "\u{1D559}", horbar: "\u2015", HorizontalLine: "\u2500", Hscr: "\u210B", hscr: "\u{1D4BD}", hslash: "\u210F", Hstrok: "\u0126", hstrok: "\u0127", HumpDownHump: "\u224E", HumpEqual: "\u224F", hybull: "\u2043", hyphen: "\u2010", Iacute: "\xCD", iacute: "\xED", ic: "\u2063", Icirc: "\xCE", icirc: "\xEE", Icy: "\u0418", icy: "\u0438", Idot: "\u0130", IEcy: "\u0415", iecy: "\u0435", iexcl: "\xA1", iff: "\u21D4", Ifr: "\u2111", ifr: "\u{1D526}", Igrave: "\xCC", igrave: "\xEC", ii: "\u2148", iiiint: "\u2A0C", iiint: "\u222D", iinfin: "\u29DC", iiota: "\u2129", IJlig: "\u0132", ijlig: "\u0133", Im: "\u2111", Imacr: "\u012A", imacr: "\u012B", image: "\u2111", ImaginaryI: "\u2148", imagline: "\u2110", imagpart: "\u2111", imath: "\u0131", imof: "\u22B7", imped: "\u01B5", Implies: "\u21D2", in: "\u2208", incare: "\u2105", infin: "\u221E", infintie: "\u29DD", inodot: "\u0131", Int: "\u222C", int: "\u222B", intcal: "\u22BA", integers: "\u2124", Integral: "\u222B", intercal: "\u22BA", Intersection: "\u22C2", intlarhk: "\u2A17", intprod: "\u2A3C", InvisibleComma: "\u2063", InvisibleTimes: "\u2062", IOcy: "\u0401", iocy: "\u0451", Iogon: "\u012E", iogon: "\u012F", Iopf: "\u{1D540}", iopf: "\u{1D55A}", Iota: "\u0399", iota: "\u03B9", iprod: "\u2A3C", iquest: "\xBF", Iscr: "\u2110", iscr: "\u{1D4BE}", isin: "\u2208", isindot: "\u22F5", isinE: "\u22F9", isins: "\u22F4", isinsv: "\u22F3", isinv: "\u2208", it: "\u2062", Itilde: "\u0128", itilde: "\u0129", Iukcy: "\u0406", iukcy: "\u0456", Iuml: "\xCF", iuml: "\xEF", Jcirc: "\u0134", jcirc: "\u0135", Jcy: "\u0419", jcy: "\u0439", Jfr: "\u{1D50D}", jfr: "\u{1D527}", jmath: "\u0237", Jopf: "\u{1D541}", jopf: "\u{1D55B}", Jscr: "\u{1D4A5}", jscr: "\u{1D4BF}", Jsercy: "\u0408", jsercy: "\u0458", Jukcy: "\u0404", jukcy: "\u0454", Kappa: "\u039A", kappa: "\u03BA", kappav: "\u03F0", Kcedil: "\u0136", kcedil: "\u0137", Kcy: "\u041A", kcy: "\u043A", Kfr: "\u{1D50E}", kfr: "\u{1D528}", kgreen: "\u0138", KHcy: "\u0425", khcy: "\u0445", KJcy: "\u040C", kjcy: "\u045C", Kopf: "\u{1D542}", kopf: "\u{1D55C}", Kscr: "\u{1D4A6}", kscr: "\u{1D4C0}", lAarr: "\u21DA", Lacute: "\u0139", lacute: "\u013A", laemptyv: "\u29B4", lagran: "\u2112", Lambda: "\u039B", lambda: "\u03BB", Lang: "\u27EA", lang: "\u27E8", langd: "\u2991", langle: "\u27E8", lap: "\u2A85", Laplacetrf: "\u2112", laquo: "\xAB", Larr: "\u219E", lArr: "\u21D0", larr: "\u2190", larrb: "\u21E4", larrbfs: "\u291F", larrfs: "\u291D", larrhk: "\u21A9", larrlp: "\u21AB", larrpl: "\u2939", larrsim: "\u2973", larrtl: "\u21A2", lat: "\u2AAB", lAtail: "\u291B", latail: "\u2919", late: "\u2AAD", lates: "\u2AAD\uFE00", lBarr: "\u290E", lbarr: "\u290C", lbbrk: "\u2772", lbrace: "{", lbrack: "[", lbrke: "\u298B", lbrksld: "\u298F", lbrkslu: "\u298D", Lcaron: "\u013D", lcaron: "\u013E", Lcedil: "\u013B", lcedil: "\u013C", lceil: "\u2308", lcub: "{", Lcy: "\u041B", lcy: "\u043B", ldca: "\u2936", ldquo: "\u201C", ldquor: "\u201E", ldrdhar: "\u2967", ldrushar: "\u294B", ldsh: "\u21B2", lE: "\u2266", le: "\u2264", LeftAngleBracket: "\u27E8", LeftArrow: "\u2190", Leftarrow: "\u21D0", leftarrow: "\u2190", LeftArrowBar: "\u21E4", LeftArrowRightArrow: "\u21C6", leftarrowtail: "\u21A2", LeftCeiling: "\u2308", LeftDoubleBracket: "\u27E6", LeftDownTeeVector: "\u2961", LeftDownVector: "\u21C3", LeftDownVectorBar: "\u2959", LeftFloor: "\u230A", leftharpoondown: "\u21BD", leftharpoonup: "\u21BC", leftleftarrows: "\u21C7", LeftRightArrow: "\u2194", Leftrightarrow: "\u21D4", leftrightarrow: "\u2194", leftrightarrows: "\u21C6", leftrightharpoons: "\u21CB", leftrightsquigarrow: "\u21AD", LeftRightVector: "\u294E", LeftTee: "\u22A3", LeftTeeArrow: "\u21A4", LeftTeeVector: "\u295A", leftthreetimes: "\u22CB", LeftTriangle: "\u22B2", LeftTriangleBar: "\u29CF", LeftTriangleEqual: "\u22B4", LeftUpDownVector: "\u2951", LeftUpTeeVector: "\u2960", LeftUpVector: "\u21BF", LeftUpVectorBar: "\u2958", LeftVector: "\u21BC", LeftVectorBar: "\u2952", lEg: "\u2A8B", leg: "\u22DA", leq: "\u2264", leqq: "\u2266", leqslant: "\u2A7D", les: "\u2A7D", lescc: "\u2AA8", lesdot: "\u2A7F", lesdoto: "\u2A81", lesdotor: "\u2A83", lesg: "\u22DA\uFE00", lesges: "\u2A93", lessapprox: "\u2A85", lessdot: "\u22D6", lesseqgtr: "\u22DA", lesseqqgtr: "\u2A8B", LessEqualGreater: "\u22DA", LessFullEqual: "\u2266", LessGreater: "\u2276", lessgtr: "\u2276", LessLess: "\u2AA1", lesssim: "\u2272", LessSlantEqual: "\u2A7D", LessTilde: "\u2272", lfisht: "\u297C", lfloor: "\u230A", Lfr: "\u{1D50F}", lfr: "\u{1D529}", lg: "\u2276", lgE: "\u2A91", lHar: "\u2962", lhard: "\u21BD", lharu: "\u21BC", lharul: "\u296A", lhblk: "\u2584", LJcy: "\u0409", ljcy: "\u0459", Ll: "\u22D8", ll: "\u226A", llarr: "\u21C7", llcorner: "\u231E", Lleftarrow: "\u21DA", llhard: "\u296B", lltri: "\u25FA", Lmidot: "\u013F", lmidot: "\u0140", lmoust: "\u23B0", lmoustache: "\u23B0", lnap: "\u2A89", lnapprox: "\u2A89", lnE: "\u2268", lne: "\u2A87", lneq: "\u2A87", lneqq: "\u2268", lnsim: "\u22E6", loang: "\u27EC", loarr: "\u21FD", lobrk: "\u27E6", LongLeftArrow: "\u27F5", Longleftarrow: "\u27F8", longleftarrow: "\u27F5", LongLeftRightArrow: "\u27F7", Longleftrightarrow: "\u27FA", longleftrightarrow: "\u27F7", longmapsto: "\u27FC", LongRightArrow: "\u27F6", Longrightarrow: "\u27F9", longrightarrow: "\u27F6", looparrowleft: "\u21AB", looparrowright: "\u21AC", lopar: "\u2985", Lopf: "\u{1D543}", lopf: "\u{1D55D}", loplus: "\u2A2D", lotimes: "\u2A34", lowast: "\u2217", lowbar: "_", LowerLeftArrow: "\u2199", LowerRightArrow: "\u2198", loz: "\u25CA", lozenge: "\u25CA", lozf: "\u29EB", lpar: "(", lparlt: "\u2993", lrarr: "\u21C6", lrcorner: "\u231F", lrhar: "\u21CB", lrhard: "\u296D", lrm: "\u200E", lrtri: "\u22BF", lsaquo: "\u2039", Lscr: "\u2112", lscr: "\u{1D4C1}", Lsh: "\u21B0", lsh: "\u21B0", lsim: "\u2272", lsime: "\u2A8D", lsimg: "\u2A8F", lsqb: "[", lsquo: "\u2018", lsquor: "\u201A", Lstrok: "\u0141", lstrok: "\u0142", Lt: "\u226A", LT: "<", lt: "<", ltcc: "\u2AA6", ltcir: "\u2A79", ltdot: "\u22D6", lthree: "\u22CB", ltimes: "\u22C9", ltlarr: "\u2976", ltquest: "\u2A7B", ltri: "\u25C3", ltrie: "\u22B4", ltrif: "\u25C2", ltrPar: "\u2996", lurdshar: "\u294A", luruhar: "\u2966", lvertneqq: "\u2268\uFE00", lvnE: "\u2268\uFE00", macr: "\xAF", male: "\u2642", malt: "\u2720", maltese: "\u2720", Map: "\u2905", map: "\u21A6", mapsto: "\u21A6", mapstodown: "\u21A7", mapstoleft: "\u21A4", mapstoup: "\u21A5", marker: "\u25AE", mcomma: "\u2A29", Mcy: "\u041C", mcy: "\u043C", mdash: "\u2014", mDDot: "\u223A", measuredangle: "\u2221", MediumSpace: "\u205F", Mellintrf: "\u2133", Mfr: "\u{1D510}", mfr: "\u{1D52A}", mho: "\u2127", micro: "\xB5", mid: "\u2223", midast: "*", midcir: "\u2AF0", middot: "\xB7", minus: "\u2212", minusb: "\u229F", minusd: "\u2238", minusdu: "\u2A2A", MinusPlus: "\u2213", mlcp: "\u2ADB", mldr: "\u2026", mnplus: "\u2213", models: "\u22A7", Mopf: "\u{1D544}", mopf: "\u{1D55E}", mp: "\u2213", Mscr: "\u2133", mscr: "\u{1D4C2}", mstpos: "\u223E", Mu: "\u039C", mu: "\u03BC", multimap: "\u22B8", mumap: "\u22B8", nabla: "\u2207", Nacute: "\u0143", nacute: "\u0144", nang: "\u2220\u20D2", nap: "\u2249", napE: "\u2A70\u0338", napid: "\u224B\u0338", napos: "\u0149", napprox: "\u2249", natur: "\u266E", natural: "\u266E", naturals: "\u2115", nbsp: "\xA0", nbump: "\u224E\u0338", nbumpe: "\u224F\u0338", ncap: "\u2A43", Ncaron: "\u0147", ncaron: "\u0148", Ncedil: "\u0145", ncedil: "\u0146", ncong: "\u2247", ncongdot: "\u2A6D\u0338", ncup: "\u2A42", Ncy: "\u041D", ncy: "\u043D", ndash: "\u2013", ne: "\u2260", nearhk: "\u2924", neArr: "\u21D7", nearr: "\u2197", nearrow: "\u2197", nedot: "\u2250\u0338", NegativeMediumSpace: "\u200B", NegativeThickSpace: "\u200B", NegativeThinSpace: "\u200B", NegativeVeryThinSpace: "\u200B", nequiv: "\u2262", nesear: "\u2928", nesim: "\u2242\u0338", NestedGreaterGreater: "\u226B", NestedLessLess: "\u226A", NewLine: "\n", nexist: "\u2204", nexists: "\u2204", Nfr: "\u{1D511}", nfr: "\u{1D52B}", ngE: "\u2267\u0338", nge: "\u2271", ngeq: "\u2271", ngeqq: "\u2267\u0338", ngeqslant: "\u2A7E\u0338", nges: "\u2A7E\u0338", nGg: "\u22D9\u0338", ngsim: "\u2275", nGt: "\u226B\u20D2", ngt: "\u226F", ngtr: "\u226F", nGtv: "\u226B\u0338", nhArr: "\u21CE", nharr: "\u21AE", nhpar: "\u2AF2", ni: "\u220B", nis: "\u22FC", nisd: "\u22FA", niv: "\u220B", NJcy: "\u040A", njcy: "\u045A", nlArr: "\u21CD", nlarr: "\u219A", nldr: "\u2025", nlE: "\u2266\u0338", nle: "\u2270", nLeftarrow: "\u21CD", nleftarrow: "\u219A", nLeftrightarrow: "\u21CE", nleftrightarrow: "\u21AE", nleq: "\u2270", nleqq: "\u2266\u0338", nleqslant: "\u2A7D\u0338", nles: "\u2A7D\u0338", nless: "\u226E", nLl: "\u22D8\u0338", nlsim: "\u2274", nLt: "\u226A\u20D2", nlt: "\u226E", nltri: "\u22EA", nltrie: "\u22EC", nLtv: "\u226A\u0338", nmid: "\u2224", NoBreak: "\u2060", NonBreakingSpace: "\xA0", Nopf: "\u2115", nopf: "\u{1D55F}", Not: "\u2AEC", not: "\xAC", NotCongruent: "\u2262", NotCupCap: "\u226D", NotDoubleVerticalBar: "\u2226", NotElement: "\u2209", NotEqual: "\u2260", NotEqualTilde: "\u2242\u0338", NotExists: "\u2204", NotGreater: "\u226F", NotGreaterEqual: "\u2271", NotGreaterFullEqual: "\u2267\u0338", NotGreaterGreater: "\u226B\u0338", NotGreaterLess: "\u2279", NotGreaterSlantEqual: "\u2A7E\u0338", NotGreaterTilde: "\u2275", NotHumpDownHump: "\u224E\u0338", NotHumpEqual: "\u224F\u0338", notin: "\u2209", notindot: "\u22F5\u0338", notinE: "\u22F9\u0338", notinva: "\u2209", notinvb: "\u22F7", notinvc: "\u22F6", NotLeftTriangle: "\u22EA", NotLeftTriangleBar: "\u29CF\u0338", NotLeftTriangleEqual: "\u22EC", NotLess: "\u226E", NotLessEqual: "\u2270", NotLessGreater: "\u2278", NotLessLess: "\u226A\u0338", NotLessSlantEqual: "\u2A7D\u0338", NotLessTilde: "\u2274", NotNestedGreaterGreater: "\u2AA2\u0338", NotNestedLessLess: "\u2AA1\u0338", notni: "\u220C", notniva: "\u220C", notnivb: "\u22FE", notnivc: "\u22FD", NotPrecedes: "\u2280", NotPrecedesEqual: "\u2AAF\u0338", NotPrecedesSlantEqual: "\u22E0", NotReverseElement: "\u220C", NotRightTriangle: "\u22EB", NotRightTriangleBar: "\u29D0\u0338", NotRightTriangleEqual: "\u22ED", NotSquareSubset: "\u228F\u0338", NotSquareSubsetEqual: "\u22E2", NotSquareSuperset: "\u2290\u0338", NotSquareSupersetEqual: "\u22E3", NotSubset: "\u2282\u20D2", NotSubsetEqual: "\u2288", NotSucceeds: "\u2281", NotSucceedsEqual: "\u2AB0\u0338", NotSucceedsSlantEqual: "\u22E1", NotSucceedsTilde: "\u227F\u0338", NotSuperset: "\u2283\u20D2", NotSupersetEqual: "\u2289", NotTilde: "\u2241", NotTildeEqual: "\u2244", NotTildeFullEqual: "\u2247", NotTildeTilde: "\u2249", NotVerticalBar: "\u2224", npar: "\u2226", nparallel: "\u2226", nparsl: "\u2AFD\u20E5", npart: "\u2202\u0338", npolint: "\u2A14", npr: "\u2280", nprcue: "\u22E0", npre: "\u2AAF\u0338", nprec: "\u2280", npreceq: "\u2AAF\u0338", nrArr: "\u21CF", nrarr: "\u219B", nrarrc: "\u2933\u0338", nrarrw: "\u219D\u0338", nRightarrow: "\u21CF", nrightarrow: "\u219B", nrtri: "\u22EB", nrtrie: "\u22ED", nsc: "\u2281", nsccue: "\u22E1", nsce: "\u2AB0\u0338", Nscr: "\u{1D4A9}", nscr: "\u{1D4C3}", nshortmid: "\u2224", nshortparallel: "\u2226", nsim: "\u2241", nsime: "\u2244", nsimeq: "\u2244", nsmid: "\u2224", nspar: "\u2226", nsqsube: "\u22E2", nsqsupe: "\u22E3", nsub: "\u2284", nsubE: "\u2AC5\u0338", nsube: "\u2288", nsubset: "\u2282\u20D2", nsubseteq: "\u2288", nsubseteqq: "\u2AC5\u0338", nsucc: "\u2281", nsucceq: "\u2AB0\u0338", nsup: "\u2285", nsupE: "\u2AC6\u0338", nsupe: "\u2289", nsupset: "\u2283\u20D2", nsupseteq: "\u2289", nsupseteqq: "\u2AC6\u0338", ntgl: "\u2279", Ntilde: "\xD1", ntilde: "\xF1", ntlg: "\u2278", ntriangleleft: "\u22EA", ntrianglelefteq: "\u22EC", ntriangleright: "\u22EB", ntrianglerighteq: "\u22ED", Nu: "\u039D", nu: "\u03BD", num: "#", numero: "\u2116", numsp: "\u2007", nvap: "\u224D\u20D2", nVDash: "\u22AF", nVdash: "\u22AE", nvDash: "\u22AD", nvdash: "\u22AC", nvge: "\u2265\u20D2", nvgt: ">\u20D2", nvHarr: "\u2904", nvinfin: "\u29DE", nvlArr: "\u2902", nvle: "\u2264\u20D2", nvlt: "<\u20D2", nvltrie: "\u22B4\u20D2", nvrArr: "\u2903", nvrtrie: "\u22B5\u20D2", nvsim: "\u223C\u20D2", nwarhk: "\u2923", nwArr: "\u21D6", nwarr: "\u2196", nwarrow: "\u2196", nwnear: "\u2927", Oacute: "\xD3", oacute: "\xF3", oast: "\u229B", ocir: "\u229A", Ocirc: "\xD4", ocirc: "\xF4", Ocy: "\u041E", ocy: "\u043E", odash: "\u229D", Odblac: "\u0150", odblac: "\u0151", odiv: "\u2A38", odot: "\u2299", odsold: "\u29BC", OElig: "\u0152", oelig: "\u0153", ofcir: "\u29BF", Ofr: "\u{1D512}", ofr: "\u{1D52C}", ogon: "\u02DB", Ograve: "\xD2", ograve: "\xF2", ogt: "\u29C1", ohbar: "\u29B5", ohm: "\u03A9", oint: "\u222E", olarr: "\u21BA", olcir: "\u29BE", olcross: "\u29BB", oline: "\u203E", olt: "\u29C0", Omacr: "\u014C", omacr: "\u014D", Omega: "\u03A9", omega: "\u03C9", Omicron: "\u039F", omicron: "\u03BF", omid: "\u29B6", ominus: "\u2296", Oopf: "\u{1D546}", oopf: "\u{1D560}", opar: "\u29B7", OpenCurlyDoubleQuote: "\u201C", OpenCurlyQuote: "\u2018", operp: "\u29B9", oplus: "\u2295", Or: "\u2A54", or: "\u2228", orarr: "\u21BB", ord: "\u2A5D", order: "\u2134", orderof: "\u2134", ordf: "\xAA", ordm: "\xBA", origof: "\u22B6", oror: "\u2A56", orslope: "\u2A57", orv: "\u2A5B", oS: "\u24C8", Oscr: "\u{1D4AA}", oscr: "\u2134", Oslash: "\xD8", oslash: "\xF8", osol: "\u2298", Otilde: "\xD5", otilde: "\xF5", Otimes: "\u2A37", otimes: "\u2297", otimesas: "\u2A36", Ouml: "\xD6", ouml: "\xF6", ovbar: "\u233D", OverBar: "\u203E", OverBrace: "\u23DE", OverBracket: "\u23B4", OverParenthesis: "\u23DC", par: "\u2225", para: "\xB6", parallel: "\u2225", parsim: "\u2AF3", parsl: "\u2AFD", part: "\u2202", PartialD: "\u2202", Pcy: "\u041F", pcy: "\u043F", percnt: "%", period: ".", permil: "\u2030", perp: "\u22A5", pertenk: "\u2031", Pfr: "\u{1D513}", pfr: "\u{1D52D}", Phi: "\u03A6", phi: "\u03C6", phiv: "\u03D5", phmmat: "\u2133", phone: "\u260E", Pi: "\u03A0", pi: "\u03C0", pitchfork: "\u22D4", piv: "\u03D6", planck: "\u210F", planckh: "\u210E", plankv: "\u210F", plus: "+", plusacir: "\u2A23", plusb: "\u229E", pluscir: "\u2A22", plusdo: "\u2214", plusdu: "\u2A25", pluse: "\u2A72", PlusMinus: "\xB1", plusmn: "\xB1", plussim: "\u2A26", plustwo: "\u2A27", pm: "\xB1", Poincareplane: "\u210C", pointint: "\u2A15", Popf: "\u2119", popf: "\u{1D561}", pound: "\xA3", Pr: "\u2ABB", pr: "\u227A", prap: "\u2AB7", prcue: "\u227C", prE: "\u2AB3", pre: "\u2AAF", prec: "\u227A", precapprox: "\u2AB7", preccurlyeq: "\u227C", Precedes: "\u227A", PrecedesEqual: "\u2AAF", PrecedesSlantEqual: "\u227C", PrecedesTilde: "\u227E", preceq: "\u2AAF", precnapprox: "\u2AB9", precneqq: "\u2AB5", precnsim: "\u22E8", precsim: "\u227E", Prime: "\u2033", prime: "\u2032", primes: "\u2119", prnap: "\u2AB9", prnE: "\u2AB5", prnsim: "\u22E8", prod: "\u220F", Product: "\u220F", profalar: "\u232E", profline: "\u2312", profsurf: "\u2313", prop: "\u221D", Proportion: "\u2237", Proportional: "\u221D", propto: "\u221D", prsim: "\u227E", prurel: "\u22B0", Pscr: "\u{1D4AB}", pscr: "\u{1D4C5}", Psi: "\u03A8", psi: "\u03C8", puncsp: "\u2008", Qfr: "\u{1D514}", qfr: "\u{1D52E}", qint: "\u2A0C", Qopf: "\u211A", qopf: "\u{1D562}", qprime: "\u2057", Qscr: "\u{1D4AC}", qscr: "\u{1D4C6}", quaternions: "\u210D", quatint: "\u2A16", quest: "?", questeq: "\u225F", QUOT: '"', quot: '"', rAarr: "\u21DB", race: "\u223D\u0331", Racute: "\u0154", racute: "\u0155", radic: "\u221A", raemptyv: "\u29B3", Rang: "\u27EB", rang: "\u27E9", rangd: "\u2992", range: "\u29A5", rangle: "\u27E9", raquo: "\xBB", Rarr: "\u21A0", rArr: "\u21D2", rarr: "\u2192", rarrap: "\u2975", rarrb: "\u21E5", rarrbfs: "\u2920", rarrc: "\u2933", rarrfs: "\u291E", rarrhk: "\u21AA", rarrlp: "\u21AC", rarrpl: "\u2945", rarrsim: "\u2974", Rarrtl: "\u2916", rarrtl: "\u21A3", rarrw: "\u219D", rAtail: "\u291C", ratail: "\u291A", ratio: "\u2236", rationals: "\u211A", RBarr: "\u2910", rBarr: "\u290F", rbarr: "\u290D", rbbrk: "\u2773", rbrace: "}", rbrack: "]", rbrke: "\u298C", rbrksld: "\u298E", rbrkslu: "\u2990", Rcaron: "\u0158", rcaron: "\u0159", Rcedil: "\u0156", rcedil: "\u0157", rceil: "\u2309", rcub: "}", Rcy: "\u0420", rcy: "\u0440", rdca: "\u2937", rdldhar: "\u2969", rdquo: "\u201D", rdquor: "\u201D", rdsh: "\u21B3", Re: "\u211C", real: "\u211C", realine: "\u211B", realpart: "\u211C", reals: "\u211D", rect: "\u25AD", REG: "\xAE", reg: "\xAE", ReverseElement: "\u220B", ReverseEquilibrium: "\u21CB", ReverseUpEquilibrium: "\u296F", rfisht: "\u297D", rfloor: "\u230B", Rfr: "\u211C", rfr: "\u{1D52F}", rHar: "\u2964", rhard: "\u21C1", rharu: "\u21C0", rharul: "\u296C", Rho: "\u03A1", rho: "\u03C1", rhov: "\u03F1", RightAngleBracket: "\u27E9", RightArrow: "\u2192", Rightarrow: "\u21D2", rightarrow: "\u2192", RightArrowBar: "\u21E5", RightArrowLeftArrow: "\u21C4", rightarrowtail: "\u21A3", RightCeiling: "\u2309", RightDoubleBracket: "\u27E7", RightDownTeeVector: "\u295D", RightDownVector: "\u21C2", RightDownVectorBar: "\u2955", RightFloor: "\u230B", rightharpoondown: "\u21C1", rightharpoonup: "\u21C0", rightleftarrows: "\u21C4", rightleftharpoons: "\u21CC", rightrightarrows: "\u21C9", rightsquigarrow: "\u219D", RightTee: "\u22A2", RightTeeArrow: "\u21A6", RightTeeVector: "\u295B", rightthreetimes: "\u22CC", RightTriangle: "\u22B3", RightTriangleBar: "\u29D0", RightTriangleEqual: "\u22B5", RightUpDownVector: "\u294F", RightUpTeeVector: "\u295C", RightUpVector: "\u21BE", RightUpVectorBar: "\u2954", RightVector: "\u21C0", RightVectorBar: "\u2953", ring: "\u02DA", risingdotseq: "\u2253", rlarr: "\u21C4", rlhar: "\u21CC", rlm: "\u200F", rmoust: "\u23B1", rmoustache: "\u23B1", rnmid: "\u2AEE", roang: "\u27ED", roarr: "\u21FE", robrk: "\u27E7", ropar: "\u2986", Ropf: "\u211D", ropf: "\u{1D563}", roplus: "\u2A2E", rotimes: "\u2A35", RoundImplies: "\u2970", rpar: ")", rpargt: "\u2994", rppolint: "\u2A12", rrarr: "\u21C9", Rrightarrow: "\u21DB", rsaquo: "\u203A", Rscr: "\u211B", rscr: "\u{1D4C7}", Rsh: "\u21B1", rsh: "\u21B1", rsqb: "]", rsquo: "\u2019", rsquor: "\u2019", rthree: "\u22CC", rtimes: "\u22CA", rtri: "\u25B9", rtrie: "\u22B5", rtrif: "\u25B8", rtriltri: "\u29CE", RuleDelayed: "\u29F4", ruluhar: "\u2968", rx: "\u211E", Sacute: "\u015A", sacute: "\u015B", sbquo: "\u201A", Sc: "\u2ABC", sc: "\u227B", scap: "\u2AB8", Scaron: "\u0160", scaron: "\u0161", sccue: "\u227D", scE: "\u2AB4", sce: "\u2AB0", Scedil: "\u015E", scedil: "\u015F", Scirc: "\u015C", scirc: "\u015D", scnap: "\u2ABA", scnE: "\u2AB6", scnsim: "\u22E9", scpolint: "\u2A13", scsim: "\u227F", Scy: "\u0421", scy: "\u0441", sdot: "\u22C5", sdotb: "\u22A1", sdote: "\u2A66", searhk: "\u2925", seArr: "\u21D8", searr: "\u2198", searrow: "\u2198", sect: "\xA7", semi: ";", seswar: "\u2929", setminus: "\u2216", setmn: "\u2216", sext: "\u2736", Sfr: "\u{1D516}", sfr: "\u{1D530}", sfrown: "\u2322", sharp: "\u266F", SHCHcy: "\u0429", shchcy: "\u0449", SHcy: "\u0428", shcy: "\u0448", ShortDownArrow: "\u2193", ShortLeftArrow: "\u2190", shortmid: "\u2223", shortparallel: "\u2225", ShortRightArrow: "\u2192", ShortUpArrow: "\u2191", shy: "\xAD", Sigma: "\u03A3", sigma: "\u03C3", sigmaf: "\u03C2", sigmav: "\u03C2", sim: "\u223C", simdot: "\u2A6A", sime: "\u2243", simeq: "\u2243", simg: "\u2A9E", simgE: "\u2AA0", siml: "\u2A9D", simlE: "\u2A9F", simne: "\u2246", simplus: "\u2A24", simrarr: "\u2972", slarr: "\u2190", SmallCircle: "\u2218", smallsetminus: "\u2216", smashp: "\u2A33", smeparsl: "\u29E4", smid: "\u2223", smile: "\u2323", smt: "\u2AAA", smte: "\u2AAC", smtes: "\u2AAC\uFE00", SOFTcy: "\u042C", softcy: "\u044C", sol: "/", solb: "\u29C4", solbar: "\u233F", Sopf: "\u{1D54A}", sopf: "\u{1D564}", spades: "\u2660", spadesuit: "\u2660", spar: "\u2225", sqcap: "\u2293", sqcaps: "\u2293\uFE00", sqcup: "\u2294", sqcups: "\u2294\uFE00", Sqrt: "\u221A", sqsub: "\u228F", sqsube: "\u2291", sqsubset: "\u228F", sqsubseteq: "\u2291", sqsup: "\u2290", sqsupe: "\u2292", sqsupset: "\u2290", sqsupseteq: "\u2292", squ: "\u25A1", Square: "\u25A1", square: "\u25A1", SquareIntersection: "\u2293", SquareSubset: "\u228F", SquareSubsetEqual: "\u2291", SquareSuperset: "\u2290", SquareSupersetEqual: "\u2292", SquareUnion: "\u2294", squarf: "\u25AA", squf: "\u25AA", srarr: "\u2192", Sscr: "\u{1D4AE}", sscr: "\u{1D4C8}", ssetmn: "\u2216", ssmile: "\u2323", sstarf: "\u22C6", Star: "\u22C6", star: "\u2606", starf: "\u2605", straightepsilon: "\u03F5", straightphi: "\u03D5", strns: "\xAF", Sub: "\u22D0", sub: "\u2282", subdot: "\u2ABD", subE: "\u2AC5", sube: "\u2286", subedot: "\u2AC3", submult: "\u2AC1", subnE: "\u2ACB", subne: "\u228A", subplus: "\u2ABF", subrarr: "\u2979", Subset: "\u22D0", subset: "\u2282", subseteq: "\u2286", subseteqq: "\u2AC5", SubsetEqual: "\u2286", subsetneq: "\u228A", subsetneqq: "\u2ACB", subsim: "\u2AC7", subsub: "\u2AD5", subsup: "\u2AD3", succ: "\u227B", succapprox: "\u2AB8", succcurlyeq: "\u227D", Succeeds: "\u227B", SucceedsEqual: "\u2AB0", SucceedsSlantEqual: "\u227D", SucceedsTilde: "\u227F", succeq: "\u2AB0", succnapprox: "\u2ABA", succneqq: "\u2AB6", succnsim: "\u22E9", succsim: "\u227F", SuchThat: "\u220B", Sum: "\u2211", sum: "\u2211", sung: "\u266A", Sup: "\u22D1", sup: "\u2283", sup1: "\xB9", sup2: "\xB2", sup3: "\xB3", supdot: "\u2ABE", supdsub: "\u2AD8", supE: "\u2AC6", supe: "\u2287", supedot: "\u2AC4", Superset: "\u2283", SupersetEqual: "\u2287", suphsol: "\u27C9", suphsub: "\u2AD7", suplarr: "\u297B", supmult: "\u2AC2", supnE: "\u2ACC", supne: "\u228B", supplus: "\u2AC0", Supset: "\u22D1", supset: "\u2283", supseteq: "\u2287", supseteqq: "\u2AC6", supsetneq: "\u228B", supsetneqq: "\u2ACC", supsim: "\u2AC8", supsub: "\u2AD4", supsup: "\u2AD6", swarhk: "\u2926", swArr: "\u21D9", swarr: "\u2199", swarrow: "\u2199", swnwar: "\u292A", szlig: "\xDF", Tab: "	", target: "\u2316", Tau: "\u03A4", tau: "\u03C4", tbrk: "\u23B4", Tcaron: "\u0164", tcaron: "\u0165", Tcedil: "\u0162", tcedil: "\u0163", Tcy: "\u0422", tcy: "\u0442", tdot: "\u20DB", telrec: "\u2315", Tfr: "\u{1D517}", tfr: "\u{1D531}", there4: "\u2234", Therefore: "\u2234", therefore: "\u2234", Theta: "\u0398", theta: "\u03B8", thetasym: "\u03D1", thetav: "\u03D1", thickapprox: "\u2248", thicksim: "\u223C", ThickSpace: "\u205F\u200A", thinsp: "\u2009", ThinSpace: "\u2009", thkap: "\u2248", thksim: "\u223C", THORN: "\xDE", thorn: "\xFE", Tilde: "\u223C", tilde: "\u02DC", TildeEqual: "\u2243", TildeFullEqual: "\u2245", TildeTilde: "\u2248", times: "\xD7", timesb: "\u22A0", timesbar: "\u2A31", timesd: "\u2A30", tint: "\u222D", toea: "\u2928", top: "\u22A4", topbot: "\u2336", topcir: "\u2AF1", Topf: "\u{1D54B}", topf: "\u{1D565}", topfork: "\u2ADA", tosa: "\u2929", tprime: "\u2034", TRADE: "\u2122", trade: "\u2122", triangle: "\u25B5", triangledown: "\u25BF", triangleleft: "\u25C3", trianglelefteq: "\u22B4", triangleq: "\u225C", triangleright: "\u25B9", trianglerighteq: "\u22B5", tridot: "\u25EC", trie: "\u225C", triminus: "\u2A3A", TripleDot: "\u20DB", triplus: "\u2A39", trisb: "\u29CD", tritime: "\u2A3B", trpezium: "\u23E2", Tscr: "\u{1D4AF}", tscr: "\u{1D4C9}", TScy: "\u0426", tscy: "\u0446", TSHcy: "\u040B", tshcy: "\u045B", Tstrok: "\u0166", tstrok: "\u0167", twixt: "\u226C", twoheadleftarrow: "\u219E", twoheadrightarrow: "\u21A0", Uacute: "\xDA", uacute: "\xFA", Uarr: "\u219F", uArr: "\u21D1", uarr: "\u2191", Uarrocir: "\u2949", Ubrcy: "\u040E", ubrcy: "\u045E", Ubreve: "\u016C", ubreve: "\u016D", Ucirc: "\xDB", ucirc: "\xFB", Ucy: "\u0423", ucy: "\u0443", udarr: "\u21C5", Udblac: "\u0170", udblac: "\u0171", udhar: "\u296E", ufisht: "\u297E", Ufr: "\u{1D518}", ufr: "\u{1D532}", Ugrave: "\xD9", ugrave: "\xF9", uHar: "\u2963", uharl: "\u21BF", uharr: "\u21BE", uhblk: "\u2580", ulcorn: "\u231C", ulcorner: "\u231C", ulcrop: "\u230F", ultri: "\u25F8", Umacr: "\u016A", umacr: "\u016B", uml: "\xA8", UnderBar: "_", UnderBrace: "\u23DF", UnderBracket: "\u23B5", UnderParenthesis: "\u23DD", Union: "\u22C3", UnionPlus: "\u228E", Uogon: "\u0172", uogon: "\u0173", Uopf: "\u{1D54C}", uopf: "\u{1D566}", UpArrow: "\u2191", Uparrow: "\u21D1", uparrow: "\u2191", UpArrowBar: "\u2912", UpArrowDownArrow: "\u21C5", UpDownArrow: "\u2195", Updownarrow: "\u21D5", updownarrow: "\u2195", UpEquilibrium: "\u296E", upharpoonleft: "\u21BF", upharpoonright: "\u21BE", uplus: "\u228E", UpperLeftArrow: "\u2196", UpperRightArrow: "\u2197", Upsi: "\u03D2", upsi: "\u03C5", upsih: "\u03D2", Upsilon: "\u03A5", upsilon: "\u03C5", UpTee: "\u22A5", UpTeeArrow: "\u21A5", upuparrows: "\u21C8", urcorn: "\u231D", urcorner: "\u231D", urcrop: "\u230E", Uring: "\u016E", uring: "\u016F", urtri: "\u25F9", Uscr: "\u{1D4B0}", uscr: "\u{1D4CA}", utdot: "\u22F0", Utilde: "\u0168", utilde: "\u0169", utri: "\u25B5", utrif: "\u25B4", uuarr: "\u21C8", Uuml: "\xDC", uuml: "\xFC", uwangle: "\u29A7", vangrt: "\u299C", varepsilon: "\u03F5", varkappa: "\u03F0", varnothing: "\u2205", varphi: "\u03D5", varpi: "\u03D6", varpropto: "\u221D", vArr: "\u21D5", varr: "\u2195", varrho: "\u03F1", varsigma: "\u03C2", varsubsetneq: "\u228A\uFE00", varsubsetneqq: "\u2ACB\uFE00", varsupsetneq: "\u228B\uFE00", varsupsetneqq: "\u2ACC\uFE00", vartheta: "\u03D1", vartriangleleft: "\u22B2", vartriangleright: "\u22B3", Vbar: "\u2AEB", vBar: "\u2AE8", vBarv: "\u2AE9", Vcy: "\u0412", vcy: "\u0432", VDash: "\u22AB", Vdash: "\u22A9", vDash: "\u22A8", vdash: "\u22A2", Vdashl: "\u2AE6", Vee: "\u22C1", vee: "\u2228", veebar: "\u22BB", veeeq: "\u225A", vellip: "\u22EE", Verbar: "\u2016", verbar: "|", Vert: "\u2016", vert: "|", VerticalBar: "\u2223", VerticalLine: "|", VerticalSeparator: "\u2758", VerticalTilde: "\u2240", VeryThinSpace: "\u200A", Vfr: "\u{1D519}", vfr: "\u{1D533}", vltri: "\u22B2", vnsub: "\u2282\u20D2", vnsup: "\u2283\u20D2", Vopf: "\u{1D54D}", vopf: "\u{1D567}", vprop: "\u221D", vrtri: "\u22B3", Vscr: "\u{1D4B1}", vscr: "\u{1D4CB}", vsubnE: "\u2ACB\uFE00", vsubne: "\u228A\uFE00", vsupnE: "\u2ACC\uFE00", vsupne: "\u228B\uFE00", Vvdash: "\u22AA", vzigzag: "\u299A", Wcirc: "\u0174", wcirc: "\u0175", wedbar: "\u2A5F", Wedge: "\u22C0", wedge: "\u2227", wedgeq: "\u2259", weierp: "\u2118", Wfr: "\u{1D51A}", wfr: "\u{1D534}", Wopf: "\u{1D54E}", wopf: "\u{1D568}", wp: "\u2118", wr: "\u2240", wreath: "\u2240", Wscr: "\u{1D4B2}", wscr: "\u{1D4CC}", xcap: "\u22C2", xcirc: "\u25EF", xcup: "\u22C3", xdtri: "\u25BD", Xfr: "\u{1D51B}", xfr: "\u{1D535}", xhArr: "\u27FA", xharr: "\u27F7", Xi: "\u039E", xi: "\u03BE", xlArr: "\u27F8", xlarr: "\u27F5", xmap: "\u27FC", xnis: "\u22FB", xodot: "\u2A00", Xopf: "\u{1D54F}", xopf: "\u{1D569}", xoplus: "\u2A01", xotime: "\u2A02", xrArr: "\u27F9", xrarr: "\u27F6", Xscr: "\u{1D4B3}", xscr: "\u{1D4CD}", xsqcup: "\u2A06", xuplus: "\u2A04", xutri: "\u25B3", xvee: "\u22C1", xwedge: "\u22C0", Yacute: "\xDD", yacute: "\xFD", YAcy: "\u042F", yacy: "\u044F", Ycirc: "\u0176", ycirc: "\u0177", Ycy: "\u042B", ycy: "\u044B", yen: "\xA5", Yfr: "\u{1D51C}", yfr: "\u{1D536}", YIcy: "\u0407", yicy: "\u0457", Yopf: "\u{1D550}", yopf: "\u{1D56A}", Yscr: "\u{1D4B4}", yscr: "\u{1D4CE}", YUcy: "\u042E", yucy: "\u044E", Yuml: "\u0178", yuml: "\xFF", Zacute: "\u0179", zacute: "\u017A", Zcaron: "\u017D", zcaron: "\u017E", Zcy: "\u0417", zcy: "\u0437", Zdot: "\u017B", zdot: "\u017C", zeetrf: "\u2128", ZeroWidthSpace: "\u200B", Zeta: "\u0396", zeta: "\u03B6", Zfr: "\u2128", zfr: "\u{1D537}", ZHcy: "\u0416", zhcy: "\u0436", zigrarr: "\u21DD", Zopf: "\u2124", zopf: "\u{1D56B}", Zscr: "\u{1D4B5}", zscr: "\u{1D4CF}", zwj: "\u200D", zwnj: "\u200C" }), e2.entityMap = e2.HTML_ENTITIES;
@@ -9572,10 +9575,10 @@ ${a.join("\n")}
           }
           var l = /[-\x09\x0A\x0D\x20-\x2C\x2E-\uD7FF\uE000-\uFFFD]/;
           n2 && (l = a("[", o(l), "\\u{10000}-\\u{10FFFF}", "]"));
-          var c = new RegExp("[^" + o(l) + "]", n2 ? "u" : ""), u = /[\x20\x09\x0D\x0A]/, d = o(u), h = a(u, "+"), m = a(u, "*"), p = /[:_a-zA-Z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/;
+          var c = new RegExp("[^" + o(l) + "]", n2 ? "u" : ""), u = /[\x20\x09\x0D\x0A]/, d = o(u), m = a(u, "+"), h = a(u, "*"), p = /[:_a-zA-Z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/;
           n2 && (p = a("[", o(p), "\\u{10000}-\\u{10FFFF}", "]"));
-          var f = a("[", o(p), o(/[-.0-9\xB7]/), o(/[\u0300-\u036F\u203F-\u2040]/), "]"), g = a(p, f, "*"), x = a("^", g, "$"), b = a(f, "+"), v = a("&", g, ";"), y = s(/&#[0-9]+;|&#x[0-9a-fA-F]+;/), w = s(v, "|", y), E = a("%", g, ";"), A = s(a('"', s(/[^%&"]/, "|", E, "|", w), "*", '"'), "|", a("'", s(/[^%&']/, "|", E, "|", w), "*", "'")), C = s('"', s(/[^<&"]/, "|", w), "*", '"', "|", "'", s(/[^<&']/, "|", w), "*", "'"), S = a(i(p, ":"), i(f, ":"), "*"), T = a("^", S, "$"), _ = a(S, s(":", S), "?"), N = a("^", _, "$"), q = a("(", _, ")"), k = s(/"[^"]*"|'[^']*'/), L = a(/^<\?/, "(", g, ")", s(h, "(?!", u, ")(", l, "*?)"), "?", /\?>/), D = /[\x20\x0D\x0Aa-zA-Z0-9-'()+,./:=?;!*#@$_%]/, O = s('"', D, '*"', "|", "'", i(D, "'"), "*'"), I = "<!--", $ = a(I, s(i(l, "-"), "|", a("-", i(l, "-"))), "*", "-->"), R = "#PCDATA", M = s(a(/\(/, m, R, s(m, /\|/, m, _), "*", m, /\)\*/), "|", a(/\(/, m, R, m, /\)/)), B = s("EMPTY", "|", "ANY", "|", M, "|", a(/\([^>]+\)/, /[?*+]?/)), P = a("<!ELEMENT", h, s(_, "|", E), h, s(B, "|", E), m, ">"), F = a("NOTATION", h, /\(/, m, g, s(m, /\|/, m, g), "*", m, /\)/), H = a(/\(/, m, b, s(m, /\|/, m, b), "*", m, /\)/), U = s(F, "|", H), j = s(/CDATA|ID|IDREF|IDREFS|ENTITY|ENTITIES|NMTOKEN|NMTOKENS/, "|", U), z = s(/#REQUIRED|#IMPLIED/, "|", s(s("#FIXED", h), "?", C)), W = a("<!ATTLIST", h, g, s(h, g, h, j, h, z), "*", m, ">"), G = "about:legacy-compat", V = s('"' + G + '"', "|", "'" + G + "'"), X = "SYSTEM", J = "PUBLIC", Y = s(s(X, h, k), "|", s(J, h, O, h, k)), Z = a("^", s(s(X, h, "(?<SystemLiteralOnly>", k, ")"), "|", s(J, h, "(?<PubidLiteral>", O, ")", h, "(?<SystemLiteral>", k, ")"))), K = a("^", O, "$"), Q = a("^", k, "$"), tt = s(h, "NDATA", h, g), et = "<!ENTITY", rt = a(et, h, g, h, s(A, "|", s(Y, tt, "?")), m, ">"), nt = s(A, "|", Y), ot = s(rt, "|", a(et, h, "%", h, g, h, nt, m, ">")), it = a(J, h, O), at = a("<!NOTATION", h, g, h, s(Y, "|", it), m, ">"), st = a(m, "=", m), lt = /1[.]\d+/, ct = a(h, "version", st, s("'", lt, "'", "|", '"', lt, '"')), ut = /[A-Za-z][-A-Za-z0-9._]*/, dt = a(/^<\?xml/, ct, s(h, "encoding", st, s('"', ut, '"', "|", "'", ut, "'")), "?", s(h, "standalone", st, s("'", s("yes", "|", "no"), "'", "|", '"', s("yes", "|", "no"), '"')), "?", m, /\?>/), ht = a(l, "*?", /\]\]>/), mt = a(/<!\[CDATA\[/, ht);
-          e2.chars = o, e2.chars_without = i, e2.detectUnicodeSupport = r2, e2.reg = a, e2.regg = s, e2.ABOUT_LEGACY_COMPAT = G, e2.ABOUT_LEGACY_COMPAT_SystemLiteral = V, e2.AttlistDecl = W, e2.CDATA_START = "<![CDATA[", e2.CDATA_END = "]]>", e2.CDSect = mt, e2.Char = l, e2.Comment = $, e2.COMMENT_START = I, e2.COMMENT_END = "-->", e2.DOCTYPE_DECL_START = "<!DOCTYPE", e2.elementdecl = P, e2.EntityDecl = ot, e2.EntityValue = A, e2.ExternalID = Y, e2.ExternalID_match = Z, e2.Name = g, e2.Name_exact = x, e2.NCName_exact = T, e2.NotationDecl = at, e2.Reference = w, e2.PEReference = E, e2.PI = L, e2.PUBLIC = J, e2.PubidLiteral = O, e2.PubidLiteral_match = K, e2.QName = _, e2.QName_exact = N, e2.QName_group = q, e2.S = h, e2.SChar_s = d, e2.S_OPT = m, e2.SYSTEM = X, e2.SystemLiteral = k, e2.SystemLiteral_match = Q, e2.InvalidChar = c, e2.UNICODE_REPLACEMENT_CHARACTER = "\uFFFD", e2.UNICODE_SUPPORT = n2, e2.XMLDecl = dt;
+          var f = a("[", o(p), o(/[-.0-9\xB7]/), o(/[\u0300-\u036F\u203F-\u2040]/), "]"), g = a(p, f, "*"), x = a("^", g, "$"), b = a(f, "+"), v = a("&", g, ";"), y = s(/&#[0-9]+;|&#x[0-9a-fA-F]+;/), w = s(v, "|", y), E = a("%", g, ";"), A = s(a('"', s(/[^%&"]/, "|", E, "|", w), "*", '"'), "|", a("'", s(/[^%&']/, "|", E, "|", w), "*", "'")), C = s('"', s(/[^<&"]/, "|", w), "*", '"', "|", "'", s(/[^<&']/, "|", w), "*", "'"), S = a(i(p, ":"), i(f, ":"), "*"), T = a("^", S, "$"), _ = a(S, s(":", S), "?"), N = a("^", _, "$"), q = a("(", _, ")"), k = s(/"[^"]*"|'[^']*'/), L = a(/^<\?/, "(", g, ")", s(m, "(?!", u, ")(", l, "*?)"), "?", /\?>/), D = /[\x20\x0D\x0Aa-zA-Z0-9-'()+,./:=?;!*#@$_%]/, O = s('"', D, '*"', "|", "'", i(D, "'"), "*'"), I = "<!--", $ = a(I, s(i(l, "-"), "|", a("-", i(l, "-"))), "*", "-->"), R = "#PCDATA", M = s(a(/\(/, h, R, s(h, /\|/, h, _), "*", h, /\)\*/), "|", a(/\(/, h, R, h, /\)/)), B = s("EMPTY", "|", "ANY", "|", M, "|", a(/\([^>]+\)/, /[?*+]?/)), P = a("<!ELEMENT", m, s(_, "|", E), m, s(B, "|", E), h, ">"), F = a("NOTATION", m, /\(/, h, g, s(h, /\|/, h, g), "*", h, /\)/), H = a(/\(/, h, b, s(h, /\|/, h, b), "*", h, /\)/), U = s(F, "|", H), j = s(/CDATA|ID|IDREF|IDREFS|ENTITY|ENTITIES|NMTOKEN|NMTOKENS/, "|", U), z = s(/#REQUIRED|#IMPLIED/, "|", s(s("#FIXED", m), "?", C)), W = a("<!ATTLIST", m, g, s(m, g, m, j, m, z), "*", h, ">"), G = "about:legacy-compat", V = s('"' + G + '"', "|", "'" + G + "'"), X = "SYSTEM", J = "PUBLIC", Y = s(s(X, m, k), "|", s(J, m, O, m, k)), Z = a("^", s(s(X, m, "(?<SystemLiteralOnly>", k, ")"), "|", s(J, m, "(?<PubidLiteral>", O, ")", m, "(?<SystemLiteral>", k, ")"))), K = a("^", O, "$"), Q = a("^", k, "$"), tt = s(m, "NDATA", m, g), et = "<!ENTITY", rt = a(et, m, g, m, s(A, "|", s(Y, tt, "?")), h, ">"), nt = s(A, "|", Y), ot = s(rt, "|", a(et, m, "%", m, g, m, nt, h, ">")), it = a(J, m, O), at = a("<!NOTATION", m, g, m, s(Y, "|", it), h, ">"), st = a(h, "=", h), lt = /1[.]\d+/, ct = a(m, "version", st, s("'", lt, "'", "|", '"', lt, '"')), ut = /[A-Za-z][-A-Za-z0-9._]*/, dt = a(/^<\?xml/, ct, s(m, "encoding", st, s('"', ut, '"', "|", "'", ut, "'")), "?", s(m, "standalone", st, s("'", s("yes", "|", "no"), "'", "|", '"', s("yes", "|", "no"), '"')), "?", h, /\?>/), mt = a(l, "*?", /\]\]>/), ht = a(/<!\[CDATA\[/, mt);
+          e2.chars = o, e2.chars_without = i, e2.detectUnicodeSupport = r2, e2.reg = a, e2.regg = s, e2.ABOUT_LEGACY_COMPAT = G, e2.ABOUT_LEGACY_COMPAT_SystemLiteral = V, e2.AttlistDecl = W, e2.CDATA_START = "<![CDATA[", e2.CDATA_END = "]]>", e2.CDSect = ht, e2.Char = l, e2.Comment = $, e2.COMMENT_START = I, e2.COMMENT_END = "-->", e2.DOCTYPE_DECL_START = "<!DOCTYPE", e2.elementdecl = P, e2.EntityDecl = ot, e2.EntityValue = A, e2.ExternalID = Y, e2.ExternalID_match = Z, e2.Name = g, e2.Name_exact = x, e2.NCName_exact = T, e2.NotationDecl = at, e2.Reference = w, e2.PEReference = E, e2.PI = L, e2.PUBLIC = J, e2.PubidLiteral = O, e2.PubidLiteral_match = K, e2.QName = _, e2.QName_exact = N, e2.QName_group = q, e2.S = m, e2.SChar_s = d, e2.S_OPT = h, e2.SYSTEM = X, e2.SystemLiteral = k, e2.SystemLiteral_match = Q, e2.InvalidChar = c, e2.UNICODE_REPLACEMENT_CHARACTER = "\uFFFD", e2.UNICODE_SUPPORT = n2, e2.XMLDecl = dt;
         }, 8978(t2, e2, r2) {
           var n2 = r2(4582);
           e2.assign = n2.assign, e2.hasDefaultHTMLNamespace = n2.hasDefaultHTMLNamespace, e2.isHTMLMimeType = n2.isHTMLMimeType, e2.isValidMimeType = n2.isValidMimeType, e2.MIME_TYPE = n2.MIME_TYPE, e2.NAMESPACE = n2.NAMESPACE;
@@ -9586,10 +9589,10 @@ ${a.join("\n")}
           var a = r2(5752);
           e2.DOMParser = a.DOMParser, e2.normalizeLineEndings = a.normalizeLineEndings, e2.onErrorStopParsing = a.onErrorStopParsing, e2.onWarningStopParsing = a.onWarningStopParsing;
         }, 4466(t2, e2, r2) {
-          var n2 = r2(4582), o = r2(2763), i = r2(2983), a = n2.isHTMLEscapableRawTextElement, s = n2.isHTMLMimeType, l = n2.isHTMLRawTextElement, c = n2.hasOwn, u = n2.NAMESPACE, d = i.ParseError, h = i.DOMException;
-          function m() {
+          var n2 = r2(4582), o = r2(2763), i = r2(2983), a = n2.isHTMLEscapableRawTextElement, s = n2.isHTMLMimeType, l = n2.isHTMLRawTextElement, c = n2.hasOwn, u = n2.NAMESPACE, d = i.ParseError, m = i.DOMException;
+          function h() {
           }
-          m.prototype = { parse: function(t3, e3, r3) {
+          h.prototype = { parse: function(t3, e3, r3) {
             var i2 = this.domBuilder;
             i2.startDocument(), (function(t4, e4) {
               for (var r4 in t4) c(t4, r4) && (e4[r4] = t4[r4]);
@@ -9603,7 +9606,7 @@ ${a.join("\n")}
                 }
                 return String.fromCharCode(t5);
               }
-              function m2(t5) {
+              function h2(t5) {
                 var e5 = ";" === t5[t5.length - 1] ? t5 : t5 + ";";
                 if (!l2 && e5 !== t5) return a2.error("EntityRef: expecting ;"), t5;
                 var n3 = o.Reference.exec(e5);
@@ -9613,7 +9616,7 @@ ${a.join("\n")}
               }
               function v2(e5) {
                 if (e5 > k) {
-                  var r5 = t4.substring(k, e5).replace(p, m2);
+                  var r5 = t4.substring(k, e5).replace(p, h2);
                   T && _(k), i3.characters(r5, 0, e5 - k), k = e5;
                 }
               }
@@ -9672,7 +9675,7 @@ ${a.join("\n")}
                       break;
                     default:
                       T && _(L);
-                      var W = new E(), G = N[N.length - 1].currentNSMap, V = ($ = g(t4, L, W, G, m2, a2, l2), W.length);
+                      var W = new E(), G = N[N.length - 1].currentNSMap, V = ($ = g(t4, L, W, G, h2, a2, l2), W.length);
                       if (W.closed || (l2 && n2.isHTMLVoidElement(W.tagName) ? W.closed = true : q.push(W.tagName)), T && V) {
                         for (var X = f(T, {}), J = 0; J < V; J++) {
                           var Y = W[J];
@@ -9680,11 +9683,11 @@ ${a.join("\n")}
                         }
                         i3.locator = X, x(W, i3, G) && N.push(W), i3.locator = T;
                       } else x(W, i3, G) && N.push(W);
-                      l2 && !W.closed ? $ = b(t4, $, W.tagName, m2, i3) : $++;
+                      l2 && !W.closed ? $ = b(t4, $, W.tagName, h2, i3) : $++;
                   }
                 } catch (t5) {
                   if (t5 instanceof d) throw t5;
-                  if (t5 instanceof h) return a2.fatalError("Error constructing the DOM: " + t5.name + ": " + t5.message, t5);
+                  if (t5 instanceof m) return a2.fatalError("Error constructing the DOM: " + t5.name + ": " + t5.message, t5);
                   a2.error("element parse error: " + t5), $ = -1;
                 }
                 $ > k ? k = $ : v2(Math.max(L, k) + 1);
@@ -9700,9 +9703,9 @@ ${a.join("\n")}
               return c(r3.attributeNames, t4) ? i2.fatalError("Attribute " + t4 + " redefined") : !a2 && e4.indexOf("<") >= 0 ? i2.fatalError("Unescaped '<' not allowed in attributes values") : void r3.addValue(t4, e4.replace(/[\t\n\r]/g, " ").replace(p, o2), n4);
             }
             for (var l2, u2 = ++e3, d2 = 0; ; ) {
-              var h2 = t3.charAt(u2);
-              if (0 === d2 && "<" === h2) throw new Error("unexpected < in tag name: " + t3.slice(e3, u2));
-              switch (h2) {
+              var m2 = t3.charAt(u2);
+              if (0 === d2 && "<" === m2) throw new Error("unexpected < in tag name: " + t3.slice(e3, u2));
+              switch (m2) {
                 case "=":
                   if (1 === d2) l2 = t3.slice(e3, u2), d2 = 3;
                   else {
@@ -9713,11 +9716,11 @@ ${a.join("\n")}
                 case "'":
                 case '"':
                   if (3 === d2 || 1 === d2) {
-                    if (1 === d2 && (i2.warning('attribute value must after "="'), l2 = t3.slice(e3, u2)), e3 = u2 + 1, !((u2 = t3.indexOf(h2, e3)) > 0)) throw new Error("attribute value no end '" + h2 + "' match");
-                    s2(l2, m2 = t3.slice(e3, u2), e3 - 1), d2 = 5;
+                    if (1 === d2 && (i2.warning('attribute value must after "="'), l2 = t3.slice(e3, u2)), e3 = u2 + 1, !((u2 = t3.indexOf(m2, e3)) > 0)) throw new Error("attribute value no end '" + m2 + "' match");
+                    s2(l2, h2 = t3.slice(e3, u2), e3 - 1), d2 = 5;
                   } else {
                     if (4 != d2) throw new Error('attribute value must after "="');
-                    s2(l2, m2 = t3.slice(e3, u2), e3), i2.warning('attribute "' + l2 + '" missed start quot(' + h2 + ")!!"), e3 = u2 + 1, d2 = 5;
+                    s2(l2, h2 = t3.slice(e3, u2), e3), i2.warning('attribute "' + l2 + '" missed start quot(' + m2 + ")!!"), e3 = u2 + 1, d2 = 5;
                   }
                   break;
                 case "/":
@@ -9750,18 +9753,18 @@ ${a.join("\n")}
                       break;
                     case 4:
                     case 1:
-                      "/" === (m2 = t3.slice(e3, u2)).slice(-1) && (r3.closed = true, m2 = m2.slice(0, -1));
+                      "/" === (h2 = t3.slice(e3, u2)).slice(-1) && (r3.closed = true, h2 = h2.slice(0, -1));
                     case 2:
-                      2 === d2 && (m2 = l2), 4 == d2 ? (i2.warning('attribute "' + m2 + '" missed quot(")!'), s2(l2, m2, e3)) : (a2 || i2.warning('attribute "' + m2 + '" missed value!! "' + m2 + '" instead!!'), s2(m2, m2, e3));
+                      2 === d2 && (h2 = l2), 4 == d2 ? (i2.warning('attribute "' + h2 + '" missed quot(")!'), s2(l2, h2, e3)) : (a2 || i2.warning('attribute "' + h2 + '" missed value!! "' + h2 + '" instead!!'), s2(h2, h2, e3));
                       break;
                     case 3:
                       if (!a2) return i2.fatalError(`AttValue: ' or " expected`);
                   }
                   return u2;
                 case "\x80":
-                  h2 = " ";
+                  m2 = " ";
                 default:
-                  if (h2 <= " ") switch (d2) {
+                  if (m2 <= " ") switch (d2) {
                     case 0:
                       r3.setTagName(t3.slice(e3, u2)), d2 = 6;
                       break;
@@ -9769,8 +9772,8 @@ ${a.join("\n")}
                       l2 = t3.slice(e3, u2), d2 = 2;
                       break;
                     case 4:
-                      var m2 = t3.slice(e3, u2);
-                      i2.warning('attribute "' + m2 + '" missed quot(")!!'), s2(l2, m2, e3);
+                      var h2 = t3.slice(e3, u2);
+                      i2.warning('attribute "' + h2 + '" missed quot(")!!'), s2(l2, h2, e3);
                     case 5:
                       d2 = 6;
                   }
@@ -9796,16 +9799,16 @@ ${a.join("\n")}
           function x(t3, e3, r3) {
             for (var n3 = t3.tagName, o2 = null, i2 = t3.length; i2--; ) {
               var a2 = t3[i2], s2 = a2.qName, l2 = a2.value;
-              if ((p2 = s2.indexOf(":")) > 0) var d2 = a2.prefix = s2.slice(0, p2), h2 = s2.slice(p2 + 1), m2 = "xmlns" === d2 && h2;
-              else h2 = s2, d2 = null, m2 = "xmlns" === s2 && "";
-              a2.localName = h2, false !== m2 && (null == o2 && (o2 = /* @__PURE__ */ Object.create(null), r3 = Object.create(r3)), r3[m2] = o2[m2] = l2, a2.uri = u.XMLNS, e3.startPrefixMapping(m2, l2));
+              if ((p2 = s2.indexOf(":")) > 0) var d2 = a2.prefix = s2.slice(0, p2), m2 = s2.slice(p2 + 1), h2 = "xmlns" === d2 && m2;
+              else m2 = s2, d2 = null, h2 = "xmlns" === s2 && "";
+              a2.localName = m2, false !== h2 && (null == o2 && (o2 = /* @__PURE__ */ Object.create(null), r3 = Object.create(r3)), r3[h2] = o2[h2] = l2, a2.uri = u.XMLNS, e3.startPrefixMapping(h2, l2));
             }
             for (i2 = t3.length; i2--; ) (a2 = t3[i2]).prefix && ("xml" === a2.prefix && (a2.uri = u.XML), "xmlns" !== a2.prefix && (a2.uri = r3[a2.prefix]));
             var p2;
-            (p2 = n3.indexOf(":")) > 0 ? (d2 = t3.prefix = n3.slice(0, p2), h2 = t3.localName = n3.slice(p2 + 1)) : (d2 = null, h2 = t3.localName = n3);
+            (p2 = n3.indexOf(":")) > 0 ? (d2 = t3.prefix = n3.slice(0, p2), m2 = t3.localName = n3.slice(p2 + 1)) : (d2 = null, m2 = t3.localName = n3);
             var f2 = t3.uri = r3[d2 || ""];
-            if (e3.startElement(f2, h2, n3, t3), !t3.closed) return t3.currentNSMap = r3, t3.localNSMap = o2, true;
-            if (e3.endElement(f2, h2, n3), o2) for (d2 in o2) c(o2, d2) && e3.endPrefixMapping(d2);
+            if (e3.startElement(f2, m2, n3, t3), !t3.closed) return t3.currentNSMap = r3, t3.localNSMap = o2, true;
+            if (e3.endElement(f2, m2, n3), o2) for (d2 in o2) c(o2, d2) && e3.endPrefixMapping(d2);
           }
           function b(t3, e3, r3, n3, o2) {
             var i2 = a(r3);
@@ -9942,7 +9945,7 @@ ${a.join("\n")}
             return this[t3].uri;
           }, getValue: function(t3) {
             return this[t3].value;
-          } }, e2.XMLReader = m, e2.parseUtils = v, e2.parseDoctypeCommentOrCData = y;
+          } }, e2.XMLReader = h, e2.parseUtils = v, e2.parseDoctypeCommentOrCData = y;
         }, 2640(t2, e2) {
           Object.defineProperty(e2, "__esModule", { value: true }), e2.TW_ARBITRARY_RE = e2.TW_SPECIAL_CLASS_RE = e2.TW_COLOR_CLASS_RE = e2.TAILWIND_SPECIAL = e2.TAILWIND_COLORS = e2.ALLOWED_ATTRIBUTES_DEBUG = e2.ALLOWED_ATTRIBUTES = e2.ALLOWED_EMPTY_ELEMENTS = e2.FOOTNOTE_LIST_SELECTORS = e2.FOOTNOTE_INLINE_REFERENCES = e2.TEST_ATTRIBUTES_SELECTOR = e2.PARTIAL_SELECTORS_ANCHORED_REGEX = e2.PARTIAL_SELECTORS_REGEX = e2.PARTIAL_SELECTORS = e2.TEST_ATTRIBUTES = e2.EXACT_SELECTORS_JOINED = e2.EXACT_SELECTORS = e2.HIDDEN_EXACT_SKIP_SELECTOR = e2.HIDDEN_EXACT_SELECTOR = e2.CONTENT_ELEMENT_SELECTOR = e2.INLINE_ELEMENTS = e2.PRESERVE_ELEMENTS = e2.BLOCK_LEVEL_ELEMENTS = e2.BLOCK_ELEMENTS_SET = e2.BLOCK_ELEMENTS_SELECTOR = e2.BLOCK_ELEMENTS = e2.MOBILE_WIDTH = e2.ENTRY_POINT_ELEMENTS = void 0, e2.ENTRY_POINT_ELEMENTS = ["#post", ".post-content", ".post-body", ".article-content", "#article-content", ".js-article-content", ".article_post", ".article-wrapper", ".entry-content", ".content-article", ".instapaper_body", ".post", ".markdown-body", "article", '[role="article"]', "main", '[role="main"]', ".article-body", "#content", "body"], e2.MOBILE_WIDTH = 600, e2.BLOCK_ELEMENTS = ["div", "section", "article", "main", "aside", "header", "footer", "nav", "content"], e2.BLOCK_ELEMENTS_SELECTOR = e2.BLOCK_ELEMENTS.join(","), e2.BLOCK_ELEMENTS_SET = new Set(e2.BLOCK_ELEMENTS), e2.BLOCK_LEVEL_ELEMENTS = /* @__PURE__ */ new Set([...e2.BLOCK_ELEMENTS, "p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd", "pre", "blockquote", "figure", "figcaption", "table", "thead", "tbody", "tfoot", "tr", "td", "th", "details", "summary", "address", "hr", "form", "fieldset"]), e2.PRESERVE_ELEMENTS = /* @__PURE__ */ new Set(["pre", "code", "table", "thead", "tbody", "tr", "td", "th", "ul", "ol", "li", "dl", "dt", "dd", "figure", "figcaption", "picture", "details", "summary", "blockquote", "form", "fieldset"]), e2.INLINE_ELEMENTS = /* @__PURE__ */ new Set(["a", "span", "strong", "em", "i", "b", "u", "code", "br", "small", "sub", "sup", "mark", "date", "del", "ins", "q", "abbr", "cite", "relative-time", "time", "font"]), e2.CONTENT_ELEMENT_SELECTOR = ["math", "[data-mathml]", ".katex", ".katex-mathml", ".katex-display", ".MathJax", ".MathJax_Display", ".MathJax_SVG", "mjx-container", "pre", "code", "table", "img", "picture", "video", "blockquote", "figure"].join(", ");
           const r2 = ["[hidden]", '[aria-hidden="true"]', ".hidden", ".invisible"], n2 = r2.map(((t3) => '[aria-hidden="true"]' === t3 ? '[aria-hidden="true"]:not([class*="math"]):not(svg):not([class*="paywall"])' : t3));
@@ -9964,7 +9967,7 @@ ${a.join("\n")}
             let a2 = null, s2 = null, l2 = i2.nextNode();
             for (; l2; ) {
               const t4 = l2;
-              if (m(t4)) {
+              if (h(t4)) {
                 if (u.has(t4.tagName)) {
                   a2 = t4;
                   break;
@@ -9978,7 +9981,7 @@ ${a.join("\n")}
               let t4 = s2;
               for (; ; ) {
                 let e4 = null, r4 = false;
-                for (const n3 of t4.children) if (m(n3)) {
+                for (const n3 of t4.children) if (h(n3)) {
                   if (e4) {
                     r4 = true;
                     break;
@@ -9994,11 +9997,11 @@ ${a.join("\n")}
           }, e2.isAboveContentStart = function(t3, e3) {
             return !!e3 && (0, o.isNodeBefore)(t3, e3);
           };
-          const n2 = r2(2552), o = r2(639), i = /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*|\d{4}[-/]\d{1,2}[-/]\d{1,2})/i, a = /^by\s+\S/i, s = /[.!?]/, l = /\b(?:isHidden(?:-[A-Za-z0-9_]+)?|is-hidden)\b/, c = /* @__PURE__ */ new Set(["P", "DIV", "SECTION", "ARTICLE", "BLOCKQUOTE", "FONT"]), u = /* @__PURE__ */ new Set(["P", "BLOCKQUOTE", "FONT"]), d = '[role="dialog"], [role="alertdialog"]', h = `aside, nav, header, footer, form, ${d}`;
-          function m(t3) {
+          const n2 = r2(2552), o = r2(639), i = /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*|\d{4}[-/]\d{1,2}[-/]\d{1,2})/i, a = /^by\s+\S/i, s = /[.!?]/, l = /\b(?:isHidden(?:-[A-Za-z0-9_]+)?|is-hidden)\b/, c = /* @__PURE__ */ new Set(["P", "DIV", "SECTION", "ARTICLE", "BLOCKQUOTE", "FONT"]), u = /* @__PURE__ */ new Set(["P", "BLOCKQUOTE", "FONT"]), d = '[role="dialog"], [role="alertdialog"]', m = `aside, nav, header, footer, form, ${d}`;
+          function h(t3) {
             if (!t3.tagName) return false;
             if (!c.has(t3.tagName)) return false;
-            if (t3.closest(h)) return false;
+            if (t3.closest(m)) return false;
             const e3 = "string" == typeof t3.className ? t3.className : "";
             if (l.test(e3)) return false;
             if (t3.querySelector(d)) return false;
@@ -10039,7 +10042,7 @@ ${a.join("\n")}
             }));
           };
           Object.defineProperty(e2, "__esModule", { value: true }), e2.Defuddle = void 0;
-          const o = r2(1608), i = r2(1917), a = r2(2640), s = r2(4840), l = r2(3610), c = r2(7726), u = r2(2649), d = r2(3550), h = r2(2408), m = r2(8983), p = r2(7393), f = r2(3172), g = r2(662), x = r2(2552), b = r2(639), v = /* @__PURE__ */ new Set(["title", "author", "published", "site", "description", "image", "language"]), y = /^(?:large|medium|small|thumb|thumbnail|full|original|scaled|\d+x\d+|\d+x|[wh]\d+|\d+[wh])$/;
+          const o = r2(1608), i = r2(1917), a = r2(2640), s = r2(4840), l = r2(3610), c = r2(7726), u = r2(2649), d = r2(3550), m = r2(2408), h = r2(8983), p = r2(7393), f = r2(3172), g = r2(662), x = r2(2552), b = r2(639), v = /* @__PURE__ */ new Set(["title", "author", "published", "site", "description", "image", "language"]), y = /^(?:large|medium|small|thumb|thumbnail|full|original|scaled|\d+x\d+|\d+x|[wh]\d+|\d+[wh])$/;
           function w(t3) {
             let e3 = t3;
             try {
@@ -10468,7 +10471,7 @@ ${t5}`)));
                 }
                 this._mobileStyles || (this._mobileStyles = this._evaluateMediaQueries(this.doc));
                 const N = this._mobileStyles;
-                this._smallImages || (this._smallImages = (0, h.findSmallImages)(this.doc, this.debug));
+                this._smallImages || (this._smallImages = (0, m.findSmallImages)(this.doc, this.debug));
                 const q = this._smallImages;
                 let k;
                 E2("cloneDocument", (() => {
@@ -10507,9 +10510,9 @@ ${t5}`)));
                 })), E2("standardizeFootnotesCallouts", (() => {
                   A.standardize && ((0, l.standardizeFootnotes)(L), (0, c.standardizeCallouts)(L));
                 })), E2("removeSmallImages", (() => {
-                  A.removeSmallImages && (0, h.removeSmallImages)(k, q, this.debug);
+                  A.removeSmallImages && (0, m.removeSmallImages)(k, q, this.debug);
                 })), E2("removeHiddenElements", (() => {
-                  A.removeHiddenElements && (0, m.removeHiddenElements)(k, this.debug, C);
+                  A.removeHiddenElements && (0, h.removeHiddenElements)(k, this.debug, C);
                 })), E2("removeEyebrowLabel", (() => {
                   A.removeContentPatterns && L && (0, f.removeEyebrowLabel)(L, this.debug, C);
                 })), E2("removeBySelector", (() => {
@@ -10838,8 +10841,8 @@ ${t5}`)));
             }
             buildExtractorResponse(t3, e3, r3, n3, o2) {
               var i2, a2, s2, l2, c2, u2;
-              const d2 = this._sanitizeExtractorHtml(t3.contentHtml), h2 = this.getExtractorVariables(t3.variables);
-              return Object.assign({ content: d2, title: (null === (i2 = t3.variables) || void 0 === i2 ? void 0 : i2.title) || e3.title, description: (null === (a2 = t3.variables) || void 0 === a2 ? void 0 : a2.description) || e3.description, domain: e3.domain, favicon: e3.favicon, image: e3.image, language: (null === (s2 = t3.variables) || void 0 === s2 ? void 0 : s2.language) || e3.language, published: (null === (l2 = t3.variables) || void 0 === l2 ? void 0 : l2.published) || e3.published, author: (null === (c2 = t3.variables) || void 0 === c2 ? void 0 : c2.author) || e3.author, site: (null === (u2 = t3.variables) || void 0 === u2 ? void 0 : u2.site) || e3.site, schemaOrgData: e3.schemaOrgData, wordCount: this.countHtmlWords(d2), parseTime: Math.round(Date.now() - r3), extractorType: n3.constructor.name.replace("Extractor", "").toLowerCase(), metaTags: o2 }, h2 ? { variables: h2 } : {});
+              const d2 = this._sanitizeExtractorHtml(t3.contentHtml), m2 = this.getExtractorVariables(t3.variables);
+              return Object.assign({ content: d2, title: (null === (i2 = t3.variables) || void 0 === i2 ? void 0 : i2.title) || e3.title, description: (null === (a2 = t3.variables) || void 0 === a2 ? void 0 : a2.description) || e3.description, domain: e3.domain, favicon: e3.favicon, image: e3.image, language: (null === (s2 = t3.variables) || void 0 === s2 ? void 0 : s2.language) || e3.language, published: (null === (l2 = t3.variables) || void 0 === l2 ? void 0 : l2.published) || e3.published, author: (null === (c2 = t3.variables) || void 0 === c2 ? void 0 : c2.author) || e3.author, site: (null === (u2 = t3.variables) || void 0 === u2 ? void 0 : u2.site) || e3.site, schemaOrgData: e3.schemaOrgData, wordCount: this.countHtmlWords(d2), parseTime: Math.round(Date.now() - r3), extractorType: n3.constructor.name.replace("Extractor", "").toLowerCase(), metaTags: o2 }, m2 ? { variables: m2 } : {});
             }
             _sanitizeExtractorHtml(t3) {
               if (!t3) return t3;
@@ -11002,8 +11005,8 @@ ${t5}`)));
               }
               return e4;
             };
-            let h = "";
-            if (t3.matches(".syntaxhighlighter, .wp-block-syntaxhighlighter-code") && (h = ((t4) => {
+            let m = "";
+            if (t3.matches(".syntaxhighlighter, .wp-block-syntaxhighlighter-code") && (m = ((t4) => {
               const e4 = t4.querySelector(".syntaxhighlighter table .code .container");
               if (e4) return Array.from(e4.children).map(((t5) => {
                 const e5 = Array.from(t5.querySelectorAll("code")).map(((t6) => {
@@ -11018,29 +11021,29 @@ ${t5}`)));
                 const e5 = Array.from(t5.querySelectorAll("code")).map(((t6) => t6.textContent || "")).join("");
                 return e5 || t5.textContent || "";
               })).join("\n") : "";
-            })(t3)), !h && c) h = d(c);
-            else if (!h) {
+            })(t3)), !m && c) m = d(c);
+            else if (!m) {
               let e4 = t3;
               if ("PRE" !== t3.tagName && "CODE" !== t3.tagName) {
                 const r4 = Array.from(t3.querySelectorAll("pre")), n3 = r4.find(((t4) => t4.querySelector('code[data-lang], code[class*="language-"], .line, [data-line]'))) || r4.find(((t4) => t4.querySelector("span[class]") && !t4.classList.contains("lineno")));
                 n3 && (e4 = n3);
               }
-              h = d(e4);
+              m = d(e4);
             }
-            if (t3.matches("code.hl.block")) h = h.replace(/^[ \t]+|[ \t]+$/g, "").replace(/\t/g, "    ").replace(/\u00a0/g, " ").replace(/^\n+/, "");
+            if (t3.matches("code.hl.block")) m = m.replace(/^[ \t]+|[ \t]+$/g, "").replace(/\t/g, "    ").replace(/\u00a0/g, " ").replace(/^\n+/, "");
             else {
-              h = h.replace(/\t/g, "    ").replace(/\u00a0/g, " ");
-              const t4 = h.split("\n");
+              m = m.replace(/\t/g, "    ").replace(/\u00a0/g, " ");
+              const t4 = m.split("\n");
               let e4 = 1 / 0;
               for (const r4 of t4) {
                 const t5 = r4.search(/\S/);
                 t5 > -1 && (e4 = Math.min(e4, t5));
               }
-              e4 === 1 / 0 && (e4 = 0), e4 > 0 && (h = t4.map(((t5) => t5.slice(e4))).join("\n")), h = h.replace(/^\s+|\s+$/g, "").replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "").replace(/\n+$/, "");
+              e4 === 1 / 0 && (e4 = 0), e4 > 0 && (m = t4.map(((t5) => t5.slice(e4))).join("\n")), m = m.replace(/^\s+|\s+$/g, "").replace(/\n{3,}/g, "\n\n").replace(/^\n+/, "").replace(/\n+$/, "");
             }
-            let m = t3;
-            for (let e4 = 0; e4 < 3 && m; e4++) {
-              const e5 = m.parentElement;
+            let h = t3;
+            for (let e4 = 0; e4 < 3 && h; e4++) {
+              const e5 = h.parentElement;
               if (!e5 || "BODY" === e5.tagName) break;
               if (e5.children.length > 5) break;
               if (null === (r3 = e5.closest) || void 0 === r3 ? void 0 : r3.call(e5, "[data-callout]")) break;
@@ -11052,18 +11055,18 @@ ${t5}`)));
                 const o3 = (e6.textContent || "").trim();
                 (0, n2.countWords)(o3) <= 5 && !e6.querySelector("pre, code, img, svg, table, h1, h2, h3, h4, h5, h6, p, blockquote, ul, ol, hr") && e6.remove();
               }
-              m = e5;
+              h = e5;
             }
             const p = e3.createElement("pre");
             t3.matches("code.hl.block, pre.hl.lean.lean-output") && p.setAttribute("data-verso-code", "true");
             const f = e3.createElement("code");
-            return s && (f.setAttribute("data-lang", s), f.setAttribute("class", `language-${s}`)), f.textContent = h, p.appendChild(f), p;
+            return s && (f.setAttribute("data-lang", s), f.setAttribute("class", `language-${s}`)), f.textContent = m, p.appendChild(f), p;
           } }];
         }, 3610(t2, e2, r2) {
           Object.defineProperty(e2, "__esModule", { value: true }), e2.FOOTNOTE_SECTION_RE = void 0, e2.standardizeFootnotes = function(t3) {
             const e3 = t3.ownerDocument;
             if (!e3) return;
-            new m(e3).standardizeFootnotes(t3);
+            new h(e3).standardizeFootnotes(t3);
           };
           const n2 = r2(2640), o = r2(639), i = r2(2552), a = r2(4840);
           e2.FOOTNOTE_SECTION_RE = /^(foot\s*notes?|end\s*notes?|notes?|references?)$/i;
@@ -11075,7 +11078,7 @@ ${t5}`)));
           function d(...t3) {
             return Math.max(0, ...t3.flatMap(((t4) => Object.keys(t4).map(Number)))) + 1;
           }
-          const h = [{ selector: "sup.footnoteref", extract: (t3) => {
+          const m = [{ selector: "sup.footnoteref", extract: (t3) => {
             var e3;
             const r3 = t3.querySelector('a[id^="footnoteref-"]');
             return (null === (e3 = null == r3 ? void 0 : r3.id.match(/^footnoteref-(\d+)$/)) || void 0 === e3 ? void 0 : e3[1]) || "";
@@ -11105,7 +11108,7 @@ ${t5}`)));
             var e3;
             return (null === (e3 = t3.textContent) || void 0 === e3 ? void 0 : e3.trim()) || "";
           } }, { selector: 'a[id^="fnref"]', extract: (t3) => t3.id.replace("fnref", "").toLowerCase() }, { selector: 'a[data-type="noteref"]', extract: (t3) => u(t3) }];
-          class m {
+          class h {
             constructor(t3) {
               this.pendingRemovals = [], this.createdRefs = /* @__PURE__ */ new Set(), this.doc = t3;
             }
@@ -11250,23 +11253,23 @@ ${t5}`)));
                 r4 >= 2 && r4 >= s2 && (s2 = r4, a2 = e4);
               })), !a2) return;
               const l2 = this.findMatchingFootnoteElements(a2, n3), d2 = new Set(l2.map((({ id: t4 }) => t4)));
-              let h2 = 0, m2 = 0;
+              let m2 = 0, h2 = 0;
               r3.forEach(((t4, e4) => {
-                t4.some(((t5) => a2.contains(t5))) || (h2++, d2.has(e4) && m2++);
-              })), m2 < Math.max(2, Math.ceil(0.75 * h2)) && (a2 = null), l2.forEach((({ el: r4, id: i3 }) => {
+                t4.some(((t5) => a2.contains(t5))) || (m2++, d2.has(e4) && h2++);
+              })), h2 < Math.max(2, Math.ceil(0.75 * m2)) && (a2 = null), l2.forEach((({ el: r4, id: i3 }) => {
                 var a3, s3;
                 if (e3.processedIds.has(i3)) return;
                 const l3 = t3.ownerDocument.createElement("div"), c2 = r4.cloneNode(true), u2 = Array.from(c2.querySelectorAll("a[id]")).find(((t4) => t4.getAttribute("id") === i3));
                 !u2 || (null === (a3 = u2.textContent) || void 0 === a3 ? void 0 : a3.trim()) && !/^\d+[.)]*\s*$/.test(u2.textContent.trim()) || u2.remove();
                 const d3 = c2.querySelector("a[name]");
                 d3 && (null === (s3 = d3.getAttribute("name")) || void 0 === s3 ? void 0 : s3.toLowerCase()) === i3 && d3.remove();
-                const h3 = c2.childNodes[0];
-                h3 && 3 === h3.nodeType && (h3.textContent = h3.textContent.replace(/^\d+\.\s*/, "").replace(/^\s+/, "")), c2.matches("li") ? (0, o.transferContent)(c2, l3) : l3.appendChild(c2);
-                let m3 = r4.nextElementSibling;
-                for (; m3 && !m3.id; ) {
-                  const t4 = this.getChildAnchorId(m3);
+                const m3 = c2.childNodes[0];
+                m3 && 3 === m3.nodeType && (m3.textContent = m3.textContent.replace(/^\d+\.\s*/, "").replace(/^\s+/, "")), c2.matches("li") ? (0, o.transferContent)(c2, l3) : l3.appendChild(c2);
+                let h3 = r4.nextElementSibling;
+                for (; h3 && !h3.id; ) {
+                  const t4 = this.getChildAnchorId(h3);
                   if (t4 && n3.has(t4)) break;
-                  l3.appendChild(m3.cloneNode(true)), m3 = m3.nextElementSibling;
+                  l3.appendChild(h3.cloneNode(true)), h3 = h3.nextElementSibling;
                 }
                 this.addFootnote(e3, i3, l3);
               })), a2 && this.pendingRemovals.push(a2);
@@ -11727,7 +11730,7 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
                   return;
                 }
                 let n3 = "";
-                for (const { selector: e5, extract: r5 } of h) if (t4.matches(e5)) {
+                for (const { selector: e5, extract: r5 } of m) if (t4.matches(e5)) {
                   n3 = r5(t4);
                   break;
                 }
@@ -11782,14 +11785,14 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
                   r4.appendChild(this.createFootnoteReference(t5, e5));
                 })), e4.replaceWith(r4);
               }));
-              const m2 = this.doc.createElement("div");
-              m2.id = "footnotes";
+              const h2 = this.doc.createElement("div");
+              h2.id = "footnotes";
               const p = this.doc.createElement("ol"), f = Object.assign(Object.assign({}, e3), r3);
               this.collectLatexmlFootnotes(t3, f), Object.entries(f).forEach((([t4, e4]) => {
                 p.appendChild(this.createFootnoteItem(parseInt(t4), e4.content, e4.refs));
               })), t3.querySelectorAll(n2.FOOTNOTE_LIST_SELECTORS).forEach(((t4) => t4.remove())), this.pendingRemovals.forEach(((t4) => {
                 t4.parentNode && t4.remove();
-              })), (0, a.removeOrphanedDividers)(t3), p.children.length > 0 && (m2.appendChild(p), t3.appendChild(m2));
+              })), (0, a.removeOrphanedDividers)(t3), p.children.length > 0 && (h2.appendChild(p), t3.appendChild(h2));
             }
           }
         }, 7864(t2, e2, r2) {
@@ -11828,21 +11831,21 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
             if (Array.from(t3.attributes).forEach(((t4) => {
               n2.ALLOWED_ATTRIBUTES.has(t4.name) && u.setAttribute(t4.name, t4.value);
             })), !t3.children.length) return u.textContent = (null === (e3 = t3.textContent) || void 0 === e3 ? void 0 : e3.trim()) || "", u;
-            const d = t3.cloneNode(true), h = Array.from(d.querySelectorAll("*")).filter(l), m = null === (r3 = h[0]) || void 0 === r3 ? void 0 : r3.cloneNode(true);
-            if (m) {
-              const t4 = m.cloneNode(true);
+            const d = t3.cloneNode(true), m = Array.from(d.querySelectorAll("*")).filter(l), h = null === (r3 = m[0]) || void 0 === r3 ? void 0 : r3.cloneNode(true);
+            if (h) {
+              const t4 = h.cloneNode(true);
               t4.querySelectorAll("a").forEach(((t5) => {
                 a(t5) && t5.remove();
-              })), (null === (o2 = t4.textContent) || void 0 === o2 ? void 0 : o2.trim()) && m.replaceChildren(...Array.from(t4.childNodes));
+              })), (null === (o2 = t4.textContent) || void 0 === o2 ? void 0 : o2.trim()) && h.replaceChildren(...Array.from(t4.childNodes));
             }
-            h.forEach(((t4) => t4.remove()));
-            s(!(null === (i2 = d.textContent) || void 0 === i2 ? void 0 : i2.trim()) && m ? m : d, u);
+            m.forEach(((t4) => t4.remove()));
+            s(!(null === (i2 = d.textContent) || void 0 === i2 ? void 0 : i2.trim()) && h ? h : d, u);
             const { firstChild: p, lastChild: f } = u;
             return 3 === (null == p ? void 0 : p.nodeType) && (p.textContent = p.textContent.trimStart()), 3 === (null == f ? void 0 : f.nodeType) && (f.textContent = f.textContent.trimEnd()), u;
           } }];
         }, 2649(t2, e2, r2) {
           Object.defineProperty(e2, "__esModule", { value: true }), e2.imageRules = void 0, e2.isBase64Placeholder = b, e2.extractLargestUrlFromSrcset = _;
-          const n2 = r2(2552), o = r2(639), i = r2(2640), a = /^data:image\/([^;]+);base64,/, s = /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i, l = /\s(\d+)w/, c = /dpr=(\d+(?:\.\d+)?)/, u = /^([^\s]+)/, d = /^[\w\-\.\/\\]+\.(jpg|jpeg|png|gif|webp|svg)$/i, h = /^\d{4}-\d{2}-\d{2}$/, m = [["src", ["data-src", "data-original", "data-lazy-src"]], ["srcset", ["data-srcset", "data-lazy-srcset"]]];
+          const n2 = r2(2552), o = r2(639), i = r2(2640), a = /^data:image\/([^;]+);base64,/, s = /\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/i, l = /\s(\d+)w/, c = /dpr=(\d+(?:\.\d+)?)/, u = /^([^\s]+)/, d = /^[\w\-\.\/\\]+\.(jpg|jpeg|png|gif|webp|svg)$/i, m = /^\d{4}-\d{2}-\d{2}$/, h = [["src", ["data-src", "data-original", "data-lazy-src"]], ["srcset", ["data-srcset", "data-lazy-srcset"]]];
           function p(t3, e3, r3) {
             const n3 = t3.closest("a");
             if (!n3 || n3 === r3 || !r3.contains(n3)) return e3;
@@ -11853,17 +11856,20 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
             const i2 = r3.createElement("figure");
             for (const e4 of t3) i2.appendChild(e4.cloneNode(true));
             const a2 = r3.createElement("figcaption"), s2 = (function(t4) {
-              const e4 = [], r4 = /* @__PURE__ */ new Set(), i3 = (t5) => {
+              const e4 = [], r4 = /* @__PURE__ */ new Set();
+              let i3 = false;
+              const a3 = (t5) => {
                 var o2;
                 if ((0, n2.isTextNode)(t5)) {
                   const n3 = (null === (o2 = t5.textContent) || void 0 === o2 ? void 0 : o2.trim()) || "";
-                  n3 && !r4.has(n3) && (e4.push(n3), r4.add(n3));
+                  r4.has(n3) ? i3 = true : n3 && (e4.push(n3), n3.length >= 10 && r4.add(n3));
                 } else if ((0, n2.isElement)(t5)) {
                   const e5 = t5.childNodes;
-                  for (let t6 = 0; t6 < e5.length; t6++) i3(e5[t6]);
+                  for (let t6 = 0; t6 < e5.length; t6++) a3(e5[t6]);
                 }
-              }, a3 = t4.childNodes;
-              for (let t5 = 0; t5 < a3.length; t5++) i3(a3[t5]);
+              }, s3 = t4.childNodes;
+              for (let t5 = 0; t5 < s3.length; t5++) a3(s3[t5]);
+              if (!i3 && !t4.querySelector("img, picture, video, figure")) return (0, o.serializeHTML)(t4).trim();
               if (e4.length > 0) return e4.join(" ");
               return (0, o.serializeHTML)(t4);
             })(e3);
@@ -11970,7 +11976,7 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
           function S(t3) {
             var e3;
             const r3 = (null === (e3 = t3.textContent) || void 0 === e3 ? void 0 : e3.trim()) || "";
-            return !(r3.length < 10 || r3.startsWith("http://") || r3.startsWith("https://")) && (!d.test(r3) && (!r3.match(/^\d+$/) && !h.test(r3)));
+            return !(r3.length < 10 || r3.startsWith("http://") || r3.startsWith("https://")) && (!d.test(r3) && (!r3.match(/^\d+$/) && !m.test(r3)));
           }
           function T(t3, e3) {
             const r3 = t3.getAttribute("src") || "";
@@ -12069,9 +12075,9 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
               }
             }
             return n3;
-          } }, { selector: m.flatMap((([, t3]) => t3.map(((t4) => `img[${t4}]`)))).concat("img[data-image-loader]").join(", "), element: "img", transform: (t3) => {
+          } }, { selector: h.flatMap((([, t3]) => t3.map(((t4) => `img[${t4}]`)))).concat("img[data-image-loader]").join(", "), element: "img", transform: (t3) => {
             var e3;
-            for (const [e4, r4] of m) {
+            for (const [e4, r4] of h) {
               const n4 = r4.map(((e5) => {
                 var r5;
                 return null === (r5 = t3.getAttribute(e5)) || void 0 === r5 ? void 0 : r5.trim();
@@ -12211,11 +12217,11 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
             const n3 = [];
             for (const o2 of Array.from(t3.children)) o2 !== r3 && n3.push(...p(o2, e3));
             return n3;
-          }, h = (t3, e3) => {
+          }, m = (t3, e3) => {
             if (1 === t3.length) return t3[0];
             const r3 = e3.createElement("mrow");
             return t3.forEach(((t4) => r3.appendChild(t4))), r3;
-          }, m = (t3, e3, r3) => {
+          }, h = (t3, e3, r3) => {
             const n3 = r3.createElement(t3);
             return e3.forEach(((t4) => n3.appendChild(t4))), n3;
           }, p = (t3, e3) => {
@@ -12233,30 +12239,30 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
               const o2 = e3.createElement(n3);
               return r4 && (o2.textContent = r4), [o2];
             }
-            if (l.has(n3)) return [m(n3, d(t3, e3), e3)];
+            if (l.has(n3)) return [h(n3, d(t3, e3), e3)];
             switch (n3) {
               case "mfrac": {
-                const r4 = h(d(t3.querySelector("mjx-num"), e3), e3), n4 = h(d(t3.querySelector("mjx-den"), e3), e3);
-                return [m("mfrac", [r4, n4], e3)];
+                const r4 = m(d(t3.querySelector("mjx-num"), e3), e3), n4 = m(d(t3.querySelector("mjx-den"), e3), e3);
+                return [h("mfrac", [r4, n4], e3)];
               }
               case "msqrt": {
                 const r4 = t3.querySelector("mjx-box");
-                return [m("msqrt", d(r4 || t3, e3), e3)];
+                return [h("msqrt", d(r4 || t3, e3), e3)];
               }
               case "msub":
               case "msup": {
-                const r4 = u(t3, "mjx-script"), o2 = h(d(t3, e3, r4), e3), i2 = h(d(r4, e3), e3);
-                return [m(n3, [o2, i2], e3)];
+                const r4 = u(t3, "mjx-script"), o2 = m(d(t3, e3, r4), e3), i2 = m(d(r4, e3), e3);
+                return [h(n3, [o2, i2], e3)];
               }
               case "msubsup": {
-                const r4 = u(t3, "mjx-script"), n4 = h(d(t3, e3, r4), e3), o2 = d(r4, e3), i2 = o2.length > 1 ? o2[o2.length - 1] : o2[0] || e3.createElement("mrow"), a2 = o2.length > 1 ? o2[0] : e3.createElement("mrow");
-                return [m("msubsup", [n4, i2, a2], e3)];
+                const r4 = u(t3, "mjx-script"), n4 = m(d(t3, e3, r4), e3), o2 = d(r4, e3), i2 = o2.length > 1 ? o2[o2.length - 1] : o2[0] || e3.createElement("mrow"), a2 = o2.length > 1 ? o2[0] : e3.createElement("mrow");
+                return [h("msubsup", [n4, i2, a2], e3)];
               }
               case "munder":
               case "mover":
               case "munderover": {
-                const r4 = h(d(t3.querySelector("mjx-base"), e3), e3), o2 = t3.querySelector("mjx-under"), i2 = t3.querySelector("mjx-over");
-                return "munder" === n3 ? [m("munder", [r4, h(d(o2, e3), e3)], e3)] : "mover" === n3 ? [m("mover", [r4, h(d(i2, e3), e3)], e3)] : [m("munderover", [r4, h(d(o2, e3), e3), h(d(i2, e3), e3)], e3)];
+                const r4 = m(d(t3.querySelector("mjx-base"), e3), e3), o2 = t3.querySelector("mjx-under"), i2 = t3.querySelector("mjx-over");
+                return "munder" === n3 ? [h("munder", [r4, m(d(o2, e3), e3)], e3)] : "mover" === n3 ? [h("mover", [r4, m(d(i2, e3), e3)], e3)] : [h("munderover", [r4, m(d(o2, e3), e3), m(d(i2, e3), e3)], e3)];
               }
               default:
                 return d(t3, e3);
@@ -12423,10 +12429,10 @@ ${null === (s2 = l2.textContent) || void 0 === s2 ? void 0 : s2.trim()}`, u2 = n
           e2.createCleanMathEl = (t3, e3, r3, n3) => (0, o.createMathElement)(t3, e3, r3, n3, a), e2.mathRules = (0, o.createMathRules)(e2.getLatexFromElement, a);
         }, 1917(t2, e2, r2) {
           Object.defineProperty(e2, "__esModule", { value: true }), e2.ExtractorRegistry = void 0;
-          const n2 = r2(5959), o = r2(2248), i = r2(1064), a = r2(3258), s = r2(9759), l = r2(2458), c = r2(8632), u = r2(8397), d = r2(3020), h = r2(4732), m = r2(3588), p = r2(5666), f = r2(3055), g = r2(27), x = r2(6581), b = r2(8090), v = r2(2144), y = r2(8477), w = r2(9970), E = r2(5654), A = r2(4454), C = r2(1756), S = r2(7228), T = r2(7278), _ = r2(9964), N = r2(4501);
+          const n2 = r2(5959), o = r2(2248), i = r2(1064), a = r2(3258), s = r2(9759), l = r2(2458), c = r2(8632), u = r2(8397), d = r2(3020), m = r2(4732), h = r2(3588), p = r2(5666), f = r2(3055), g = r2(27), x = r2(6581), b = r2(8090), v = r2(2144), y = r2(8477), w = r2(9970), E = r2(5654), A = r2(4454), C = r2(1756), S = r2(7228), T = r2(7278), _ = r2(9964), N = r2(4501);
           class q {
             static initialize() {
-              this.register({ patterns: ["x.com", "twitter.com"], extractor: i.XArticleExtractor }), this.register({ patterns: ["twitter.com", /\/x\.com\/.*/], extractor: o.TwitterExtractor }), this.register({ patterns: ["x.com", "twitter.com"], extractor: p.XOembedExtractor }), this.register({ patterns: ["mail.google.com"], extractor: N.GmailExtractor }), this.register({ patterns: ["reddit.com", "old.reddit.com", "new.reddit.com", /^https:\/\/[^\/]+\.reddit\.com/], extractor: n2.RedditExtractor }), this.register({ patterns: ["youtube.com", "youtu.be", /youtube\.com\/watch\?v=.*/, /youtu\.be\/.*/], extractor: a.YoutubeExtractor }), this.register({ patterns: ["bilibili.com", /www\.bilibili\.com\/video\/BV[0-9A-Za-z]+/], extractor: s.BilibiliExtractor }), this.register({ patterns: ["news.ycombinator.com"], extractor: l.HackerNewsExtractor }), this.register({ patterns: [/^https?:\/\/chatgpt\.com\/(c|share)\/.*/], extractor: c.ChatGPTExtractor }), this.register({ patterns: ["claude.ai", /^https?:\/\/claude\.ai\/(chat|share)\/.*/], extractor: u.ClaudeExtractor }), this.register({ patterns: [/^https?:\/\/grok\.com\/(chat|share)(\/.*)?$/], extractor: d.GrokExtractor }), this.register({ patterns: [/^https?:\/\/gemini\.google\.com\/app\/.*/], extractor: h.GeminiExtractor }), this.register({ patterns: ["github.com", /^https?:\/\/github\.com\/.*/], extractor: m.GitHubExtractor }), this.register({ patterns: ["linkedin.com"], extractor: y.LinkedInExtractor }), this.register({ patterns: ["threads.net", "www.threads.com", "threads.com"], extractor: w.ThreadsExtractor }), this.register({ patterns: ["bsky.app"], extractor: E.BlueskyExtractor }), this.register({ patterns: ["medium.com", /\.medium\.com/], extractor: C.MediumExtractor }), this.register({ patterns: ["wiki.c2.com"], extractor: g.C2WikiExtractor }), this.register({ patterns: [/^https?:\/\/substack\.com\/@[^/]+\/note\/.+/, /^https?:\/\/substack\.com\/home\/post\/p-\d+/, "substack.com"], extractor: x.SubstackExtractor }), this.register({ patterns: ["nytimes.com"], extractor: b.NytimesExtractor }), this.register({ patterns: ["wikipedia.org"], extractor: v.WikipediaExtractor }), this.register({ patterns: [/\/@[^/]+\/\d+/], extractor: _.MastodonExtractor }), this.register({ patterns: [/\/t\/[^/]+\/\d+/], extractor: A.DiscourseExtractor }), this.register({ patterns: ["leetcode.com"], extractor: S.LeetCodeExtractor }), this.register({ patterns: ["lwn.net"], extractor: T.LwnExtractor }), this.register({ patterns: [/.*/], extractor: f.BbcodeDataExtractor });
+              this.register({ patterns: ["x.com", "twitter.com"], extractor: i.XArticleExtractor }), this.register({ patterns: ["twitter.com", /\/x\.com\/.*/], extractor: o.TwitterExtractor }), this.register({ patterns: ["x.com", "twitter.com"], extractor: p.XOembedExtractor }), this.register({ patterns: ["mail.google.com"], extractor: N.GmailExtractor }), this.register({ patterns: ["reddit.com", "old.reddit.com", "new.reddit.com", /^https:\/\/[^\/]+\.reddit\.com/], extractor: n2.RedditExtractor }), this.register({ patterns: ["youtube.com", "youtu.be", /youtube\.com\/watch\?v=.*/, /youtu\.be\/.*/], extractor: a.YoutubeExtractor }), this.register({ patterns: ["bilibili.com", /www\.bilibili\.com\/video\/BV[0-9A-Za-z]+/], extractor: s.BilibiliExtractor }), this.register({ patterns: ["news.ycombinator.com"], extractor: l.HackerNewsExtractor }), this.register({ patterns: [/^https?:\/\/chatgpt\.com\/(c|share)\/.*/], extractor: c.ChatGPTExtractor }), this.register({ patterns: ["claude.ai", /^https?:\/\/claude\.ai\/(chat|share)\/.*/], extractor: u.ClaudeExtractor }), this.register({ patterns: [/^https?:\/\/grok\.com\/(chat|share)(\/.*)?$/], extractor: d.GrokExtractor }), this.register({ patterns: [/^https?:\/\/gemini\.google\.com\/app\/.*/], extractor: m.GeminiExtractor }), this.register({ patterns: ["github.com", /^https?:\/\/github\.com\/.*/], extractor: h.GitHubExtractor }), this.register({ patterns: ["linkedin.com"], extractor: y.LinkedInExtractor }), this.register({ patterns: ["threads.net", "www.threads.com", "threads.com"], extractor: w.ThreadsExtractor }), this.register({ patterns: ["bsky.app"], extractor: E.BlueskyExtractor }), this.register({ patterns: ["medium.com", /\.medium\.com/], extractor: C.MediumExtractor }), this.register({ patterns: ["wiki.c2.com"], extractor: g.C2WikiExtractor }), this.register({ patterns: [/^https?:\/\/substack\.com\/@[^/]+\/note\/.+/, /^https?:\/\/substack\.com\/home\/post\/p-\d+/, "substack.com"], extractor: x.SubstackExtractor }), this.register({ patterns: ["nytimes.com"], extractor: b.NytimesExtractor }), this.register({ patterns: ["wikipedia.org"], extractor: v.WikipediaExtractor }), this.register({ patterns: [/\/@[^/]+\/\d+/], extractor: _.MastodonExtractor }), this.register({ patterns: [/\/t\/[^/]+\/\d+/], extractor: A.DiscourseExtractor }), this.register({ patterns: ["leetcode.com"], extractor: S.LeetCodeExtractor }), this.register({ patterns: ["lwn.net"], extractor: T.LwnExtractor }), this.register({ patterns: [/.*/], extractor: f.BbcodeDataExtractor });
             }
             static register(t3) {
               this.mappings.push(t3);
@@ -12691,10 +12697,10 @@ ${e3.length > 0 ? `
             buildResult(t3, e3, r3, n3) {
               var o2;
               const i2 = this.getBvid(), a2 = (null == e3 ? void 0 : e3.title) || this.document.title || "", s2 = (null === (o2 = null == e3 ? void 0 : e3.owner) || void 0 === o2 ? void 0 : o2.name) || "", l2 = (null == e3 ? void 0 : e3.desc) || "", c = l2.slice(0, 200).trim(), u = (null == e3 ? void 0 : e3.pic) || "", d = (null == e3 ? void 0 : e3.pubdate) ? new Date(1e3 * e3.pubdate).toISOString() : "";
-              let h = "";
-              i2 && (h += this.buildEmbedHtml(i2, n3 || this.getPageNumber())), l2 && (h += this.formatDescription(l2)), (null == t3 ? void 0 : t3.html) && (h += t3.html);
-              const m = { title: a2, author: s2, site: "Bilibili", image: u, published: d, description: c };
-              return (null == r3 ? void 0 : r3.part) && (m.part = r3.part), (null == t3 ? void 0 : t3.text) && (m.transcript = t3.text), (null == t3 ? void 0 : t3.languageCode) && (m.language = t3.languageCode), { content: h, contentHtml: h, extractedContent: Object.assign({ videoId: i2 }, (null == r3 ? void 0 : r3.cid) ? { cid: String(r3.cid) } : {}), variables: m };
+              let m = "";
+              i2 && (m += this.buildEmbedHtml(i2, n3 || this.getPageNumber())), l2 && (m += this.formatDescription(l2)), (null == t3 ? void 0 : t3.html) && (m += t3.html);
+              const h = { title: a2, author: s2, site: "Bilibili", image: u, published: d, description: c };
+              return (null == r3 ? void 0 : r3.part) && (h.part = r3.part), (null == t3 ? void 0 : t3.text) && (h.transcript = t3.text), (null == t3 ? void 0 : t3.languageCode) && (h.language = t3.languageCode), { content: m, contentHtml: m, extractedContent: Object.assign({ videoId: i2 }, (null == r3 ? void 0 : r3.cid) ? { cid: String(r3.cid) } : {}), variables: h };
             }
             normalizeLanguageCode(t3) {
               return (t3 || "").trim().replace(/_/g, "-").toLocaleLowerCase();
@@ -12771,9 +12777,9 @@ ${e3.length > 0 ? `
                   if (!this.isAllowedSubtitleHost(c)) return;
                   const u = yield this.fetch(c.toString(), { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(s) });
                   if (!u.ok) return;
-                  const d = yield u.json(), h = this.parseSubtitleJson(d);
-                  if (!h) return;
-                  return Object.assign(Object.assign({}, h), { languageCode: l2.lan });
+                  const d = yield u.json(), m = this.parseSubtitleJson(d);
+                  if (!m) return;
+                  return Object.assign(Object.assign({}, m), { languageCode: l2.lan });
                 } catch (t4) {
                   return;
                 }
@@ -12840,8 +12846,8 @@ ${e3.length > 0 ? `
                 const i2 = this.getHandle(o3);
                 n3 || i2 !== t3 ? (n3 = true, r3.push(o3)) : e3.push(o3);
               }
-              const o2 = e3.map(((t4) => this.extractPostContent(t4))).join("\n<hr>\n"), a = false !== this.options.includeReplies ? this.extractComments(r3) : "", s = (0, i.buildContentHtml)("bluesky", o2, a), l = `@${t3}`, c = this.getDisplayName(this.postItems[0]), u = this.createDescription(this.postItems[0]), d = this.getPublishedDate(), h = this.postTitle(c || l, "Bluesky");
-              return { content: s, contentHtml: s, extractedContent: { postAuthor: t3 }, variables: Object.assign({ title: h, author: c || l, site: "Bluesky", description: u }, d && { published: d }) };
+              const o2 = e3.map(((t4) => this.extractPostContent(t4))).join("\n<hr>\n"), a = false !== this.options.includeReplies ? this.extractComments(r3) : "", s = (0, i.buildContentHtml)("bluesky", o2, a), l = `@${t3}`, c = this.getDisplayName(this.postItems[0]), u = this.createDescription(this.postItems[0]), d = this.getPublishedDate(), m = this.postTitle(c || l, "Bluesky");
+              return { content: s, contentHtml: s, extractedContent: { postAuthor: t3 }, variables: Object.assign({ title: m, author: c || l, site: "Bluesky", description: u }, d && { published: d }) };
             }
             extractComments(t3) {
               if (0 === t3.length) return "";
@@ -13107,8 +13113,8 @@ ${e3.length > 0 ? `
                 }));
                 let d = (u.length > 0 ? u : [(0, o.serializeHTML)(e3)]).join("\n");
                 d = d.replace(/\u200B/g, "");
-                const h = this.document.createElement("div");
-                h.appendChild((0, o.parseHTML)(this.document, d)), h.querySelectorAll("h4.sr-only, h5.sr-only, h6.sr-only").forEach(((t4) => t4.remove())), d = (0, o.serializeHTML)(h);
+                const m = this.document.createElement("div");
+                m.appendChild((0, o.parseHTML)(this.document, d)), m.querySelectorAll("h4.sr-only, h5.sr-only, h6.sr-only").forEach(((t4) => t4.remove())), d = (0, o.serializeHTML)(m);
                 d = d.replace(/(&ZeroWidthSpace;)?(<span[^>]*?>\s*(?:<span[^>]*?>\s*)*<a(?=[^>]*?href="([^"]+)")(?=[^>]*?target="_blank")(?=[^>]*?rel="noopener")[^>]*?>[\s\S]*?<\/a>\s*(?:<\/span>\s*)+)/gi, ((t4, e4, r4, n4) => {
                   let i2 = "", a2 = "";
                   try {
@@ -13125,8 +13131,8 @@ ${e3.length > 0 ? `
                   let s2, l2 = this.footnotes.findIndex(((t5) => t5.url === n4));
                   return -1 === l2 ? (this.footnoteCounter++, s2 = this.footnoteCounter, this.footnotes.push({ url: n4, text: `<a href="${(0, o.escapeHtml)(n4)}">${(0, o.escapeHtml)(i2)}</a>${(0, o.escapeHtml)(a2)}` })) : s2 = l2 + 1, `<sup id="fnref:${s2}"><a href="#fn:${s2}">${s2}</a></sup>`;
                 }));
-                const m = this.document.createElement("div");
-                m.appendChild((0, o.parseHTML)(this.document, d)), m.querySelectorAll('span[data-state="closed"]').forEach(((t4) => t4.remove())), d = (0, o.serializeHTML)(m), d = d.replace(/<p[^>]*>\s*<\/p>/g, ""), t3.push({ author: a, content: d.trim(), metadata: { role: c || "unknown" } });
+                const h = this.document.createElement("div");
+                h.appendChild((0, o.parseHTML)(this.document, d)), h.querySelectorAll('span[data-state="closed"]').forEach(((t4) => t4.remove())), d = (0, o.serializeHTML)(h), d = d.replace(/<p[^>]*>\s*<\/p>/g, ""), t3.push({ author: a, content: d.trim(), metadata: { role: c || "unknown" } });
               })), this.cachedMessages = t3, t3) : t3;
             }
             getMessageContentElements(t3) {
@@ -13215,7 +13221,7 @@ ${e3.length > 0 ? `
             }
             extract() {
               var t3, e3, r3, n3;
-              const o2 = this.getTopicTitle(), a = (null === (t3 = this.document.querySelector('meta[property="og:site_name"]')) || void 0 === t3 ? void 0 : t3.getAttribute("content")) || "", s = (null === (r3 = null === (e3 = this.document.querySelector(".badge-category__name")) || void 0 === e3 ? void 0 : e3.textContent) || void 0 === r3 ? void 0 : r3.trim()) || "", l = this.getTags(), c = this.getPublishedDate(), u = Array.from(this.document.querySelectorAll(".topic-post")), d = u.find(((t4) => t4.classList.contains("topic-owner"))), h = d ? this.extractPostContent(d) : "", m = d ? this.getAuthor(d) : "", p = u.filter(((t4) => t4 !== d)), f = false !== this.options.includeReplies ? this.extractComments(p) : "", g = (0, i.buildContentHtml)("discourse", h, f), x = m || this.getAuthor(u[0]), b = d ? this.getPostText(d).slice(0, 140).replace(/\s+/g, " ") : "";
+              const o2 = this.getTopicTitle(), a = (null === (t3 = this.document.querySelector('meta[property="og:site_name"]')) || void 0 === t3 ? void 0 : t3.getAttribute("content")) || "", s = (null === (r3 = null === (e3 = this.document.querySelector(".badge-category__name")) || void 0 === e3 ? void 0 : e3.textContent) || void 0 === r3 ? void 0 : r3.trim()) || "", l = this.getTags(), c = this.getPublishedDate(), u = Array.from(this.document.querySelectorAll(".topic-post")), d = u.find(((t4) => t4.classList.contains("topic-owner"))), m = d ? this.extractPostContent(d) : "", h = d ? this.getAuthor(d) : "", p = u.filter(((t4) => t4 !== d)), f = false !== this.options.includeReplies ? this.extractComments(p) : "", g = (0, i.buildContentHtml)("discourse", m, f), x = h || this.getAuthor(u[0]), b = d ? this.getPostText(d).slice(0, 140).replace(/\s+/g, " ") : "";
               return { content: g, contentHtml: g, extractedContent: { topicId: (null === (n3 = this.document.querySelector("h1[data-topic-id]")) || void 0 === n3 ? void 0 : n3.getAttribute("data-topic-id")) || "", category: s, tags: l.join(", ") }, variables: Object.assign({ title: o2, author: x, site: a || "Discourse", description: b }, c && { published: c }) };
             }
             getTopicTitle() {
@@ -13668,8 +13674,8 @@ ${e3.length > 0 ? `
               for (const u of l) {
                 const l2 = u.getAttribute("id") || "", d = u.querySelector(".titleline a");
                 if (!d) continue;
-                const h = (null === (t3 = d.textContent) || void 0 === t3 ? void 0 : t3.trim()) || "", m = d.getAttribute("href") || "", p = (null === (r3 = null === (e3 = u.querySelector(".sitestr")) || void 0 === e3 ? void 0 : e3.textContent) || void 0 === r3 ? void 0 : r3.trim()) || "", f = u.nextElementSibling, g = (null === (o2 = null === (n3 = null == f ? void 0 : f.querySelector(".score")) || void 0 === n3 ? void 0 : n3.textContent) || void 0 === o2 ? void 0 : o2.trim()) || "", x = (null === (a = null === (i2 = null == f ? void 0 : f.querySelector('a[href^="user?id"]')) || void 0 === i2 ? void 0 : i2.textContent) || void 0 === a ? void 0 : a.trim()) || "", b = null == f ? void 0 : f.querySelector(".age"), v = ((null == b ? void 0 : b.getAttribute("title")) || "").split("T")[0] || "", y = f ? Array.from(f.querySelectorAll("td.subtext a")) : [], w = y[y.length - 1], E = (null === (s = null == w ? void 0 : w.textContent) || void 0 === s ? void 0 : s.replace(/\u00a0/g, " ").trim()) || "", A = /\d+\s*comment/.test(E) ? E : "", C = l2 ? `https://news.ycombinator.com/item?id=${l2}` : "";
-                c.push({ id: l2, title: h, url: m, site: p, score: g, author: x, date: v, comments: A, commentsUrl: C });
+                const m = (null === (t3 = d.textContent) || void 0 === t3 ? void 0 : t3.trim()) || "", h = d.getAttribute("href") || "", p = (null === (r3 = null === (e3 = u.querySelector(".sitestr")) || void 0 === e3 ? void 0 : e3.textContent) || void 0 === r3 ? void 0 : r3.trim()) || "", f = u.nextElementSibling, g = (null === (o2 = null === (n3 = null == f ? void 0 : f.querySelector(".score")) || void 0 === n3 ? void 0 : n3.textContent) || void 0 === o2 ? void 0 : o2.trim()) || "", x = (null === (a = null === (i2 = null == f ? void 0 : f.querySelector('a[href^="user?id"]')) || void 0 === i2 ? void 0 : i2.textContent) || void 0 === a ? void 0 : a.trim()) || "", b = null == f ? void 0 : f.querySelector(".age"), v = ((null == b ? void 0 : b.getAttribute("title")) || "").split("T")[0] || "", y = f ? Array.from(f.querySelectorAll("td.subtext a")) : [], w = y[y.length - 1], E = (null === (s = null == w ? void 0 : w.textContent) || void 0 === s ? void 0 : s.replace(/\u00a0/g, " ").trim()) || "", A = /\d+\s*comment/.test(E) ? E : "", C = l2 ? `https://news.ycombinator.com/item?id=${l2}` : "";
+                c.push({ id: l2, title: m, url: h, site: p, score: g, author: x, date: v, comments: A, commentsUrl: C });
               }
               return c;
             }
@@ -13711,10 +13717,10 @@ ${e3.length > 0 ? `
                 const t4 = i2.getAttribute("id");
                 if (!t4 || l.has(t4)) continue;
                 l.add(t4);
-                const c = (null === (e3 = i2.querySelector(".ind img")) || void 0 === e3 ? void 0 : e3.getAttribute("width")) || "0", u = parseInt(c) / 40, d = i2.querySelector(".commtext"), h = (null === (r3 = i2.querySelector('a[href^="user?id"]')) || void 0 === r3 ? void 0 : r3.textContent) || "[deleted]", m = i2.querySelector(".age"), p = (null === (a = null === (n3 = i2.querySelector(".score")) || void 0 === n3 ? void 0 : n3.textContent) || void 0 === a ? void 0 : a.trim()) || "";
+                const c = (null === (e3 = i2.querySelector(".ind img")) || void 0 === e3 ? void 0 : e3.getAttribute("width")) || "0", u = parseInt(c) / 40, d = i2.querySelector(".commtext"), m = (null === (r3 = i2.querySelector('a[href^="user?id"]')) || void 0 === r3 ? void 0 : r3.textContent) || "[deleted]", h = i2.querySelector(".age"), p = (null === (a = null === (n3 = i2.querySelector(".score")) || void 0 === n3 ? void 0 : n3.textContent) || void 0 === a ? void 0 : a.trim()) || "";
                 if (!d) continue;
-                const f = `https://news.ycombinator.com/item?id=${t4}`, g = ((null == m ? void 0 : m.getAttribute("title")) || "").split("T")[0] || "";
-                s.push({ author: h, date: g, content: (0, o.serializeHTML)(d), depth: u, score: p || void 0, url: f });
+                const f = `https://news.ycombinator.com/item?id=${t4}`, g = ((null == h ? void 0 : h.getAttribute("title")) || "").split("T")[0] || "";
+                s.push({ author: m, date: g, content: (0, o.serializeHTML)(d), depth: u, score: p || void 0, url: f });
               }
               return (0, i.buildCommentTree)(s);
             }
@@ -13849,9 +13855,9 @@ ${i2}`), a;
               var r3, n3, o2, i2, a;
               const s = (null === (n3 = null === (r3 = t3.querySelector(".comments-comment-meta__description-title")) || void 0 === r3 ? void 0 : r3.textContent) || void 0 === n3 ? void 0 : n3.trim()) || "";
               if (!s) return null;
-              const l = t3.querySelector(".comments-comment-entity__content .update-components-text"), c = l ? this.cleanTextContent(l) : "", u = t3.querySelector("time.comments-comment-meta__data"), d = (null === (o2 = null == u ? void 0 : u.textContent) || void 0 === o2 ? void 0 : o2.trim()) || "", h = t3.querySelector("a.comments-comment-meta__description-container"), m = (null === (i2 = null == h ? void 0 : h.getAttribute("href")) || void 0 === i2 ? void 0 : i2.split("?")[0]) || "";
+              const l = t3.querySelector(".comments-comment-entity__content .update-components-text"), c = l ? this.cleanTextContent(l) : "", u = t3.querySelector("time.comments-comment-meta__data"), d = (null === (o2 = null == u ? void 0 : u.textContent) || void 0 === o2 ? void 0 : o2.trim()) || "", m = t3.querySelector("a.comments-comment-meta__description-container"), h = (null === (i2 = null == m ? void 0 : m.getAttribute("href")) || void 0 === i2 ? void 0 : i2.split("?")[0]) || "";
               let p = "";
-              m && (p = m.startsWith("http") ? m : `https://www.linkedin.com${m}`);
+              h && (p = h.startsWith("http") ? h : `https://www.linkedin.com${h}`);
               const f = t3.querySelector(".comments-comment-social-bar__reactions-count--cr span.v-align-middle"), g = (null === (a = null == f ? void 0 : f.textContent) || void 0 === a ? void 0 : a.trim()) || "";
               return { author: s, date: d, content: c, depth: e3, score: g ? `${g} reactions` : void 0, url: p || void 0 };
             }
@@ -13912,8 +13918,8 @@ ${i2}`), a;
               var r3, n3, o2, i2, a, s, l;
               const c = t3.querySelector(":scope > summary .CommentPoster");
               if (!c) return null;
-              const u = (null === (n3 = null === (r3 = c.querySelector("b")) || void 0 === r3 ? void 0 : r3.textContent) || void 0 === n3 ? void 0 : n3.trim()) || "", d = c.querySelector('a[href^="/Articles/"]'), h = (null == d ? void 0 : d.getAttribute("href")) || "", m = h ? `https://lwn.net${h}` : "", p = this.parseDate(c.textContent || ""), f = (null === (i2 = null === (o2 = t3.querySelector(":scope > summary h3.CommentTitle")) || void 0 === o2 ? void 0 : o2.textContent) || void 0 === i2 ? void 0 : i2.trim()) || "", g = null === (a = t3.parentElement) || void 0 === a ? void 0 : a.closest("details.CommentBox"), x = (null === (l = null === (s = null == g ? void 0 : g.querySelector(":scope > summary h3.CommentTitle")) || void 0 === s ? void 0 : s.textContent) || void 0 === l ? void 0 : l.trim()) || "", b = f && f !== x ? f : "";
-              return { author: u, date: p, content: this.getCommentContent(t3, b), depth: e3, url: m };
+              const u = (null === (n3 = null === (r3 = c.querySelector("b")) || void 0 === r3 ? void 0 : r3.textContent) || void 0 === n3 ? void 0 : n3.trim()) || "", d = c.querySelector('a[href^="/Articles/"]'), m = (null == d ? void 0 : d.getAttribute("href")) || "", h = m ? `https://lwn.net${m}` : "", p = this.parseDate(c.textContent || ""), f = (null === (i2 = null === (o2 = t3.querySelector(":scope > summary h3.CommentTitle")) || void 0 === o2 ? void 0 : o2.textContent) || void 0 === i2 ? void 0 : i2.trim()) || "", g = null === (a = t3.parentElement) || void 0 === a ? void 0 : a.closest("details.CommentBox"), x = (null === (l = null === (s = null == g ? void 0 : g.querySelector(":scope > summary h3.CommentTitle")) || void 0 === s ? void 0 : s.textContent) || void 0 === l ? void 0 : l.trim()) || "", b = f && f !== x ? f : "";
+              return { author: u, date: p, content: this.getCommentContent(t3, b), depth: e3, url: h };
             }
             getCommentContent(t3, e3) {
               var r3, n3;
@@ -13967,8 +13973,8 @@ ${i2}`), a;
                 const e4 = this.getFullHandle(t4).split("@")[0];
                 !s && r3 && e4 === r3 ? o2.push(t4) : (s = true, a.push(t4));
               }
-              const l = [this.extractPostContent(this.mainPost), ...o2.map(((t4) => this.extractPostContent(t4)))].filter(Boolean).join("\n<hr>\n"), c = false !== this.options.includeReplies ? this.extractComments(a) : "", u = (0, i.buildContentHtml)("mastodon", l, c), d = n3 || `@${e3}`, h = this.getDescription(), m = this.getPublishedDate(), p = (null === (t3 = this.document.querySelector('meta[property="og:site_name"]')) || void 0 === t3 ? void 0 : t3.getAttribute("content")) || "", f = this.postTitle(d, p || "Mastodon");
-              return { content: u, contentHtml: u, extractedContent: { postAuthor: e3 }, variables: Object.assign({ title: f, author: d, site: p || "Mastodon", description: h }, m && { published: m }) };
+              const l = [this.extractPostContent(this.mainPost), ...o2.map(((t4) => this.extractPostContent(t4)))].filter(Boolean).join("\n<hr>\n"), c = false !== this.options.includeReplies ? this.extractComments(a) : "", u = (0, i.buildContentHtml)("mastodon", l, c), d = n3 || `@${e3}`, m = this.getDescription(), h = this.getPublishedDate(), p = (null === (t3 = this.document.querySelector('meta[property="og:site_name"]')) || void 0 === t3 ? void 0 : t3.getAttribute("content")) || "", f = this.postTitle(d, p || "Mastodon");
+              return { content: u, contentHtml: u, extractedContent: { postAuthor: e3 }, variables: Object.assign({ title: f, author: d, site: p || "Mastodon", description: m }, h && { published: h }) };
             }
             getFullHandle(t3) {
               var e3;
@@ -14456,8 +14462,8 @@ ${i2}`), a;
               var r3, n3;
               const o2 = [], a2 = Array.from(t3.querySelectorAll(":scope > .thing.comment"));
               for (const t4 of a2) {
-                const a3 = t4.getAttribute("data-author") || "", s2 = t4.getAttribute("data-permalink") || "", l2 = (null === (n3 = null === (r3 = t4.querySelector(".entry .tagline .score.unvoted")) || void 0 === r3 ? void 0 : r3.textContent) || void 0 === n3 ? void 0 : n3.trim()) || "", c2 = t4.querySelector(".entry .tagline time[datetime]"), u2 = (null == c2 ? void 0 : c2.getAttribute("datetime")) || "", d = u2 ? new Date(u2).toISOString().split("T")[0] : "", h = t4.querySelector(".entry .usertext-body .md"), m = h ? (0, i.serializeHTML)(h) : "";
-                o2.push({ author: a3, date: d, content: m, depth: e3, score: l2 || void 0, url: s2 ? `https://reddit.com${s2}` : void 0 });
+                const a3 = t4.getAttribute("data-author") || "", s2 = t4.getAttribute("data-permalink") || "", l2 = (null === (n3 = null === (r3 = t4.querySelector(".entry .tagline .score.unvoted")) || void 0 === r3 ? void 0 : r3.textContent) || void 0 === n3 ? void 0 : n3.trim()) || "", c2 = t4.querySelector(".entry .tagline time[datetime]"), u2 = (null == c2 ? void 0 : c2.getAttribute("datetime")) || "", d = u2 ? new Date(u2).toISOString().split("T")[0] : "", m = t4.querySelector(".entry .usertext-body .md"), h = m ? (0, i.serializeHTML)(m) : "";
+                o2.push({ author: a3, date: d, content: h, depth: e3, score: l2 || void 0, url: s2 ? `https://reddit.com${s2}` : void 0 });
                 const p = t4.querySelector(".child > .sitetable");
                 p && o2.push(...this.collectOldRedditComments(p, e3 + 1));
               }
@@ -14505,8 +14511,8 @@ ${i2}`), a;
             }
             extractPost() {
               var t3, e3, r3, n3, o2, i2, a, s, l, c;
-              const u = (null === (t3 = this.postData) || void 0 === t3 ? void 0 : t3.title) || (null === (e3 = this.document.querySelector('meta[property="og:title"]')) || void 0 === e3 ? void 0 : e3.getAttribute("content")) || "", d = (null === (r3 = this.postData) || void 0 === r3 ? void 0 : r3.subtitle) || (null === (n3 = this.document.querySelector('meta[property="og:description"]')) || void 0 === n3 ? void 0 : n3.getAttribute("content")) || "", h = (null === (a = null === (i2 = null === (o2 = this.postData) || void 0 === o2 ? void 0 : o2.publishedBylines) || void 0 === i2 ? void 0 : i2[0]) || void 0 === a ? void 0 : a.name) || (null === (l = null === (s = this.document.querySelector('a[href*="substack.com/@"]')) || void 0 === s ? void 0 : s.textContent) || void 0 === l ? void 0 : l.trim()) || "", m = (null === (c = this.postData) || void 0 === c ? void 0 : c.post_date) || this.parseDateFromByline() || "";
-              return { content: "", contentHtml: "", contentSelector: this.postContentSelector, variables: { title: u, author: h, site: "Substack", description: d, published: m } };
+              const u = (null === (t3 = this.postData) || void 0 === t3 ? void 0 : t3.title) || (null === (e3 = this.document.querySelector('meta[property="og:title"]')) || void 0 === e3 ? void 0 : e3.getAttribute("content")) || "", d = (null === (r3 = this.postData) || void 0 === r3 ? void 0 : r3.subtitle) || (null === (n3 = this.document.querySelector('meta[property="og:description"]')) || void 0 === n3 ? void 0 : n3.getAttribute("content")) || "", m = (null === (a = null === (i2 = null === (o2 = this.postData) || void 0 === o2 ? void 0 : o2.publishedBylines) || void 0 === i2 ? void 0 : i2[0]) || void 0 === a ? void 0 : a.name) || (null === (l = null === (s = this.document.querySelector('a[href*="substack.com/@"]')) || void 0 === s ? void 0 : s.textContent) || void 0 === l ? void 0 : l.trim()) || "", h = (null === (c = this.postData) || void 0 === c ? void 0 : c.post_date) || this.parseDateFromByline() || "";
+              return { content: "", contentHtml: "", contentSelector: this.postContentSelector, variables: { title: u, author: m, site: "Substack", description: d, published: h } };
             }
             extractNote() {
               var t3, e3;
@@ -14604,8 +14610,8 @@ ${n3}` : r3, i2 = (null === (t3 = this.document.querySelector('meta[property="og
                 const e4 = this.getPostsFromPagelet(t4);
                 0 !== e4.length && (a || e4[0].username !== r3 || 1 !== e4.length ? (a = true, o2.push(e4)) : n3.push(e4[0]));
               }
-              const s = n3.map(((t4) => t4.content)).join("\n<hr>\n"), l = false !== this.options.includeReplies ? this.extractComments(o2) : "", c = (0, i.buildContentHtml)("threads", s, l), u = `@${r3}`, d = this.createDescription(null === (t3 = n3[0]) || void 0 === t3 ? void 0 : t3.element), h = this.postTitle(u, "Threads"), m = (null === (e3 = n3[0]) || void 0 === e3 ? void 0 : e3.date) || "";
-              return { content: c, contentHtml: c, extractedContent: { postAuthor: r3 }, variables: Object.assign({ title: h, author: u, site: "Threads", description: d }, m && { published: m }) };
+              const s = n3.map(((t4) => t4.content)).join("\n<hr>\n"), l = false !== this.options.includeReplies ? this.extractComments(o2) : "", c = (0, i.buildContentHtml)("threads", s, l), u = `@${r3}`, d = this.createDescription(null === (t3 = n3[0]) || void 0 === t3 ? void 0 : t3.element), m = this.postTitle(u, "Threads"), h = (null === (e3 = n3[0]) || void 0 === e3 ? void 0 : e3.date) || "";
+              return { content: c, contentHtml: c, extractedContent: { postAuthor: r3 }, variables: Object.assign({ title: m, author: u, site: "Threads", description: d }, h && { published: h }) };
             }
             extractFromRegion(t3) {
               const e3 = this.getUsername(t3);
@@ -15066,7 +15072,7 @@ ${l.join("\n")}`);
           e2.WikipediaExtractor = WikipediaExtractor;
         }, 1064(t2, e2, r2) {
           Object.defineProperty(e2, "__esModule", { value: true }), e2.XArticleExtractor = void 0;
-          const n2 = r2(2279), o = r2(639), i = '[data-testid="twitterArticleReadView"]', a = '[data-testid="twitterArticleRichTextView"]', s = '[data-testid="twitter-article-title"]', l = '[itemprop="author"]', c = 'meta[itemprop="name"]', u = 'meta[itemprop="additionalName"]', d = '[data-testid="tweetPhoto"] img', h = ".longform-unstyled, .public-DraftStyleDefault-block", m = 'span[style*="font-weight: bold"]', p = "[data-offset-key]", f = '[data-testid="simpleTweet"]', g = '[data-testid="tweetText"]', x = '[data-testid="User-Name"]', b = '[data-testid="markdown-code-block"]';
+          const n2 = r2(2279), o = r2(639), i = '[data-testid="twitterArticleReadView"]', a = '[data-testid="twitterArticleRichTextView"]', s = '[data-testid="twitter-article-title"]', l = '[itemprop="author"]', c = 'meta[itemprop="name"]', u = 'meta[itemprop="additionalName"]', d = '[data-testid="tweetPhoto"] img', m = ".longform-unstyled, .public-DraftStyleDefault-block", h = 'span[style*="font-weight: bold"]', p = "[data-offset-key]", f = '[data-testid="simpleTweet"]', g = '[data-testid="tweetText"]', x = '[data-testid="User-Name"]', b = '[data-testid="markdown-code-block"]';
           class XArticleExtractor extends n2.BaseExtractor {
             constructor(t3, e3, r3, n3) {
               super(t3, e3, r3, n3), this.articleContainer = t3.querySelector(a);
@@ -15130,14 +15136,14 @@ ${l.join("\n")}`);
                 var r3, n3, o2, i2, a2;
                 const s2 = e3.createElement("blockquote");
                 s2.className = "embedded-tweet";
-                const l2 = t4.querySelector(x), c2 = null == l2 ? void 0 : l2.querySelectorAll("a"), u2 = (null === (n3 = null === (r3 = null == c2 ? void 0 : c2[0]) || void 0 === r3 ? void 0 : r3.textContent) || void 0 === n3 ? void 0 : n3.trim()) || "", d2 = (null === (i2 = null === (o2 = null == c2 ? void 0 : c2[1]) || void 0 === o2 ? void 0 : o2.textContent) || void 0 === i2 ? void 0 : i2.trim()) || "", h2 = t4.querySelector(g), m2 = (null === (a2 = null == h2 ? void 0 : h2.textContent) || void 0 === a2 ? void 0 : a2.trim()) || "";
+                const l2 = t4.querySelector(x), c2 = null == l2 ? void 0 : l2.querySelectorAll("a"), u2 = (null === (n3 = null === (r3 = null == c2 ? void 0 : c2[0]) || void 0 === r3 ? void 0 : r3.textContent) || void 0 === n3 ? void 0 : n3.trim()) || "", d2 = (null === (i2 = null === (o2 = null == c2 ? void 0 : c2[1]) || void 0 === o2 ? void 0 : o2.textContent) || void 0 === i2 ? void 0 : i2.trim()) || "", m2 = t4.querySelector(g), h2 = (null === (a2 = null == m2 ? void 0 : m2.textContent) || void 0 === a2 ? void 0 : a2.trim()) || "";
                 if (u2 || d2) {
                   const t5 = e3.createElement("cite");
                   t5.textContent = d2 ? `${u2} ${d2}` : u2, s2.appendChild(t5);
                 }
-                if (m2) {
+                if (h2) {
                   const t5 = e3.createElement("p");
-                  t5.textContent = m2, s2.appendChild(t5);
+                  t5.textContent = h2, s2.appendChild(t5);
                 }
                 t4.replaceWith(s2);
               }));
@@ -15186,7 +15192,7 @@ ${l.join("\n")}`);
               return t3.includes("&name=") ? t3.replace(/&name=\w+/, "&name=large") : t3.includes("?") ? `${t3}&name=large` : `${t3}?name=large`;
             }
             convertDraftParagraphs(t3, e3) {
-              t3.querySelectorAll(h).forEach(((t4) => {
+              t3.querySelectorAll(m).forEach(((t4) => {
                 const r3 = e3.createElement("p"), n3 = (t5) => {
                   if (3 === t5.nodeType) r3.appendChild(e3.createTextNode(t5.textContent || ""));
                   else if (1 === t5.nodeType) {
@@ -15207,7 +15213,7 @@ ${l.join("\n")}`);
               }));
             }
             convertBoldSpans(t3, e3) {
-              t3.querySelectorAll(m).forEach(((t4) => {
+              t3.querySelectorAll(h).forEach(((t4) => {
                 const r3 = e3.createElement("strong");
                 r3.textContent = t4.textContent || "", t4.replaceWith(r3);
               }));
@@ -15293,8 +15299,8 @@ ${l.join("\n")}`);
                 if (!e3.ok) throw new Error(`oEmbed request failed: ${e3.status}`);
                 const r3 = yield e3.json(), n3 = this.document.createElement("div");
                 n3.appendChild((0, i.parseHTML)(this.document, r3.html));
-                const o2 = n3.querySelector("blockquote"), s = (null == o2 ? void 0 : o2.querySelectorAll("p")) || [], l = Array.from(s).map(((t4) => `<p>${(0, i.serializeHTML)(t4)}</p>`)).join("\n"), c = r3.author_url ? `@${r3.author_url.split("/").pop()}` : "", u = (0, a.buildContentHtml)("twitter", l, ""), d = c || r3.author_name, h = l.replace(/<[^>]*>/g, "").trim().slice(0, 140).replace(/\s+/g, " ");
-                return { content: u, contentHtml: u, variables: { title: this.postTitle(d, "X"), author: d, site: "X (Twitter)", description: h } };
+                const o2 = n3.querySelector("blockquote"), s = (null == o2 ? void 0 : o2.querySelectorAll("p")) || [], l = Array.from(s).map(((t4) => `<p>${(0, i.serializeHTML)(t4)}</p>`)).join("\n"), c = r3.author_url ? `@${r3.author_url.split("/").pop()}` : "", u = (0, a.buildContentHtml)("twitter", l, ""), d = c || r3.author_name, m = l.replace(/<[^>]*>/g, "").trim().slice(0, 140).replace(/\s+/g, " ");
+                return { content: u, contentHtml: u, variables: { title: this.postTitle(d, "X"), author: d, site: "X (Twitter)", description: m } };
               }));
             }
             tryExtractFxTwitter() {
@@ -15503,7 +15509,7 @@ ${l.join("\n")}`);
             }));
           };
           Object.defineProperty(e2, "__esModule", { value: true }), e2.YoutubeExtractor = void 0;
-          const o = r2(2279), i = r2(639), a = r2(2552), s = r2(1497), l = "\u300D\u300F\uFF09", c = new RegExp(`[.!?\u3002\uFF01\uFF1F]["'\\u2019\\u201D)${l}]*\\s*$`), u = new RegExp(`[?\\uFF1F]["'\\u2019\\u201D)${l}]*\\s*$`), d = /^(>>|-\s)/, h = /^(>>\s*|-\s+)/, m = /,\s*$/, p = new RegExp(`^(.*[.!?]["'\\u2019\\u201D)]*)\\s+([A-Z].*)$|^(.*[\u3002\uFF01\uFF1F][${l}]*)([${a.CJK_CHAR_RANGES}].*)$`), f = 4e3, g = "https://www.youtube.com/youtubei/v1/player?prettyPrint=false", x = "20.10.38", b = { client: { clientName: "ANDROID", clientVersion: x } }, v = `com.google.android.youtube/${x} (Linux; U; Android 14)`, y = { client: { clientName: "IOS", clientVersion: "20.10.3" } }, w = { client: { clientName: "WEB", clientVersion: "2.20240101.00.00" } }, E = { segments: "ytd-transcript-segment-renderer", timestamp: ".segment-timestamp", text: ".segment-text" }, A = { segments: "transcript-segment-view-model", timestamp: ".ytwTranscriptSegmentViewModelTimestamp", text: "span.yt-core-attributed-string", chapters: "timeline-chapter-view-model h3" };
+          const o = r2(2279), i = r2(639), a = r2(2552), s = r2(1497), l = "\u300D\u300F\uFF09", c = new RegExp(`[.!?\u3002\uFF01\uFF1F]["'\\u2019\\u201D)${l}]*\\s*$`), u = new RegExp(`[?\\uFF1F]["'\\u2019\\u201D)${l}]*\\s*$`), d = /^(>>|-\s)/, m = /^(>>\s*|-\s+)/, h = /,\s*$/, p = new RegExp(`^(.*[.!?]["'\\u2019\\u201D)]*)\\s+([A-Z].*)$|^(.*[\u3002\uFF01\uFF1F][${l}]*)([${a.CJK_CHAR_RANGES}].*)$`), f = 4e3, g = "https://www.youtube.com/youtubei/v1/player?prettyPrint=false", x = "20.10.38", b = { client: { clientName: "ANDROID", clientVersion: x } }, v = `com.google.android.youtube/${x} (Linux; U; Android 14)`, y = { client: { clientName: "IOS", clientVersion: "20.10.3" } }, w = { client: { clientName: "WEB", clientVersion: "2.20240101.00.00" } }, E = { segments: "ytd-transcript-segment-renderer", timestamp: ".segment-timestamp", text: ".segment-text" }, A = { segments: "transcript-segment-view-model", timestamp: ".ytwTranscriptSegmentViewModelTimestamp", text: "span.yt-core-attributed-string", chapters: "timeline-chapter-view-model h3" };
           class YoutubeExtractor extends o.BaseExtractor {
             constructor() {
               super(...arguments), this.inlineJsonCache = /* @__PURE__ */ new Map();
@@ -16010,7 +16016,7 @@ ${l.join("\n")}`);
               const e3 = [];
               let r3 = null, n3 = -1, o2 = "";
               for (const i3 of t3) {
-                const t4 = d.test(i3.text), a2 = i3.text.replace(h, ""), s2 = m.test(o2), l2 = (c.test(o2) || !o2) && !s2;
+                const t4 = d.test(i3.text), a2 = i3.text.replace(m, ""), s2 = h.test(o2), l2 = (c.test(o2) || !o2) && !s2;
                 t4 && l2 ? (r3 && e3.push(r3), n3 = (n3 + 1) % 2, r3 = { start: i3.start, segments: [{ start: i3.start, text: a2 }], speakerChange: true, speaker: n3 }) : (r3 || (r3 = { start: i3.start, segments: [], speakerChange: false }), r3.segments.push({ start: i3.start, text: a2 })), o2 = a2;
               }
               r3 && e3.push(r3), this.splitAffirmativeTurns(e3);
@@ -16031,8 +16037,8 @@ ${l.join("\n")}`);
                 if (/,\s*$/.test(i2[0])) continue;
                 const s2 = o2.text.slice(i2[0].length).trim(), l2 = n3.segments.slice(1);
                 if ((0, a.countWords)(s2) + l2.reduce(((t4, e4) => t4 + (0, a.countWords)(e4.text)), 0) < 30) continue;
-                const c2 = i2[0].trimEnd(), u2 = s2 ? [{ start: o2.start, text: s2 }, ...l2] : l2, d2 = { start: n3.start, segments: [{ start: o2.start, text: c2 }], speakerChange: n3.speakerChange, speaker: n3.speaker }, h2 = { start: u2[0].start, segments: u2, speakerChange: true, speaker: 0 === n3.speaker ? 1 : 0 };
-                t3.splice(r3, 1, d2, h2), r3++;
+                const c2 = i2[0].trimEnd(), u2 = s2 ? [{ start: o2.start, text: s2 }, ...l2] : l2, d2 = { start: n3.start, segments: [{ start: o2.start, text: c2 }], speakerChange: n3.speakerChange, speaker: n3.speaker }, m2 = { start: u2[0].start, segments: u2, speakerChange: true, speaker: 0 === n3.speaker ? 1 : 0 };
+                t3.splice(r3, 1, d2, m2), r3++;
               }
             }
             mergeSentenceGroupsWithinTurn(t3) {
@@ -16142,8 +16148,8 @@ ${l.join("\n")}`);
           var n2 = this && this.__importDefault || function(t3) {
             return t3 && t3.__esModule ? t3 : { default: t3 };
           };
-          Object.defineProperty(e2, "__esModule", { value: true }), e2.isGenericElement = l, e2.asGenericElement = c, e2.createMarkdownContent = I, e2.toMarkdown = function(t3, e3, r3) {
-            e3.markdown ? t3.content = I(t3.content, r3) : e3.separateMarkdown && (t3.contentMarkdown = I(t3.content, r3));
+          Object.defineProperty(e2, "__esModule", { value: true }), e2.isGenericElement = l, e2.asGenericElement = c, e2.createMarkdownContent = $, e2.toMarkdown = function(t3, e3, r3) {
+            e3.markdown ? t3.content = $(t3.content, r3) : e3.separateMarkdown && (t3.contentMarkdown = $(t3.content, r3));
           };
           const o = n2(r2(8431)), i = r2(2552), a = r2(639), s = r2(6109);
           function l(t3) {
@@ -16152,37 +16158,37 @@ ${l.join("\n")}`);
           function c(t3) {
             return t3;
           }
-          const u = /```[\s\S]*?```|\$\$[\s\S]*?\$\$|\$[^$]+\$/g, d = /^(\d+)w,?$/, h = /^\d+(?:\.\d+)?x,?$/, m = /* @__PURE__ */ new Set(["annotation", "maction", "math", "menclose", "merror", "mfenced", "mfrac", "mi", "mmultiscripts", "mn", "mo", "mover", "mpadded", "mphantom", "mprescripts", "mroot", "mrow", "ms", "mspace", "msqrt", "mstyle", "msub", "msubsup", "msup", "mtable", "mtd", "mtext", "mtr", "munder", "munderover", "none", "semantics"]), p = /* @__PURE__ */ new Set(["menclose", "mfrac", "mmultiscripts", "mover", "mroot", "msqrt", "msub", "msubsup", "msup", "mtable", "mtd", "mtr", "munder", "munderover"]);
-          function f(t3) {
+          const u = /^\s*(?:[-*+]|\d+[.)])\s/, d = /```[\s\S]*?```|\$\$[\s\S]*?\$\$|\$(?=\S)(?:[^$]*?\S)?\$(?!\d)/g, m = /^(\d+)w,?$/, h = /^\d+(?:\.\d+)?x,?$/, p = /* @__PURE__ */ new Set(["annotation", "maction", "math", "menclose", "merror", "mfenced", "mfrac", "mi", "mmultiscripts", "mn", "mo", "mover", "mpadded", "mphantom", "mprescripts", "mroot", "mrow", "ms", "mspace", "msqrt", "mstyle", "msub", "msubsup", "msup", "mtable", "mtd", "mtext", "mtr", "munder", "munderover", "none", "semantics"]), f = /* @__PURE__ */ new Set(["menclose", "mfrac", "mmultiscripts", "mover", "mroot", "msqrt", "msub", "msubsup", "msup", "mtable", "mtd", "mtr", "munder", "munderover"]);
+          function g(t3) {
             return t3.replace(/&(?=#\d+;|#x[\da-f]+;|[a-z][\da-z]*;)/gi, "&amp;");
           }
-          function g(t3) {
-            return (0, a.isDangerousUrl)(t3) ? "" : (t3 = f(t3).replace(/\\/g, "\\\\").replace(/[<>\u0000-\u001f\u007f]/g, ((t4) => encodeURIComponent(t4))), /\s/.test(t3) ? `<${t3}>` : t3.replace(/([()])/g, "\\$1"));
-          }
           function x(t3) {
-            return t3 ? ` "${(0, a.escapeHtml)(t3.replace(/[\r\n]+/g, " ")).replace(/\\/g, "\\\\")}"` : "";
+            return (0, a.isDangerousUrl)(t3) ? "" : (t3 = g(t3).replace(/\\/g, "\\\\").replace(/[<>\u0000-\u001f\u007f]/g, ((t4) => encodeURIComponent(t4))), /\s/.test(t3) ? `<${t3}>` : t3.replace(/([()])/g, "\\$1"));
           }
           function b(t3) {
-            return t3.toLowerCase().replace(/[^a-z0-9_-]/g, ((t4) => "%" + t4.charCodeAt(0).toString(16).padStart(4, "0")));
+            return t3 ? ` "${(0, a.escapeHtml)(t3.replace(/[\r\n]+/g, " ")).replace(/\\/g, "\\\\")}"` : "";
           }
           function v(t3) {
+            return t3.toLowerCase().replace(/[^a-z0-9_-]/g, ((t4) => "%" + t4.charCodeAt(0).toString(16).padStart(4, "0")));
+          }
+          function y(t3) {
             return (t3.match(/`+/g) || []).reduce(((t4, e3) => Math.max(t4, e3.length)), 0);
           }
-          function y(t3, e3 = "") {
-            const r3 = t3.trim(), n3 = e3.trim().split(/\s/)[0].replace(/`/g, ""), o2 = "`".repeat(Math.max(3, v(r3) + 1));
+          function w(t3, e3 = "") {
+            const r3 = t3.trim(), n3 = e3.trim().split(/\s/)[0].replace(/`/g, ""), o2 = "`".repeat(Math.max(3, y(r3) + 1));
             return `
 ${o2}${n3}
 ${r3}
 ${o2}
 `;
           }
-          const w = /\\(?:text[a-z]*|mbox|hbox|vbox|verb|url|href|operatorname|tag|label|ref|eqref)(?![a-z])/i;
-          function E(t3, e3) {
+          const E = /\\(?:text[a-z]*|mbox|hbox|vbox|verb|url|href|operatorname|tag|label|ref|eqref)(?![a-z])/i;
+          function A(t3, e3) {
             const r3 = e3 ? /<(?=[!?/]|[a-z][a-z0-9-]*(?:[\s/>]|$)|[a-z][a-z0-9+.-]*:)/gi : /<(?=[!?/]|[a-z][a-z0-9-]*[\s/>]|[a-z][a-z0-9+.-]*:)/gi, n3 = t3.replace(/\n\s*\n/g, "\n").replace(r3, "< ").replace(/\](?=[(:[])/g, "] ");
-            return n3 !== t3 && w.test(t3) ? e3 ? `
-${y(t3)}
+            return n3 !== t3 && E.test(t3) ? e3 ? `
+${w(t3)}
 ` : (function(t4) {
-              const e4 = t4.replace(/\s*\n\s*/g, " ").trim(), r4 = "`".repeat(v(e4) + 1);
+              const e4 = t4.replace(/\s*\n\s*/g, " ").trim(), r4 = "`".repeat(y(e4) + 1);
               return `${r4} ${e4} ${r4}`;
             })(t3) : e3 ? `
 $$
@@ -16190,19 +16196,19 @@ ${n3}
 $$
 ` : `$${n3}$`;
           }
-          function A(t3) {
+          function C(t3) {
             return `
-![](${g(t3)})
+![](${x(t3)})
 `;
           }
-          function C(t3) {
+          function S(t3) {
             const e3 = t3.getAttribute("srcset");
             if (e3) {
               let t4 = "", r3 = 0;
               const n3 = e3.trim().split(/\s+/);
               let o2 = [];
               for (const e4 of n3) {
-                const n4 = e4.match(d);
+                const n4 = e4.match(m);
                 if (n4) {
                   const e5 = parseInt(n4[1], 10);
                   if (o2.length > 0 && e5 > r3) {
@@ -16216,42 +16222,42 @@ $$
             }
             return t3.getAttribute("src") || "";
           }
-          const S = /^([ \t]*>[ \t>]*)(?:\n[ \t]*>[ \t>]*)+$/gm, T = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]), _ = /^[A-Za-z][A-Za-z0-9-]*$/, N = /^[A-Za-z_:][A-Za-z0-9_.:-]*$/, q = /* @__PURE__ */ new Map([["xmp", "pre"], ["plaintext", "pre"]]), k = /* @__PURE__ */ new Set(["noembed", "noframes"]), L = /[\n\r&<>"'`\\[\]]/g;
-          function D(t3) {
-            return t3.replace(L, ((t4) => `&#${t4.charCodeAt(0)};`));
-          }
+          const T = /^([ \t]*>[ \t>]*)(?:\n[ \t]*>[ \t>]*)+$/gm, _ = /* @__PURE__ */ new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]), N = /^[A-Za-z][A-Za-z0-9-]*$/, q = /^[A-Za-z_:][A-Za-z0-9_.:-]*$/, k = /* @__PURE__ */ new Map([["xmp", "pre"], ["plaintext", "pre"]]), L = /* @__PURE__ */ new Set(["noembed", "noframes"]), D = /[\n\r&<>"'`\\[\]]/g;
           function O(t3) {
+            return t3.replace(D, ((t4) => `&#${t4.charCodeAt(0)};`));
+          }
+          function I(t3) {
             var e3;
-            if ((0, i.isTextNode)(t3)) return D(t3.textContent || "");
+            if ((0, i.isTextNode)(t3)) return O(t3.textContent || "");
             if (!(0, i.isElement)(t3)) return "";
             const r3 = t3.localName || t3.nodeName.toLowerCase();
-            if (k.has(r3.toLowerCase())) return "";
-            const n3 = Array.from(t3.childNodes, O).join(""), o2 = null !== (e3 = q.get(r3.toLowerCase())) && void 0 !== e3 ? e3 : r3;
-            if (!_.test(o2)) return n3;
-            const a2 = Array.from(t3.attributes).filter(((t4) => N.test(t4.name))).map(((t4) => ` ${t4.name}="${D(t4.value)}"`)).join("");
-            return T.has(o2.toLowerCase()) ? `<${o2}${a2}>` : `<${o2}${a2}>${n3}</${o2}>`;
+            if (L.has(r3.toLowerCase())) return "";
+            const n3 = Array.from(t3.childNodes, I).join(""), o2 = null !== (e3 = k.get(r3.toLowerCase())) && void 0 !== e3 ? e3 : r3;
+            if (!N.test(o2)) return n3;
+            const a2 = Array.from(t3.attributes).filter(((t4) => q.test(t4.name))).map(((t4) => ` ${t4.name}="${O(t4.value)}"`)).join("");
+            return _.has(o2.toLowerCase()) ? `<${o2}${a2}>` : `<${o2}${a2}>${n3}</${o2}>`;
           }
-          function I(t3, e3) {
+          function $(t3, e3) {
             const n3 = new o.default({ headingStyle: "atx", hr: "---", bulletListMarker: "-", codeBlockStyle: "fenced", emDelimiter: "*", preformattedCode: true, keepReplacement: (t4, e4) => {
               const r3 = (function(t5) {
                 const e5 = t5.cloneNode(true);
-                return (0, a.stripUnsafeElements)(e5) ? "" : O(e5);
+                return (0, a.stripUnsafeElements)(e5) ? "" : I(e5);
               })(e4);
               return e4.isBlock ? "\n\n" + r3 + "\n\n" : r3;
-            } }), d2 = n3.escape.bind(n3);
+            } }), m2 = n3.escape.bind(n3);
             n3.escape = (t4) => {
-              const e4 = d2(t4);
+              const e4 = m2(t4);
               return e4.includes("<") ? e4.replace(/<(?=\/?[A-Za-z][A-Za-z0-9-]*(?:\s|\/?>))/g, "\\<").replace(/<(?=[^<>\s]*$)/, "\\<").replace(/<([^<>\s]+)>/g, ((t5, e5) => (0, a.isDangerousUrl)(e5, false) ? `\\${t5}` : t5)) : e4;
             };
-            const h2 = (t4) => f(d2(t4.replace(/[\r\n]+/g, " ")).replace(/</g, "\\<"));
-            function v2(t4, e4) {
+            const h2 = (t4) => g(m2(t4.replace(/[\r\n]+/g, " ")).replace(/</g, "\\<"));
+            function y2(t4, e4) {
               if ((function(t5) {
                 return /\\[a-zA-Z]+|[_^{}]|[$&]|\\\\|\\begin\{/.test(t5);
               })(t4)) return true;
               const r3 = t4.trim();
               return !!r3 && (!e4 && !/[a-zA-Z]{3,}-[a-zA-Z]{2,}/.test(r3));
             }
-            function w2(t4) {
+            function E2(t4) {
               return /\\begin\{[^}]+\}/.test(t4);
             }
             n3.addRule("table", { filter: "table", replacement: function(t4, e4) {
@@ -16263,15 +16269,17 @@ $$
                   var e6, r4;
                   const n4 = t6.querySelector('annotation[encoding="application/x-tex"]'), o3 = (null === (e6 = null == n4 ? void 0 : n4.textContent) || void 0 === e6 ? void 0 : e6.trim()) || (null === (r4 = t6.getAttribute("alttext")) || void 0 === r4 ? void 0 : r4.trim());
                   if (o3) {
-                    return E(o3, !(null !== t6.closest(".ltx_eqn_inline, .mwe-math-element-inline")));
+                    return A(o3, !(null !== t6.closest(".ltx_eqn_inline, .mwe-math-element-inline")));
                   }
                   return "";
                 })).join("\n\n");
               })(e4);
-              const c2 = Array.from(e4.querySelectorAll("table")).some(((t5) => t5 !== e4)), d3 = Array.from(e4.querySelectorAll("td, th")).filter(((t5) => (0, a.isDirectTableChild)(t5, e4)));
-              if (c2 || d3.length <= 1) {
-                const t5 = Array.from(e4.querySelectorAll("tr")).filter(((t6) => (0, a.isDirectTableChild)(t6, e4))), r4 = t5.map(((t6) => d3.filter(((e5) => e5.parentNode === t6)).length));
-                if (t5.length > 0 && 1 === new Set(r4).size && r4[0] <= 1 || c2) return "\n\n" + n3.turndown(d3.map(((t6) => (0, a.serializeHTML)(t6))).join("")) + "\n\n";
+              const c2 = Array.from(e4.querySelectorAll("table")).some(((t5) => t5 !== e4)), u2 = Array.from(e4.querySelectorAll("td, th")).filter(((t5) => (0, a.isDirectTableChild)(t5, e4))), m3 = Array.from(e4.childNodes || []).find(((t5) => "CAPTION" === t5.nodeName)), h3 = m3 ? n3.turndown((0, a.serializeHTML)(m3)).trim() : "", p2 = h3 ? `${h3}
+
+` : "";
+              if (c2 || u2.length <= 1) {
+                const t5 = Array.from(e4.querySelectorAll("tr")).filter(((t6) => (0, a.isDirectTableChild)(t6, e4))), r4 = t5.map(((t6) => u2.filter(((e5) => e5.parentNode === t6)).length));
+                if (t5.length > 0 && 1 === new Set(r4).size && r4[0] <= 1 || c2) return "\n\n" + p2 + n3.turndown(u2.map(((t6) => (0, a.serializeHTML)(t6))).join("")) + "\n\n";
               }
               if (Array.from(e4.querySelectorAll("td, th")).some(((t5) => l(t5) && (t5.hasAttribute("colspan") || t5.hasAttribute("rowspan"))))) {
                 return "\n\n" + (function(t5) {
@@ -16282,20 +16290,20 @@ $$
                       (0, i.isElement)(t7) && r4(t7);
                     }));
                   }, n4 = t5.cloneNode(true);
-                  return r4(n4), (0, a.stripUnsafeElements)(n4) ? "" : O(n4);
+                  return r4(n4), (0, a.stripUnsafeElements)(n4) ? "" : I(n4);
                 })(e4) + "\n\n";
               }
-              const h3 = e4, m2 = (h3.rows && h3.rows.length > 0 ? Array.from(h3.rows) : Array.from(e4.querySelectorAll("tr")).filter(((t5) => (0, a.isDirectTableChild)(t5, e4)))).map(((t5) => (t5.cells && t5.cells.length > 0 ? Array.from(t5.cells) : Array.from(t5.querySelectorAll("td, th")).filter(((e5) => e5.parentNode === t5))).map(((t6) => {
-                let e5 = n3.turndown((0, a.serializeHTML)(t6)).replace(u, ((t7) => t7.replace(/\s*\n\s*/g, " "))).split(/\n+/).map(((t7) => t7.trim())).filter(Boolean).join("<br>");
+              const f2 = e4, g2 = (f2.rows && f2.rows.length > 0 ? Array.from(f2.rows) : Array.from(e4.querySelectorAll("tr")).filter(((t5) => (0, a.isDirectTableChild)(t5, e4)))).map(((t5) => (t5.cells && t5.cells.length > 0 ? Array.from(t5.cells) : Array.from(t5.querySelectorAll("td, th")).filter(((e5) => e5.parentNode === t5))).map(((t6) => {
+                let e5 = n3.turndown((0, a.serializeHTML)(t6)).replace(d, ((t7) => t7.replace(/\s*\n\s*/g, " "))).split(/\n+/).map(((t7) => t7.trim())).filter(Boolean).join("<br>");
                 return e5 = e5.replace(/\|/g, "\\|"), e5;
               }))));
-              if (!m2.length) return t4;
-              const p2 = Math.max(...m2.map(((t5) => t5.length)));
-              if (0 === p2) return t4;
-              const f2 = (t5) => `| ${(t5.length < p2 ? [...t5, ...Array(p2 - t5.length).fill("")] : t5).join(" | ")} |`, g2 = `| ${Array(p2).fill("---").join(" | ")} |`;
+              if (!g2.length) return t4;
+              const x2 = Math.max(...g2.map(((t5) => t5.length)));
+              if (0 === x2) return t4;
+              const b2 = (t5) => `| ${(t5.length < x2 ? [...t5, ...Array(x2 - t5.length).fill("")] : t5).join(" | ")} |`, v2 = `| ${Array(x2).fill("---").join(" | ")} |`;
               return `
 
-${[f2(m2[0]), g2, ...m2.slice(1).map(f2)].join("\n")}
+${p2}${[b2(g2[0]), v2, ...g2.slice(1).map(b2)].join("\n")}
 
 `;
             } }), n3.remove(["style", "script"]), n3.keep(["iframe", "video", "audio", "sup", "sub", "svg", "math"]), n3.addRule("button", { filter: "button", replacement: (t4) => t4 }), n3.addRule("list", { filter: ["ul", "ol"], replacement: function(t4, e4) {
@@ -16319,18 +16327,22 @@ ${[f2(m2[0]), g2, ...m2.slice(1).map(f2)].join("\n")}
               let o2 = "";
               n4 && (t4 = t4.replace(/<input[^>]*>/, ""), o2 = n4.hasAttribute("checked") ? "[x] " : "[ ] ");
               const a2 = t4.replace(/\n+$/, "").split("\n"), c2 = (0, s.fencedLines)(a2);
-              t4 = a2.filter(((t5, e5) => t5.length > 0 || c2[e5])).join("\n	");
-              let u2 = r3.bulletListMarker + " ", d3 = e4.parentNode;
-              if (d3 && l(d3) && "OL" === d3.nodeName) {
-                let t5 = d3.getAttribute("start"), r4 = 1;
-                const n5 = Array.from(d3.children || []);
+              t4 = a2.map(((t5, e5) => {
+                if (t5.length > 0 || c2[e5]) return 0 === e5 ? t5 : "	" + t5;
+                const r4 = a2.slice(e5 + 1).find(((t6) => t6.length > 0));
+                return a2[e5 - 1] && r4 && !u.test(r4) ? "" : null;
+              })).filter(((t5) => null !== t5)).join("\n");
+              let d2 = r3.bulletListMarker + " ", m3 = e4.parentNode;
+              if (m3 && l(m3) && "OL" === m3.nodeName) {
+                let t5 = m3.getAttribute("start"), r4 = 1;
+                const n5 = Array.from(m3.children || []);
                 for (let t6 = 0; t6 < n5.length; t6++) if (n5[t6] === e4) {
                   r4 = t6 + 1;
                   break;
                 }
-                u2 = (t5 ? Number(t5) + r4 - 1 : r4) + ". ";
+                d2 = (t5 ? Number(t5) + r4 - 1 : r4) + ". ";
               }
-              return u2 + o2 + t4.trim() + (e4.nextSibling && !/\n$/.test(t4) ? "\n" : "");
+              return d2 + o2 + t4.trim() + (e4.nextSibling && !/\n$/.test(t4) ? "\n" : "");
             } }), n3.addRule("figure", { filter: "figure", replacement: function(t4, e4) {
               var r3;
               if (!l(e4)) return t4;
@@ -16346,13 +16358,13 @@ ${[f2(m2[0]), g2, ...m2.slice(1).map(f2)].join("\n")}
                 return true;
               }))) return t4;
               const s2 = o2.map(((t5) => {
-                const r4 = h2(t5.getAttribute("alt") || ""), n4 = g(C(t5));
+                const r4 = h2(t5.getAttribute("alt") || ""), n4 = x(S(t5));
                 if (!n4) return r4;
                 const o3 = (function(t6, e5) {
                   for (let r5 = t6.parentNode; r5 && r5 !== e5; r5 = r5.parentNode) if ("A" === r5.nodeName) return r5.getAttribute("href") || "";
                   return "";
                 })(t5, e4);
-                return o3 ? `[![${r4}](${n4})](${g(o3)})` : `![${r4}](${n4})`;
+                return o3 ? `[![${r4}](${n4})](${x(o3)})` : `![${r4}](${n4})`;
               })).filter(Boolean).join("\n\n");
               let u2 = "";
               if (i2 && l(i2)) {
@@ -16366,7 +16378,7 @@ ${u2}
 `;
             } }), n3.addRule("image", { filter: "img", replacement: function(t4, e4) {
               if (!l(e4)) return t4;
-              const r3 = h2(e4.getAttribute("alt") || ""), n4 = g(C(e4)), o2 = x(e4.getAttribute("title"));
+              const r3 = h2(e4.getAttribute("alt") || ""), n4 = x(S(e4)), o2 = b(e4.getAttribute("title"));
               return n4 ? `![${r3}](${n4}${o2})` : "";
             } }), n3.addRule("embedToMarkdown", { filter: function(t4) {
               if (!l(t4)) return false;
@@ -16377,11 +16389,11 @@ ${u2}
               const r3 = e4.getAttribute("src");
               if (r3) {
                 const t5 = r3.match(/(?:https?:\/\/)?(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)\/(?:embed\/|watch\?v=)?([a-zA-Z0-9_-]+)/);
-                if (t5 && t5[1]) return A(`https://www.youtube.com/watch?v=${t5[1]}`);
+                if (t5 && t5[1]) return C(`https://www.youtube.com/watch?v=${t5[1]}`);
                 const e5 = r3.match(/(?:https?:\/\/)?(?:www\.)?(?:twitter\.com|x\.com)\/([A-Za-z0-9_]+)\/status\/([0-9]+)/);
-                if (e5) return A(`https://x.com/${e5[1]}/status/${e5[2]}`);
+                if (e5) return C(`https://x.com/${e5[1]}/status/${e5[2]}`);
                 const n4 = r3.match(/(?:https?:\/\/)?(?:platform\.)?twitter\.com\/embed\/Tweet\.html\?.*?id=([0-9]+)/);
-                if (n4) return A(`https://x.com/i/status/${n4[1]}`);
+                if (n4) return C(`https://x.com/i/status/${n4[1]}`);
               }
               return t4;
             } }), n3.addRule("highlight", { filter: "mark", replacement: function(t4) {
@@ -16392,7 +16404,7 @@ ${u2}
               if (!l(e4)) return t4;
               const r3 = e4.getAttribute("href");
               if (!r3) return t4;
-              const n4 = x(e4.getAttribute("title")), o2 = g(r3);
+              const n4 = b(e4.getAttribute("title")), o2 = x(r3);
               return o2 ? `[${t4}](${o2}${n4})` : t4;
             } }), n3.addRule("complexLinkStructure", { filter: function(t4, e4) {
               return "A" === t4.nodeName && t4.childNodes.length > 1 && Array.from(t4.childNodes).some(((t5) => ["H1", "H2", "H3", "H4", "H5", "H6"].includes(t5.nodeName)));
@@ -16405,8 +16417,8 @@ ${u2}
 ${n3.turndown((0, a.serializeHTML)(e4))}
 
 `;
-              const d3 = g(o2 || "");
-              return d3 && (u2 += `[View original](${d3}${x(i2)})`), u2;
+              const d2 = x(o2 || "");
+              return d2 && (u2 += `[View original](${d2}${b(i2)})`), u2;
             } }), n3.addRule("arXivEnumerate", { filter: (t4) => {
               var e4, r3;
               return "OL" === t4.nodeName && l(t4) && null !== (r3 = null === (e4 = t4.classList) || void 0 === e4 ? void 0 : e4.contains("ltx_enumerate")) && void 0 !== r3 && r3;
@@ -16435,7 +16447,7 @@ ${n3.turndown((0, a.serializeHTML)(e4))}
                   return t5;
                 }
               })((null === (n4 = null === (r3 = e4.querySelector('a[href^="#fn:"]')) || void 0 === r3 ? void 0 : r3.getAttribute("href")) || void 0 === n4 ? void 0 : n4.slice(4)) || ""), a2 = e4.ownerDocument;
-              return `[^${b(i2 || ((null == a2 ? void 0 : a2.getElementById(`fn:${o2}`)) ? o2 : o2.replace(/-\d+$/, "")))}]`;
+              return `[^${v(i2 || ((null == a2 ? void 0 : a2.getElementById(`fn:${o2}`)) ? o2 : o2.replace(/-\d+$/, "")))}]`;
             } }), n3.addRule("footnotesList", { filter: (t4) => {
               if (l(t4)) {
                 const e4 = t4.parentNode;
@@ -16457,7 +16469,7 @@ ${n3.turndown((0, a.serializeHTML)(e4))}
                   const s2 = t5.querySelector("sup");
                   s2 && l(s2) && (null === (r3 = s2.textContent) || void 0 === r3 ? void 0 : r3.trim()) === o2 && s2.remove();
                   const c2 = n3.turndown((0, a.serializeHTML)(t5)).replace(/\s*\u21a9\ufe0e$/, "").trim();
-                  return `[^${b(o2 || "")}]: ${c2}`;
+                  return `[^${v(o2 || "")}]: ${c2}`;
                 }
                 return "";
               })).join("\n\n") + "\n\n";
@@ -16476,25 +16488,25 @@ ${n3.turndown((0, a.serializeHTML)(e4))}
               const o2 = e4.querySelector("code");
               if (!o2 || !l(o2)) return t4;
               const i2 = o2.getAttribute("data-lang") || o2.getAttribute("data-language") || (null === (n4 = null === (r3 = o2.getAttribute("class")) || void 0 === r3 ? void 0 : r3.match(/language-(\w+)/)) || void 0 === n4 ? void 0 : n4[1]) || e4.getAttribute("data-language") || "";
-              return y(o2.textContent || "", i2);
+              return w(o2.textContent || "", i2);
             } }), n3.addRule("math", { filter: (t4) => {
               var e4, r3, n4;
               return "math" === t4.nodeName.toLowerCase() || l(t4) && ((null === (e4 = t4.classList) || void 0 === e4 ? void 0 : e4.contains("mwe-math-element")) || (null === (r3 = t4.classList) || void 0 === r3 ? void 0 : r3.contains("mwe-math-fallback-image-inline")) || (null === (n4 = t4.classList) || void 0 === n4 ? void 0 : n4.contains("mwe-math-fallback-image-display")));
             }, replacement: (t4, e4) => {
               var n4, o2, a2, s2, c2, u2;
               if (!l(e4)) return t4;
-              let d3 = (function(t5) {
+              let d2 = (function(t5) {
                 var e5;
                 const n5 = t5.querySelector('annotation[encoding="application/x-tex"]');
                 if (null === (e5 = null == n5 ? void 0 : n5.textContent) || void 0 === e5 ? void 0 : e5.trim()) return n5.textContent.trim();
                 const o3 = t5.getAttribute("data-latex"), i2 = t5.getAttribute("alttext"), a3 = (function(t6) {
-                  return Array.from(t6.children || []).some(((t7) => "http://www.w3.org/1998/Math/MathML" === t7.namespaceURI || m.has(t7.nodeName.toLowerCase())));
+                  return Array.from(t6.children || []).some(((t7) => "http://www.w3.org/1998/Math/MathML" === t7.namespaceURI || p.has(t7.nodeName.toLowerCase())));
                 })(t5), s3 = (function(t6) {
-                  const e6 = (t7) => !!p.has(t7.nodeName.toLowerCase()) || Array.from(t7.children || []).some(((t8) => e6(t8)));
+                  const e6 = (t7) => !!f.has(t7.nodeName.toLowerCase()) || Array.from(t7.children || []).some(((t8) => e6(t8)));
                   return e6(t6);
                 })(t5);
-                if (o3 && (!a3 || v2(o3, s3))) return o3.trim();
-                if (i2 && (!a3 || v2(i2, s3))) return i2.trim();
+                if (o3 && (!a3 || y2(o3, s3))) return o3.trim();
+                if (i2 && (!a3 || y2(i2, s3))) return i2.trim();
                 if ("math" === t5.nodeName.toLowerCase() && a3) {
                   const e6 = (function(t6) {
                     try {
@@ -16508,7 +16520,7 @@ ${n3.turndown((0, a.serializeHTML)(e4))}
                 }
                 return o3 ? o3.trim() : i2 ? i2.trim() : "";
               })(e4);
-              d3 = d3.trim();
+              d2 = d2.trim();
               if (!("function" == typeof e4.closest && null !== e4.closest("table")) && ("block" === e4.getAttribute("display") || (null === (n4 = e4.classList) || void 0 === n4 ? void 0 : n4.contains("mwe-math-fallback-image-display")) || (function(t5) {
                 const e5 = t5.parentNode;
                 if (!e5 || !l(e5) || "p" !== e5.nodeName.toLowerCase()) return false;
@@ -16519,22 +16531,22 @@ ${n3.turndown((0, a.serializeHTML)(e4))}
                   var e6;
                   return t6 === n5 || (0, i.isTextNode)(t6) && "" === (null === (e6 = t6.textContent) || void 0 === e6 ? void 0 : e6.trim());
                 }));
-              })(e4) || e4.parentNode && l(e4.parentNode) && (null === (o2 = e4.parentNode.classList) || void 0 === o2 ? void 0 : o2.contains("mwe-math-element")) && e4.parentNode.previousSibling && l(e4.parentNode.previousSibling) && "p" === e4.parentNode.previousSibling.nodeName.toLowerCase())) return d3 = (function(t5) {
+              })(e4) || e4.parentNode && l(e4.parentNode) && (null === (o2 = e4.parentNode.classList) || void 0 === o2 ? void 0 : o2.contains("mwe-math-element")) && e4.parentNode.previousSibling && l(e4.parentNode.previousSibling) && "p" === e4.parentNode.previousSibling.nodeName.toLowerCase())) return d2 = (function(t5) {
                 const e5 = t5.trim();
                 if (!e5) return e5;
                 const r3 = e5.match(/^\\begin\{matrix\}([\s\S]*?)\\end\{matrix\}$/);
-                if (r3 && !w2(r3[1])) return `\\begin{aligned}
+                if (r3 && !E2(r3[1])) return `\\begin{aligned}
 ${r3[1].trim()}
 \\end{aligned}`;
-                if (w2(e5)) return e5;
+                if (E2(e5)) return e5;
                 if (e5.includes("\\\\") || e5.includes("&")) return `\\begin{aligned}
 ${e5}
 \\end{aligned}`;
                 return e5;
-              })(d3), E(d3, true);
+              })(d2), A(d2, true);
               {
-                const t5 = e4.previousSibling, r3 = e4.nextSibling, n5 = (null === (a2 = null == t5 ? void 0 : t5.textContent) || void 0 === a2 ? void 0 : a2.slice(-1)) || "", o3 = (null === (s2 = null == r3 ? void 0 : r3.textContent) || void 0 === s2 ? void 0 : s2[0]) || "", l2 = !t5 || (0, i.isTextNode)(t5) && "" === (null === (c2 = t5.textContent) || void 0 === c2 ? void 0 : c2.trim()), h3 = !r3 || (0, i.isTextNode)(r3) && "" === (null === (u2 = r3.textContent) || void 0 === u2 ? void 0 : u2.trim()), m2 = e4.textContent || "", p2 = l2 || /^\s/.test(m2) || !/[\p{L}\p{N}]/u.test(n5) ? "" : " ", f2 = h3 || /\s$/.test(m2) || !/[\p{L}\p{N}]/u.test(o3) ? "" : " ";
-                return `${p2}${E(d3, false)}${f2}`;
+                const t5 = e4.previousSibling, r3 = e4.nextSibling, n5 = (null === (a2 = null == t5 ? void 0 : t5.textContent) || void 0 === a2 ? void 0 : a2.slice(-1)) || "", o3 = (null === (s2 = null == r3 ? void 0 : r3.textContent) || void 0 === s2 ? void 0 : s2[0]) || "", l2 = !t5 || (0, i.isTextNode)(t5) && "" === (null === (c2 = t5.textContent) || void 0 === c2 ? void 0 : c2.trim()), m3 = !r3 || (0, i.isTextNode)(r3) && "" === (null === (u2 = r3.textContent) || void 0 === u2 ? void 0 : u2.trim()), h3 = e4.textContent || "", p2 = l2 || /^\s/.test(h3) || !/[\p{L}\p{N}]/u.test(n5) ? "" : " ", f2 = m3 || /\s$/.test(h3) || !/[\p{L}\p{N}]/u.test(o3) ? "" : " ";
+                return `${p2}${A(d2, false)}${f2}`;
               }
             } }), n3.addRule("katex", { filter: (t4) => {
               var e4, r3;
@@ -16549,19 +16561,19 @@ ${e5}
               }
               o2 || (o2 = (null === (r3 = e4.textContent) || void 0 === r3 ? void 0 : r3.trim()) || "");
               const i2 = e4.querySelector(".katex-mathml math");
-              return E(o2, !((null === (n4 = e4.classList) || void 0 === n4 ? void 0 : n4.contains("math-inline")) || i2 && l(i2) && "block" !== i2.getAttribute("display")));
+              return A(o2, !((null === (n4 = e4.classList) || void 0 === n4 ? void 0 : n4.contains("math-inline")) || i2 && l(i2) && "block" !== i2.getAttribute("display")));
             } }), n3.addRule("callout", { filter: (t4) => {
               var e4;
               return l(t4) && !!t4.getAttribute("data-callout") && (null === (e4 = t4.classList) || void 0 === e4 ? void 0 : e4.contains("callout"));
             }, replacement: (t4, e4) => {
               var r3;
               if (!l(e4)) return t4;
-              const o2 = e4.getAttribute("data-callout") || "note", i2 = /^[a-z0-9_-]+$/i.test(o2) ? o2 : "note", s2 = e4.getAttribute("data-callout-fold"), c2 = "-" === s2 || "+" === s2 ? s2 : "", u2 = e4.querySelector(".callout-title-inner"), d3 = h2((null === (r3 = null == u2 ? void 0 : u2.textContent) || void 0 === r3 ? void 0 : r3.trim()) || i2.charAt(0).toUpperCase() + i2.slice(1)), m2 = e4.querySelector(".callout-title");
-              m2 && m2.remove();
+              const o2 = e4.getAttribute("data-callout") || "note", i2 = /^[a-z0-9_-]+$/i.test(o2) ? o2 : "note", s2 = e4.getAttribute("data-callout-fold"), c2 = "-" === s2 || "+" === s2 ? s2 : "", u2 = e4.querySelector(".callout-title-inner"), d2 = h2((null === (r3 = null == u2 ? void 0 : u2.textContent) || void 0 === r3 ? void 0 : r3.trim()) || i2.charAt(0).toUpperCase() + i2.slice(1)), m3 = e4.querySelector(".callout-title");
+              m3 && m3.remove();
               const p2 = e4.querySelector(".callout-content");
               return `
 
-> [!${i2}]${c2} ${d3}
+> [!${i2}]${c2} ${d2}
 ${(p2 ? n3.turndown((0, a.serializeHTML)(p2)) : n3.turndown((0, a.serializeHTML)(e4))).trim().split("\n").map(((t5) => `> ${t5}`)).join("\n")}
 
 `;
@@ -16570,7 +16582,7 @@ ${(p2 ? n3.turndown((0, a.serializeHTML)(p2)) : n3.turndown((0, a.serializeHTML)
               t3 = t3.replace(/<wbr\s*\/?>/gi, "");
               let e4 = n3.turndown(t3);
               const r3 = e4.match(/^# .+\n+/);
-              return r3 && (e4 = e4.slice(r3[0].length)), e4 = (0, s.transformOutsideCodeFences)(e4, ((t4) => t4.replace(/^[ \t]*(?<!!)\[]\([^)]+\)[ \t]*\n/gm, "").replace(/(?<!!)\[]\([^)]+\)/g, "").replace(/!(?=!\[|\[!\[)/g, "! ").replace(/\n{3,}/g, "\n\n").replace(S, "$1"))), e4.trim();
+              return r3 && (e4 = e4.slice(r3[0].length)), e4 = (0, s.transformOutsideCodeFences)(e4, ((t4) => t4.replace(/^[ \t]*(?<!!)\[]\([^)]+\)[ \t]*\n/gm, "").replace(/(?<!!)\[]\([^)]+\)/g, "").replace(/!(?=!\[|\[!\[)/g, "! ").replace(/\n{3,}/g, "\n\n").replace(T, "$1"))), e4.trim();
             } catch (e4) {
               console.error("Error converting HTML to Markdown:", e4), console.log("Problematic content:", t3.substring(0, 1e3) + "...");
               const r3 = "`".repeat(Math.max(3, ...[...t3.matchAll(/`+/g)].map(((t4) => t4[0].length + 1))));
@@ -16602,8 +16614,8 @@ ${r3}`;
                   console.warn("Failed to parse base URL:", t4);
                 }
               }
-              const l = this.getSiteName(e3, r3), { title: c, detectedSiteName: u } = this.cleanTitle(this.getBestTitle(t3, e3, r3, a, l), l), d = this.getAuthor(t3, e3, r3), h = d && !d.includes(",") ? d : "", m = l || u || h || a || "";
-              return { title: c, description: this.getDescription(e3, r3), domain: a, favicon: this.getFavicon(t3, s, r3), image: this.getImage(e3, r3), language: this.getLanguage(t3, e3, r3), published: this.getPublished(t3, e3, r3, s), author: d, site: m, schemaOrgData: e3, wordCount: 0, parseTime: 0 };
+              const l = this.getSiteName(e3, r3), { title: c, detectedSiteName: u } = this.cleanTitle(this.getBestTitle(t3, e3, r3, a, l), l), d = this.getAuthor(t3, e3, r3), m = d && !d.includes(",") ? d : "", h = l || u || m || a || "";
+              return { title: c, description: this.getDescription(e3, r3), domain: a, favicon: this.getFavicon(t3, s, r3), image: this.getImage(e3, r3), language: this.getLanguage(t3, e3, r3), published: this.getPublished(t3, e3, r3, s), author: d, site: h, schemaOrgData: e3, wordCount: 0, parseTime: 0 };
             }
             static isPlaceholderValue(t3) {
               return !(!/[{}]/.test(t3) && !/^#[a-zA-Z_$][\w$]*(\.[\w$]+)+$/.test(t3)) || !/[\p{L}\p{N}]/u.test(t3);
@@ -16651,8 +16663,8 @@ ${r3}`;
                   const e4 = t5.replace(/\s+/g, " ").trim().replace(/,$/, "").trim(), r4 = e4.toLowerCase();
                   e4 && "author" !== r4 && "authors" !== r4 && !this.isPlaceholderValue(e4) && u.push(e4);
                 }));
-              }, h = [{ selector: '[itemprop="author"]' }, { selector: ".author", maxMatches: 3 }, { selector: '[href*="/author/"]', maxMatches: 3 }, { selector: ".authors a", maxMatches: 3 }];
-              for (const { selector: e4, maxMatches: r4 } of h) {
+              }, m = [{ selector: '[itemprop="author"]' }, { selector: ".author", maxMatches: 3 }, { selector: '[href*="/author/"]', maxMatches: 3 }, { selector: ".authors a", maxMatches: 3 }];
+              for (const { selector: e4, maxMatches: r4 } of m) {
                 const n4 = t3.querySelectorAll(e4);
                 r4 && n4.length > r4 || n4.forEach(((t4) => d(this.getAuthorName(t4))));
               }
@@ -16660,9 +16672,9 @@ ${r3}`;
                 let t4 = [...new Set(u.map(((t5) => t5.trim())).filter(Boolean))];
                 if (t4.length > 1 && (t4 = t4.filter(((e4) => !t4.some(((t5) => t5 !== e4 && e4.includes(t5)))))), t4.length > 0) return t4.length > 10 && (t4 = t4.slice(0, 10)), t4.join(", ");
               }
-              const m = t3.querySelector("h1");
-              if (m) {
-                let t4 = m.nextElementSibling;
+              const h = t3.querySelector("h1");
+              if (h) {
+                let t4 = h.nextElementSibling;
                 for (let e5 = 0; e5 < 3 && t4; e5++) {
                   const e6 = (null === (n3 = t4.textContent) || void 0 === n3 ? void 0 : n3.trim()) || "", r4 = Array.from(t4.querySelectorAll("p, time")), a2 = r4.some(((t5) => {
                     var e7;
@@ -16682,7 +16694,7 @@ ${r3}`;
                   }
                   t4 = t4.nextElementSibling;
                 }
-                let e4 = m;
+                let e4 = h;
                 for (let t5 = 0; t5 < 3 && e4; t5++) {
                   let t6 = e4.previousElementSibling;
                   for (let e5 = 0; e5 < 3 && t6; e5++) {
@@ -16724,8 +16736,8 @@ ${r3}`;
               var i, a, s, l, c;
               const u = [this.getMetaContent(r3, "property", "og:title"), this.getMetaContent(r3, "name", "twitter:title"), this.getSchemaProperty(e3, "headline"), this.getMetaContent(r3, "name", "title"), this.getMetaContent(r3, "name", "sailthru.title"), (null === (a = null === (i = t3.querySelector("title")) || void 0 === i ? void 0 : i.textContent) || void 0 === a ? void 0 : a.trim()) || "", (null === (l = null === (s = t3.querySelector("h1")) || void 0 === s ? void 0 : s.textContent) || void 0 === l ? void 0 : l.trim()) || ""].filter(((t4) => t4 && !this.isPlaceholderValue(t4)));
               if (0 === u.length) return "";
-              const d = (this.getMetaContent(r3, "property", "author") || this.getMetaContent(r3, "name", "author")).trim().toLowerCase(), h = o.trim().toLowerCase(), m = n3 ? n3.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]/g, "") : "";
-              return null !== (c = u.find(((t4) => !this.isSiteIdentifier(t4, d, h, m)))) && void 0 !== c ? c : u[0];
+              const d = (this.getMetaContent(r3, "property", "author") || this.getMetaContent(r3, "name", "author")).trim().toLowerCase(), m = o.trim().toLowerCase(), h = n3 ? n3.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]/g, "") : "";
+              return null !== (c = u.find(((t4) => !this.isSiteIdentifier(t4, d, m, h)))) && void 0 !== c ? c : u[0];
             }
             static isSiteIdentifier(t3, e3, r3, n3) {
               const o = t3.trim().toLowerCase();
@@ -16972,7 +16984,7 @@ ${r3}`;
             e3 && r3 && r3.push({ step: "removeEyebrowLabel", reason: "eyebrow label", text: (0, o.textPreview)(l2) });
             l2.remove();
           }, e2.removeByContentPattern = function(t3, e3, r3, p2, F, H) {
-            var U, j, z, W, G, V, X, J, Y, Z, K, Q, tt, et, rt, nt, ot, it, at, st, lt, ct, ut, dt, ht, mt, pt, ft, gt, xt, bt, vt, yt, wt;
+            var U, j, z, W, G, V, X, J, Y, Z, K, Q, tt, et, rt, nt, ot, it, at, st, lt, ct, ut, dt, mt, ht, pt, ft, gt, xt, bt, vt, yt, wt;
             const Et = (0, i.findContentStart)(t3, p2), At = (t4) => (0, i.isAboveContentStart)(t4, Et), Ct = (0, o.normalizeText)(p2), St = (0, o.normalizeText)(F), Tt = t3.querySelector("ul, ol");
             if (Tt && (function(t4) {
               const e4 = t4.querySelectorAll("li");
@@ -17073,8 +17085,8 @@ ${r3}`;
                 const t4 = (null === (G = d2.textContent) || void 0 === G ? void 0 : G.trim()) || "";
                 /^(?:table of )?contents$|^on this page$|^in this (?:article|guide|post)$/i.test(t4) && (e3 && H && H.push({ step: "removeByContentPattern", reason: "table of contents heading", text: (0, o.textPreview)(d2) }), d2.remove());
               }
-              const h2 = u2.previousElementSibling, m2 = u2.nextElementSibling;
-              e3 && H && H.push({ step: "removeByContentPattern", reason: "table of contents", text: (0, o.textPreview)(u2) }), u2.remove(), "HR" === (null == h2 ? void 0 : h2.tagName) && h2.remove(), "HR" === (null == m2 ? void 0 : m2.tagName) && m2.remove();
+              const m2 = u2.previousElementSibling, h2 = u2.nextElementSibling;
+              e3 && H && H.push({ step: "removeByContentPattern", reason: "table of contents", text: (0, o.textPreview)(u2) }), u2.remove(), "HR" === (null == m2 ? void 0 : m2.tagName) && m2.remove(), "HR" === (null == h2 ? void 0 : h2.tagName) && h2.remove();
               break;
             }
             const kt = Array.from(t3.querySelectorAll("p, span, div, time"));
@@ -17084,8 +17096,8 @@ ${r3}`;
               const n3 = (null === (V = r4.textContent) || void 0 === V ? void 0 : V.trim()) || "", i2 = (0, o.countWords)(n3);
               if (i2 > 15 || 0 === i2) continue;
               if (r4.closest("pre, code")) continue;
-              const a2 = r4.tagName, m2 = s.test(n3);
-              if (m2 && $(r4, t3)) continue;
+              const a2 = r4.tagName, h2 = s.test(n3);
+              if (h2 && $(r4, t3)) continue;
               let p3 = -2;
               const f2 = () => (-2 === p3 && (p3 = Nt.indexOf(n3)), p3);
               if (g.test(n3) && f2() <= 300) {
@@ -17097,7 +17109,7 @@ ${r3}`;
                   e3 && H && H.push({ step: "removeByContentPattern", reason: a3, text: (0, o.textPreview)(r4) }), r4.remove();
                   break;
                 }
-                if (r4.parentNode) if (("DIV" === a2 || "P" === a2) && i2 >= 1 && i2 <= 10 && (m2 || l.test(n3)) && !h.test(n3) && !/[.!?]/.test(n3) && At(r4) && !Array.from(r4.querySelectorAll("p, h1, h2, h3, h4, h5, h6")).some(((t4) => (0, o.countWords)(t4.textContent || "") > 8))) e3 && H && H.push({ step: "removeByContentPattern", reason: "article metadata header block", text: (0, o.textPreview)(r4) }), r4.remove();
+                if (r4.parentNode) if (("DIV" === a2 || "P" === a2) && i2 >= 1 && i2 <= 10 && (h2 || l.test(n3)) && !m.test(n3) && !/[.!?]/.test(n3) && At(r4) && !Array.from(r4.querySelectorAll("p, h1, h2, h3, h4, h5, h6")).some(((t4) => (0, o.countWords)(t4.textContent || "") > 8))) e3 && H && H.push({ step: "removeByContentPattern", reason: "article metadata header block", text: (0, o.textPreview)(r4) }), r4.remove();
                 else {
                   if ("DIV" === a2 && i2 >= 1 && i2 <= 5 && !/[.!?]/.test(n3) && At(r4) && r4.querySelector("img")) {
                     const t4 = r4.querySelectorAll("a[href]");
@@ -17114,16 +17126,16 @@ ${r3}`;
                     const i3 = I(r4, n3, t3);
                     e3 && H && H.push({ step: "removeByContentPattern", reason: "author byline", text: (0, o.textPreview)(i3) }), i3.remove(), Lt = true;
                   } else {
-                    if (c.test(n3) && (m2 ? 0 === r4.querySelectorAll("p, div, section, article").length : i2 <= 5 && At(r4))) {
+                    if (c.test(n3) && (h2 ? 0 === r4.querySelectorAll("p, div, section, article").length : i2 <= 5 && At(r4))) {
                       let i3 = n3;
                       for (const t4 of k) i3 = i3.replace(t4, "");
                       if (0 === i3.trim().length) {
-                        const i4 = m2 ? r4 : I(r4, n3, t3);
+                        const i4 = h2 ? r4 : I(r4, n3, t3);
                         e3 && H && H.push({ step: "removeByContentPattern", reason: "read time metadata", text: (0, o.textPreview)(i4) }), i4.remove();
                         continue;
                       }
                     }
-                    if (!Dt && i2 >= 2 && i2 <= 10 && m2 && !h.test(n3) && At(r4)) {
+                    if (!Dt && i2 >= 2 && i2 <= 10 && h2 && !m.test(n3) && At(r4)) {
                       let i3 = n3;
                       for (const t4 of L) i3 = i3.replace(t4, "");
                       if (i3 = i3.trim(), i3) {
@@ -17135,7 +17147,7 @@ ${r3}`;
                         }
                       }
                     }
-                    if (m2 && i2 <= 5 && At(r4)) {
+                    if (h2 && i2 <= 5 && At(r4)) {
                       let i3 = n3;
                       for (const t4 of q) i3 = i3.replace(t4, "");
                       if (i3 = i3.replace(/[,\s/\-]+/g, "").trim(), 0 === i3.length) {
@@ -17195,8 +17207,8 @@ ${r3}`;
               }
               if (!d2) continue;
               if ((0, o.countWords)(s2) > 30) continue;
-              const h2 = I(r4, s2, t3);
-              e3 && H && H.push({ step: "removeByContentPattern", reason: "blog metadata list", text: (0, o.textPreview)(h2) }), h2.remove();
+              const m2 = I(r4, s2, t3);
+              e3 && H && H.push({ step: "removeByContentPattern", reason: "blog metadata list", text: (0, o.textPreview)(m2) }), m2.remove();
             }
             const $t = (null == qt ? void 0 : qt.pathname) || "", Rt = (null == qt ? void 0 : qt.hostname.replace(/^www\./, "")) || "";
             if ($t) {
@@ -17334,7 +17346,7 @@ ${r3}`;
               if (r4.closest("pre, code")) continue;
               const n3 = (null === (ct = r4.textContent) || void 0 === ct ? void 0 : ct.trim()) || "", i2 = (0, o.countWords)(n3);
               if (!(i2 > 50 || i2 < 1)) {
-                for (const i3 of m) if (i3.test(n3)) {
+                for (const i3 of h) if (i3.test(n3)) {
                   let n4 = r4;
                   for (; n4.parentElement && n4.parentElement !== t3 && !n4.nextElementSibling; ) n4 = n4.parentElement;
                   const i4 = n4.textContent || "";
@@ -17374,7 +17386,7 @@ ${r3}`;
               if (r4.querySelectorAll("img, picture").length < 2) continue;
               const n3 = Array.from(r4.children), i2 = n3.filter(((t4) => t4.querySelector("img, picture") && (t4.querySelector("h2, h3, h4") || t4.querySelector("a[href]")))).length;
               if (i2 < 2 || i2 < 0.7 * n3.length) continue;
-              const a2 = (null === (ht = n3[0].textContent) || void 0 === ht ? void 0 : ht.trim().substring(0, 30)) || "";
+              const a2 = (null === (mt = n3[0].textContent) || void 0 === mt ? void 0 : mt.trim().substring(0, 30)) || "";
               if (!(a2.length >= 5 ? Nt.indexOf(a2) >= 500 : n3.every(((t4) => t4.querySelector("a[href]"))) && O(r4, t3) >= 100)) continue;
               const s2 = (0, o.countWords)(r4.textContent || "");
               if (Ht > 0 && s2 / Ht > 0.3) continue;
@@ -17389,7 +17401,7 @@ ${r3}`;
               if (!r4.parentNode) continue;
               if (r4.closest("pre, code")) continue;
               if (!S(r4, 60)) continue;
-              const n3 = (0, o.countWords)((null === (mt = r4.textContent) || void 0 === mt ? void 0 : mt.trim()) || "");
+              const n3 = (0, o.countWords)((null === (ht = r4.textContent) || void 0 === ht ? void 0 : ht.trim()) || "");
               let i2 = r4;
               for (; i2.parentElement && i2.parentElement !== t3; ) {
                 if ((0, o.countWords)((null === (pt = i2.parentElement.textContent) || void 0 === pt ? void 0 : pt.trim()) || "") > 2 * n3 + 15) break;
@@ -17466,7 +17478,7 @@ ${r3}`;
               l2 / (t4.length || 1) < 0.8 || (e3 && H && H.push({ step: "removeByContentPattern", reason: "trailing tag link block", text: (0, o.textPreview)(r4) }), r4.remove());
             }
           };
-          const n2 = r2(2640), o = r2(2552), i = r2(4467), a = r2(639), s = /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*|\d{4}[-/]\d{1,2}[-/]\d{1,2})/i, l = /\b\d+\s+(?:second|minute|hour|day|week|month|year)s?\s+ago\b/i, c = /\d+\s*min(?:ute)?s?\s+read\b|(?:read(?:ing)?\s+time)\s*:?\s*\d+\s*min(?:ute)?s?\b/i, u = /^\p{Lu}/u, d = /^(?:posted\s+)?by\s+\S/i, h = /^(?:date|published|updated|posted|from|to|subject)\s*:/i, m = [/^This (?:article|story|piece) (?:appeared|was published|originally appeared) in\b/i, /^A version of this (?:article|story) (?:appeared|was published) in\b/i, /^Originally (?:published|appeared) (?:in|on|at)\b/i, /^Any re-?use permitted\b/i, /^\xa9\s*(?:Copyright\s+)?\d{4}/i, /^Comments$/i, /^Leave a (?:comment|reply)$/i, /^Loading\.{3}$/, /^Affiliate links\b.*\b(?:earn|commission)/i, /\bRead our Comment Policy\b/i, /^Thank you for (?:being part of|joining) our community\b/i], p = /\bsubscribe\b[\s\S]{0,40}\bnewsletter\b|\bnewsletter\b[\s\S]{0,40}\bsubscribe\b|\bsign[- ]up\b[\s\S]{0,80}\b(?:newsletter|email alert)|\b(?:don[\u2019']?t (?:want to )?miss|never miss)\b[\s\S]{0,80}\b(?:latest|best|exclusive|reports?|updates?|source)/i, f = /^\d+\s+(?:Likes?|Comments?|Shares?|Retweets?|Reposts?|Restacks?)$/i, g = /^current time in$/i, x = /^pinned$/i, b = /^(?:written by|(?:author|contact|reporter|correspondent)s?)$/i, v = /^(?:share|follow|authors?|written\s+by)$/i, y = n2.CONTENT_ELEMENT_SELECTOR.replace(/img, picture, /, ""), w = /[\w.-]+@[\w.-]+\.\w+/, E = /\(?\d{3}\)?[\s.\u2011\u2013-]?\d{3}[\s.\u2011\u2013-]?\d{4}/, A = /^H[1-6]$/;
+          const n2 = r2(2640), o = r2(2552), i = r2(4467), a = r2(639), s = /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*|\d{4}[-/]\d{1,2}[-/]\d{1,2})/i, l = /\b\d+\s+(?:second|minute|hour|day|week|month|year)s?\s+ago\b/i, c = /\d+\s*min(?:ute)?s?\s+read\b|(?:read(?:ing)?\s+time)\s*:?\s*\d+\s*min(?:ute)?s?\b/i, u = /^\p{Lu}/u, d = /^(?:posted\s+)?by\s+\S/i, m = /^(?:date|published|updated|posted|from|to|subject)\s*:/i, h = [/^This (?:article|story|piece) (?:appeared|was published|originally appeared) in\b/i, /^A version of this (?:article|story) (?:appeared|was published) in\b/i, /^Originally (?:published|appeared) (?:in|on|at)\b/i, /^Any re-?use permitted\b/i, /^\xa9\s*(?:Copyright\s+)?\d{4}/i, /^Comments$/i, /^Leave a (?:comment|reply)$/i, /^Loading\.{3}$/, /^Affiliate links\b.*\b(?:earn|commission)/i, /\bRead our Comment Policy\b/i, /^Thank you for (?:being part of|joining) our community\b/i], p = /\bsubscribe\b[\s\S]{0,40}\bnewsletter\b|\bnewsletter\b[\s\S]{0,40}\bsubscribe\b|\bsign[- ]up\b[\s\S]{0,80}\b(?:newsletter|email alert)|\b(?:don[\u2019']?t (?:want to )?miss|never miss)\b[\s\S]{0,80}\b(?:latest|best|exclusive|reports?|updates?|source)/i, f = /^\d+\s+(?:Likes?|Comments?|Shares?|Retweets?|Reposts?|Restacks?)$/i, g = /^current time in$/i, x = /^pinned$/i, b = /^(?:written by|(?:author|contact|reporter|correspondent)s?)$/i, v = /^(?:share|follow|authors?|written\s+by)$/i, y = n2.CONTENT_ELEMENT_SELECTOR.replace(/img, picture, /, ""), w = /[\w.-]+@[\w.-]+\.\w+/, E = /\(?\d{3}\)?[\s.\u2011\u2013-]?\d{3}[\s.\u2011\u2013-]?\d{4}/, A = /^H[1-6]$/;
           function C(t3) {
             return A.test(t3.tagName) || !!t3.querySelector("h1, h2, h3, h4, h5, h6");
           }
@@ -17512,7 +17524,7 @@ ${r3}`;
             for (let n3 = t3; n3 && n3 !== e3; n3 = n3.parentElement) {
               const t4 = (null === (r3 = n3.textContent) || void 0 === r3 ? void 0 : r3.trim()) || "";
               if ((0, o.countWords)(t4) > 15) break;
-              if (h.test(t4)) return true;
+              if (m.test(t4)) return true;
             }
             return false;
           }
@@ -17616,7 +17628,7 @@ ${r3}`;
           const r2 = /\b(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}[\s,]+\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}|\d{4}[-/]\d{1,2}[-/]\d{1,2})\b/i;
         }, 3550(t2, e2, r2) {
           Object.defineProperty(e2, "__esModule", { value: true }), e2.ContentScorer = void 0;
-          const n2 = r2(2640), o = r2(2552), i = r2(639), a = ["admonition", "article", "content", "entry", "image", "img", "font", "figure", "figcaption", "pre", "main", "post", "story", "table"], s = ["advertisement", "all rights reserved", "banner", "cookie", "comments", "copyright", "follow me", "follow us", "footer", "header", "homepage", "login", "menu", "more articles", "more like this", "most read", "nav", "navigation", "newsletter", "popular", "privacy", "recommended", "register", "related", "responses", "share", "sidebar", "sign in", "sign up", "signup", "social", "sponsored", "subscribe", "terms", "trending"], l = /\b(linkedin\.com\/(in|company)\/|twitter\.com\/(?!intent\b)\w|x\.com\/(?!intent\b)\w|facebook\.com\/(?!share\b)\w|instagram\.com\/\w|threads\.net\/\w|mastodon\.\w)/i, c = /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*)/i, u = /\bBy\s+[A-Z]/, d = s.map(((t3) => new RegExp(`\\b${t3.replace(/\s+/g, "\\s+")}\\b`))), h = new RegExp(s.map(((t3) => t3.replace(/\s+/g, "\\s+"))).join("|"), "i"), m = /^(?:table of )?contents$|^on this page$|^in this (?:article|guide|post)$/i, p = /\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*,?\s+\d{4})\b/i, f = /\b(?:by|written by|author:)\s+[A-Za-z\s]+\b/i, g = ["advert", "ad-", "ads", "banner", "cookie", "copyright", "footer", "header", "homepage", "menu", "nav", "newsletter", "popular", "privacy", "recommended", "related", "rights", "share", "sidebar", "social", "sponsored", "subscribe", "terms", "trending", "widget"];
+          const n2 = r2(2640), o = r2(2552), i = r2(639), a = ["admonition", "article", "content", "entry", "image", "img", "font", "figure", "figcaption", "pre", "main", "post", "story", "table"], s = ["advertisement", "all rights reserved", "banner", "cookie", "comments", "copyright", "follow me", "follow us", "footer", "header", "homepage", "login", "menu", "more articles", "more like this", "most read", "nav", "navigation", "newsletter", "popular", "privacy", "recommended", "register", "related", "responses", "share", "sidebar", "sign in", "sign up", "signup", "social", "sponsored", "subscribe", "terms", "trending"], l = /\b(linkedin\.com\/(in|company)\/|twitter\.com\/(?!intent\b)\w|x\.com\/(?!intent\b)\w|facebook\.com\/(?!share\b)\w|instagram\.com\/\w|threads\.net\/\w|mastodon\.\w)/i, c = /(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*)/i, u = /\bBy\s+[A-Z]/, d = s.map(((t3) => new RegExp(`\\b${t3.replace(/\s+/g, "\\s+")}\\b`))), m = new RegExp(s.map(((t3) => t3.replace(/\s+/g, "\\s+"))).join("|"), "i"), h = /^(?:table of )?contents$|^on this page$|^in this (?:article|guide|post)$/i, p = /\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*,?\s+\d{4})\b/i, f = /\b(?:by|written by|author:)\s+[A-Za-z\s]+\b/i, g = ["advert", "ad-", "ads", "banner", "cookie", "copyright", "footer", "header", "homepage", "menu", "nav", "newsletter", "popular", "privacy", "recommended", "related", "rights", "share", "sidebar", "social", "sponsored", "subscribe", "terms", "trending", "widget"];
           class x {
             static scoreElement(t3) {
               let e3 = 0;
@@ -17687,7 +17699,7 @@ ${r3}`;
                 const t4 = (u2.textContent || "").trim();
                 if (t4 && t4 === s2.trim()) {
                   const e4 = t4.toLowerCase();
-                  if (!h.test(e4) && !m.test(e4)) return true;
+                  if (!m.test(e4) && !h.test(e4)) return true;
                 }
               }
               if (c2 < 1e3) {
@@ -17695,7 +17707,7 @@ ${r3}`;
                 let r4 = false, n4 = false;
                 for (let t4 = 0; t4 < e4.length; t4++) {
                   const o2 = (e4[t4].textContent || "").toLowerCase().trim();
-                  h.test(o2) ? r4 = true : o2 && "h1" === e4[t4].tagName.toLowerCase() && (n4 = true);
+                  m.test(o2) ? r4 = true : o2 && "h1" === e4[t4].tagName.toLowerCase() && (n4 = true);
                 }
                 if (n4 && (r4 = false), r4) {
                   if (c2 < 200) return false;
@@ -17729,13 +17741,13 @@ ${r3}`;
               if (a2 < 3) return 0;
               e3 += r3.split(/,/).length - 1;
               const s2 = r3.toLowerCase();
-              let h2 = 0;
-              for (const t4 of d) t4.test(s2) && h2++;
-              e3 -= 10 * h2;
-              const m2 = t3.getElementsByTagName("a"), p2 = m2.length;
+              let m2 = 0;
+              for (const t4 of d) t4.test(s2) && m2++;
+              e3 -= 10 * m2;
+              const h2 = t3.getElementsByTagName("a"), p2 = h2.length;
               if (p2 / (a2 || 1) > 0.5 && (e3 -= 15), p2 > 1 && a2 < 80) {
                 let t4 = 0;
-                for (let e4 = 0; e4 < m2.length; e4++) t4 += (m2[e4].textContent || "").length;
+                for (let e4 = 0; e4 < h2.length; e4++) t4 += (h2[e4].textContent || "").length;
                 const n3 = r3.length;
                 n3 > 0 && t4 / n3 > 0.8 && (e3 -= 15);
               }
@@ -17767,7 +17779,7 @@ ${r3}`;
           }
           e2.ContentScorer = x;
         }, 7393(t2, e2, r2) {
-          Object.defineProperty(e2, "__esModule", { value: true }), e2.removeBySelector = function(t3, e3, r3 = true, d = true, h, m, p = false) {
+          Object.defineProperty(e2, "__esModule", { value: true }), e2.removeBySelector = function(t3, e3, r3 = true, d = true, m, h, p = false) {
             const f = Date.now();
             let g = 0, x = 0;
             const b = /* @__PURE__ */ new Map();
@@ -17786,7 +17798,7 @@ ${r3}`;
               }));
             }
             if (d) {
-              const r4 = e3 ? n2.PARTIAL_SELECTORS.map(((t4) => ({ pattern: t4, regex: new RegExp(t4, "i"), anchored: new RegExp("^(?:" + t4 + ")$", "i") }))) : null, o2 = t3.querySelectorAll(n2.TEST_ATTRIBUTES_SELECTOR), d2 = h ? h.querySelectorAll(n2.TEST_ATTRIBUTES_SELECTOR) : [];
+              const r4 = e3 ? n2.PARTIAL_SELECTORS.map(((t4) => ({ pattern: t4, regex: new RegExp(t4, "i"), anchored: new RegExp("^(?:" + t4 + ")$", "i") }))) : null, o2 = t3.querySelectorAll(n2.TEST_ATTRIBUTES_SELECTOR), d2 = m ? m.querySelectorAll(n2.TEST_ATTRIBUTES_SELECTOR) : [];
               (/* @__PURE__ */ new Set([...o2, ...d2])).forEach(((t4) => {
                 var e4;
                 if (b.has(t4)) return;
@@ -17794,7 +17806,7 @@ ${r3}`;
                 const o3 = t4.tagName;
                 if ("CODE" === o3 || "PRE" === o3 || t4.querySelector("pre") || t4.closest("code, pre")) return;
                 if (l(t4) && !c(t4)) return;
-                const a2 = /^H[1-6]$/.test(o3), s2 = (0, i.getClassName)(t4).replace(/\[[^\]]*\]/g, ""), u2 = (a2 ? s2 : s2 + " " + (t4.getAttribute("data-component") || "") + " " + (t4.getAttribute("data-test") || "") + " " + (t4.getAttribute("data-testid") || "") + " " + (t4.getAttribute("data-test-id") || "") + " " + (t4.getAttribute("data-qa") || "") + " " + (t4.getAttribute("data-cy") || "")).toLowerCase(), d3 = a2 || n2.INLINE_ELEMENTS.has(o3.toLowerCase()) && !!t4.closest("p") ? "" : (t4.id || "").toLowerCase(), h2 = (function(t5, e5) {
+                const a2 = /^H[1-6]$/.test(o3), s2 = (0, i.getClassName)(t4).replace(/\[[^\]]*\]/g, ""), u2 = (a2 ? s2 : s2 + " " + (t4.getAttribute("data-component") || "") + " " + (t4.getAttribute("data-test") || "") + " " + (t4.getAttribute("data-testid") || "") + " " + (t4.getAttribute("data-test-id") || "") + " " + (t4.getAttribute("data-qa") || "") + " " + (t4.getAttribute("data-cy") || "")).toLowerCase(), d3 = a2 || n2.INLINE_ELEMENTS.has(o3.toLowerCase()) && !!t4.closest("p") ? "" : (t4.id || "").toLowerCase(), m2 = (function(t5, e5) {
                   if ("SECTION" !== t5.tagName || !e5) return false;
                   if (!/\blevel\d+\b/i.test((0, i.getClassName)(t5))) return false;
                   if (e5.startsWith("sec-")) return true;
@@ -17802,23 +17814,23 @@ ${r3}`;
                   if (!r5) return false;
                   const n3 = (r5.textContent || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
                   return Boolean(n3) && (e5 === n3 || n3.endsWith("-" + e5));
-                })(t4, d3) ? "" : d3, m3 = "" !== u2.trim();
-                if (!m3 && !h2) return;
-                const p2 = m3 && n2.PARTIAL_SELECTORS_REGEX.test(u2), f2 = !!h2 && /[\s_\-:.]/.test(h2), g2 = !!h2 && (f2 ? n2.PARTIAL_SELECTORS_REGEX.test(h2) : n2.PARTIAL_SELECTORS_ANCHORED_REGEX.test(h2));
+                })(t4, d3) ? "" : d3, h3 = "" !== u2.trim();
+                if (!h3 && !m2) return;
+                const p2 = h3 && n2.PARTIAL_SELECTORS_REGEX.test(u2), f2 = !!m2 && /[\s_\-:.]/.test(m2), g2 = !!m2 && (f2 ? n2.PARTIAL_SELECTORS_REGEX.test(m2) : n2.PARTIAL_SELECTORS_ANCHORED_REGEX.test(m2));
                 if (p2 || g2) {
-                  const n3 = p2 || f2, o4 = p2 ? u2 : h2, i2 = r4 ? null === (e4 = r4.find(((t5) => (n3 ? t5.regex : t5.anchored).test(o4)))) || void 0 === e4 ? void 0 : e4.pattern : void 0;
+                  const n3 = p2 || f2, o4 = p2 ? u2 : m2, i2 = r4 ? null === (e4 = r4.find(((t5) => (n3 ? t5.regex : t5.anchored).test(o4)))) || void 0 === e4 ? void 0 : e4.pattern : void 0;
                   b.set(t4, { type: "partial", selector: i2 }), x++;
                 }
               }));
-              const m2 = /* @__PURE__ */ new Set([...t3.querySelectorAll(a), ...h ? h.querySelectorAll(a) : []]);
-              m2.forEach(((t4) => {
+              const h2 = /* @__PURE__ */ new Set([...t3.querySelectorAll(a), ...m ? m.querySelectorAll(a) : []]);
+              h2.forEach(((t4) => {
                 const e4 = t4.closest("a");
-                e4 && !b.has(t4) && !t4.closest("code, pre, [data-defuddle]") && s.test(t4.textContent || "") && u(e4, m2, b) && (b.set(t4, { type: "partial", selector: "screen-reader link text" }), x++);
+                e4 && !b.has(t4) && !t4.closest("code, pre, [data-defuddle]") && s.test(t4.textContent || "") && u(e4, h2, b) && (b.set(t4, { type: "partial", selector: "screen-reader link text" }), x++);
               }));
             }
             b.forEach((({ type: t4, selector: r4 }, i2) => {
               var a2;
-              if (!(h && i2.contains(h) || "A" === i2.tagName && i2.closest("h1, h2, h3, h4, h5, h6"))) {
+              if (!(m && i2.contains(m) || "A" === i2.tagName && i2.closest("h1, h2, h3, h4, h5, h6"))) {
                 try {
                   if (i2.matches(n2.FOOTNOTE_LIST_SELECTORS) || i2.querySelector(n2.FOOTNOTE_LIST_SELECTORS)) return;
                   const t5 = i2.parentElement;
@@ -17832,7 +17844,7 @@ ${r3}`;
                     for (const e4 of Array.from(i2.querySelectorAll("img, picture, video"))) t5.insertBefore(e4, i2);
                     i2.remove();
                   }
-                } else "BUTTON" === i2.tagName && i2.closest("p, li, td, th, span, h1, h2, h3, h4, h5, h6") ? i2.replaceWith(...Array.from(i2.childNodes)) : (e3 && m && m.push({ step: "removeBySelector", selector: "exact" === t4 ? "exact" : r4, reason: "exact" === t4 ? "exact selector match" : `partial match: ${r4}`, text: (0, o.textPreview)(i2) }), i2.remove());
+                } else "BUTTON" === i2.tagName && i2.closest("p, li, td, th, span, h1, h2, h3, h4, h5, h6") ? i2.replaceWith(...Array.from(i2.childNodes)) : (e3 && h && h.push({ step: "removeBySelector", selector: "exact" === t4 ? "exact" : r4, reason: "exact" === t4 ? "exact selector match" : `partial match: ${r4}`, text: (0, o.textPreview)(i2) }), i2.remove());
               }
             }));
             const v = Date.now();
@@ -17858,16 +17870,16 @@ ${r3}`;
           Object.defineProperty(e2, "__esModule", { value: true }), e2.getElementIdentifier = u, e2.findSmallImages = function(t3, e3) {
             var r3, o2, i2;
             const d = /* @__PURE__ */ new Set();
-            let h = 0;
-            const m = t3.querySelectorAll("img, svg"), p = t3.defaultView, f = "undefined" != typeof window && p === window;
-            for (const t4 of m) {
+            let m = 0;
+            const h = t3.querySelectorAll("img, svg"), p = t3.defaultView, f = "undefined" != typeof window && p === window;
+            for (const t4 of h) {
               const e4 = parseInt(t4.getAttribute("width") || "0"), n3 = parseInt(t4.getAttribute("height") || "0");
-              let m2 = 0, g = 0;
+              let h2 = 0, g = 0;
               if ("svg" === t4.tagName.toLowerCase()) {
                 const e5 = t4.getAttribute("viewBox");
                 if (e5) {
                   const t5 = e5.split(/[\s,]+/);
-                  4 === t5.length && (m2 = parseFloat(t5[2]) || 0, g = parseFloat(t5[3]) || 0);
+                  4 === t5.length && (h2 = parseFloat(t5[2]) || 0, g = parseFloat(t5[3]) || 0);
                 }
               }
               const x = t4.getAttribute("style") || "", b = parseInt((null === (r3 = x.match(s)) || void 0 === r3 ? void 0 : r3[1]) || "0"), v = parseInt((null === (o2 = x.match(l)) || void 0 === o2 ? void 0 : o2[1]) || "0");
@@ -17884,7 +17896,7 @@ ${r3}`;
                 } catch (t5) {
                 }
               }
-              const E = [e4, b, y, m2].filter(((t5) => t5 > 0)), A = [n3, v, w, g].filter(((t5) => t5 > 0));
+              const E = [e4, b, y, h2].filter(((t5) => t5 > 0)), A = [n3, v, w, g].filter(((t5) => t5 > 0));
               if (0 === E.length && 0 === A.length && "img" === t4.tagName.toLowerCase()) {
                 const e5 = (t4.getAttribute("srcset") || "").match(/(\S+)\s+1x/);
                 if (e5) {
@@ -17902,11 +17914,11 @@ ${r3}`;
                     if (t4.getAttribute("data-latex") || t4.getAttribute("data-math")) continue;
                   }
                   const e6 = u(t4);
-                  e6 && (d.add(e6), h++);
+                  e6 && (d.add(e6), m++);
                 }
               }
             }
-            return (0, n2.logDebug)(e3, "Found small elements:", h), d;
+            return (0, n2.logDebug)(e3, "Found small elements:", m), d;
           }, e2.removeSmallImages = function(t3, e3, r3) {
             let o2 = 0;
             ["img", "svg"].forEach(((r4) => {
@@ -17937,10 +17949,10 @@ ${r3}`;
           }
         }, 4840(t2, e2, r2) {
           Object.defineProperty(e2, "__esModule", { value: true }), e2.standardizeExtractorOutput = function(t3, e3 = false) {
-            h = e3, x(t3, e3, true), e3 || D(t3);
+            m = e3, x(t3, e3, true), e3 || D(t3);
             O(t3);
           }, e2.standardizeContent = function(t3, e3, r3, a2 = false, l2) {
-            h = a2;
+            m = a2;
             const d2 = l2 ? (t4, e4) => {
               var r4;
               const n3 = performance.now(), o2 = e4();
@@ -17959,7 +17971,7 @@ ${r3}`;
                 r4++;
               }
               r4 > 0 && t4.normalize();
-              (0, c.logDebug)(h, "Standardized drop caps:", r4);
+              (0, c.logDebug)(m, "Standardized drop caps:", r4);
             })(t3))), d2("standardizeSpaces", (() => (function(t4) {
               const e4 = (t5) => {
                 if ((0, c.isElement)(t5)) {
@@ -17979,7 +17991,7 @@ ${r3}`;
               const n3 = t4.ownerDocument, o2 = n3.createTreeWalker(t4, 128), i2 = [];
               for (; o2.nextNode(); ) i2.push(o2.currentNode);
               for (const t5 of i2) null === (e4 = t5.parentNode) || void 0 === e4 || e4.removeChild(t5), r4++;
-              (0, c.logDebug)(h, "Removed HTML comments:", r4);
+              (0, c.logDebug)(m, "Removed HTML comments:", r4);
             })(t3))), d2("standardizeHeadings", (() => (function(t4, e4, r4) {
               const o2 = t4.getElementsByTagName("h1");
               Array.from(o2).forEach(((t5) => {
@@ -18028,7 +18040,7 @@ ${r3}`;
                   const l4 = /\\begin\{/.test(s3) || "p" === (null === (r5 = a4.parentElement) || void 0 === r5 ? void 0 : r5.tagName.toLowerCase()) && 1 === a4.parentElement.childNodes.length, c2 = (0, o.createCleanMathEl)(null, s3, l4, e4);
                   a4.replaceWith(c2), n3++;
                 }
-              })), m.forEach(((r5) => {
+              })), h.forEach(((r5) => {
                 const o2 = r5.selector.substring(0, 30);
                 a3(o2, (() => {
                   if (r5.fastCheck && !t4.querySelector(r5.fastCheck)) return;
@@ -18108,7 +18120,7 @@ ${r3}`;
                 if (!r5) return;
                 const o2 = e4.createElement("iframe");
                 o2.width = "560", o2.height = "315", o2.src = `https://www.youtube.com/embed/${r5}`, o2.title = t5.getAttribute("videotitle") || "YouTube video player", o2.frameBorder = "0", o2.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share", o2.setAttribute("allowfullscreen", ""), t5.replaceWith(o2), n3++;
-              })), (0, c.logDebug)(h, "Converted embedded elements:", n3), (function(t5) {
+              })), (0, c.logDebug)(m, "Converted embedded elements:", n3), (function(t5) {
                 var e5;
                 const r5 = (t6) => {
                   let e6 = null;
@@ -18155,8 +18167,8 @@ ${r3}`;
                       l4.push({ pre: e6, code: i4 }), d4++;
                     }
                     if (l4.length <= 1) continue;
-                    const h2 = l4.map((({ code: t8 }) => (t8.textContent || "").replace(/\r?\n$/, ""))).join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "");
-                    a4.textContent = h2;
+                    const m2 = l4.map((({ code: t8 }) => (t8.textContent || "").replace(/\r?\n$/, ""))).join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "");
+                    a4.textContent = m2;
                     for (let t8 = 1; t8 < l4.length; t8++) l4[t8].pre.remove();
                     for (const t8 of u2) null === (e5 = t8.parentNode) || void 0 === e5 || e5.removeChild(t8);
                     t7 = d4 - 1;
@@ -18214,7 +18226,7 @@ ${r3}`;
                 }
                 k(t5);
               }
-            })(t3, r3))), a2 ? (d2("stripUnwantedAttributes", (() => x(t3, a2))), d2("removeTrailingHeadings", (() => f(t3))), d2("stripExtraBrElements", (() => O(t3))), (0, c.logDebug)(h, "Debug mode: Skipping div flattening to preserve structure")) : (d2("replaceCustomElements", (() => (function(t4, e4) {
+            })(t3, r3))), a2 ? (d2("stripUnwantedAttributes", (() => x(t3, a2))), d2("removeTrailingHeadings", (() => f(t3))), d2("stripExtraBrElements", (() => O(t3))), (0, c.logDebug)(m, "Debug mode: Skipping div flattening to preserve structure")) : (d2("replaceCustomElements", (() => (function(t4, e4) {
               const r4 = Array.from(t4.querySelectorAll("*")).filter(((t5) => t5.tagName.includes("-") && !n2.INLINE_ELEMENTS.has(t5.tagName.toLowerCase()) && !(0, c.isSVGElement)(t5))).reverse();
               let o2 = 0;
               for (const t5 of r4) {
@@ -18223,7 +18235,7 @@ ${r3}`;
                 for (; t5.firstChild; ) r5.appendChild(t5.firstChild);
                 t5.replaceWith(r5), o2++;
               }
-              (0, c.logDebug)(h, "Replaced custom elements with divs:", o2);
+              (0, c.logDebug)(m, "Replaced custom elements with divs:", o2);
             })(t3, r3))), d2("convertDataAsSpans", (() => (function(t4, e4) {
               let r4 = 0;
               const n3 = Array.from(t4.querySelectorAll("span[data-as]"));
@@ -18234,7 +18246,7 @@ ${r3}`;
                 const o2 = e4.createElement(n4);
                 (0, u.transferContent)(t5, o2), t5.replaceWith(o2), r4++;
               }
-              (0, c.logDebug)(h, "Converted data-as spans:", r4);
+              (0, c.logDebug)(m, "Converted data-as spans:", r4);
             })(t3, r3))), d2("convertBlockSpans", (() => (function(t4, e4) {
               var r4;
               let n3 = 0;
@@ -18246,7 +18258,7 @@ ${r3}`;
                 const o3 = e4.createElement("p");
                 (0, u.transferContent)(t5, o3), t5.replaceWith(o3), n3++;
               }
-              (0, c.logDebug)(h, "Converted block spans to paragraphs:", n3);
+              (0, c.logDebug)(m, "Converted block spans to paragraphs:", n3);
             })(t3, r3))), d2("unwrapLayoutTables", (() => (function(t4) {
               const e4 = Array.from(t4.querySelectorAll("table"));
               let r4 = 0;
@@ -18264,7 +18276,7 @@ ${r3}`;
                 }));
                 1 === i2.length && n2.BLOCK_LEVEL_ELEMENTS.has(i2[0].tagName.toLowerCase()) && (t5.replaceWith(i2[0]), r4++);
               }
-              (0, c.logDebug)(h, "Unwrapped layout tables:", r4);
+              (0, c.logDebug)(m, "Unwrapped layout tables:", r4);
             })(t3))), d2("flattenWrapperElements[1]", (() => P(t3, r3))), d2("removePermalinkAnchors", (() => (0, s.removePermalinkAnchors)(t3))), d2("stripUnwantedAttributes", (() => x(t3, a2))), d2("unwrapBareSpans", (() => (function(t4) {
               const e4 = Array.from(t4.querySelectorAll("span")).reverse();
               let r4 = 0;
@@ -18278,7 +18290,7 @@ ${r3}`;
                 }
               }
               r4 > 0 && t4.normalize();
-              (0, c.logDebug)(h, "Unwrapped bare spans:", r4);
+              (0, c.logDebug)(m, "Unwrapped bare spans:", r4);
             })(t3))), d2("unwrapSpecialLinks", (() => {
               Array.from(t3.querySelectorAll("code a")).forEach(b), Array.from(t3.querySelectorAll('a[href^="javascript:"]')).forEach(b), Array.from(t3.querySelectorAll("a")).forEach(((t4) => {
                 const e4 = t4.getAttribute("href");
@@ -18324,7 +18336,7 @@ ${r3}`;
                       const o5 = r6[n3], i3 = r6[n3 + 1];
                       if ((0, c.isElement)(o5) || (0, c.isElement)(i3)) {
                         if (B(o5) || B(i3)) continue;
-                        const r7 = i3.textContent || "", n4 = o5.textContent || "", a5 = R(i3), s4 = r7.match(/^[,.!?:;)\]\u201d\u2019\u2014\u2013]/), l4 = n4.match(/[,.!?:;(\[\u201c\u2018\u2014\u2013]\s*$/), u3 = (0, c.isTextNode)(o5) && (o5.textContent || "").endsWith(" ") || (0, c.isTextNode)(i3) && (i3.textContent || "").startsWith(" ");
+                        const r7 = i3.textContent || "", n4 = o5.textContent || "", a5 = R(i3), s4 = r7.match(/^[,.!?:;)\]\u201d\u2019'\u2014\u2013]/), l4 = n4.match(/[,.!?:;(\[\u201c\u2018'\u2014\u2013]\s*$/), u3 = (0, c.isTextNode)(o5) && (o5.textContent || "").endsWith(" ") || (0, c.isTextNode)(i3) && (i3.textContent || "").startsWith(" ");
                         if (!(a5 || s4 || l4 || u3)) {
                           const r8 = e4.createTextNode(" ");
                           t5.insertBefore(r8, i3);
@@ -18335,14 +18347,14 @@ ${r3}`;
                 };
                 s2(t4), l3(t4);
                 const u2 = Date.now();
-                (0, c.logDebug)(h, "Removed empty lines:", { charactersRemoved: i2, processingTime: `${(u2 - a3).toFixed(2)}ms` });
+                (0, c.logDebug)(m, "Removed empty lines:", { charactersRemoved: i2, processingTime: `${(u2 - a3).toFixed(2)}ms` });
               })(t3, r3, (o2 = e3.language, /^fr(?:-|_|$)/i.test((o2 || "").trim())));
               var o2;
             })));
           }, e2.removeOrphanedDividers = g;
           const n2 = r2(2640), o = r2(3974), i = r2(7282), a = r2(754), s = r2(7864), l = r2(2649), c = r2(2552), u = r2(639), d = r2(6077);
-          let h = false;
-          const m = [...o.mathRules, ...a.codeBlockRules, ...s.headingRules, ...l.imageRules, { selector: 'div[data-testid^="paragraph"], div[role="paragraph"]', element: "p", transform: (t3, e3) => {
+          let m = false;
+          const h = [...o.mathRules, ...a.codeBlockRules, ...s.headingRules, ...l.imageRules, { selector: 'div[data-testid^="paragraph"], div[role="paragraph"]', element: "p", transform: (t3, e3) => {
             const r3 = e3.createElement("p");
             return (0, u.transferContent)(t3, r3), Array.from(t3.attributes).forEach(((t4) => {
               n2.ALLOWED_ATTRIBUTES.has(t4.name) && r3.setAttribute(t4.name, t4.value);
@@ -18400,7 +18412,7 @@ ${r3}`;
               if (r3(t4)) break;
               t4.remove(), e3++;
             }
-            e3 > 0 && (0, c.logDebug)(h, "Removed trailing headings:", e3);
+            e3 > 0 && (0, c.logDebug)(m, "Removed trailing headings:", e3);
           }
           function g(t3) {
             for (; ; ) {
@@ -18443,7 +18455,7 @@ ${r3}`;
                 }
               }));
             };
-            i2(t3), t3.querySelectorAll("*").forEach(i2), (0, c.logDebug)(h, "Stripped attributes:", o2);
+            i2(t3), t3.querySelectorAll("*").forEach(i2), (0, c.logDebug)(m, "Stripped attributes:", o2);
           }
           function b(t3) {
             for (var e3; t3.firstChild; ) null === (e3 = t3.parentNode) || void 0 === e3 || e3.insertBefore(t3.firstChild, t3);
@@ -18551,7 +18563,7 @@ ${r3}`;
               return true;
             }, o2 = Array.from(t3.querySelectorAll("*")).reverse();
             for (const t4 of o2) t4.parentNode && r3(t4) && (t4.remove(), e3++);
-            (0, c.logDebug)(h, "Removed empty elements:", e3);
+            (0, c.logDebug)(m, "Removed empty elements:", e3);
           }
           function O(t3) {
             let e3 = 0;
@@ -18588,7 +18600,7 @@ ${r3}`;
               n2.BLOCK_LEVEL_ELEMENTS.has(o3) && (I(t4, "next") || (t4.remove(), e3++));
             }
             const l2 = Date.now();
-            (0, c.logDebug)(h, "Standardized br elements:", { removed: e3, processingTime: `${(l2 - r3).toFixed(2)}ms` });
+            (0, c.logDebug)(m, "Standardized br elements:", { removed: e3, processingTime: `${(l2 - r3).toFixed(2)}ms` });
           }
           function I(t3, e3) {
             var r3;
@@ -18678,7 +18690,7 @@ ${r3}`;
               return e4.forEach(((t4) => {
                 l2(t4) && (r4 = true);
               })), r4;
-            }, m2 = () => {
+            }, h2 = () => {
               const e4 = Array.from(t3.querySelectorAll(n2.BLOCK_ELEMENTS_SELECTOR)).sort(((t4, e5) => {
                 const r5 = (t5) => {
                   let e6 = 0, r6 = t5.parentElement;
@@ -18707,10 +18719,10 @@ ${r3}`;
               })), i3;
             };
             do {
-              i2 = false, d2() && (i2 = true), m2() && (i2 = true), p2() && (i2 = true);
+              i2 = false, d2() && (i2 = true), h2() && (i2 = true), p2() && (i2 = true);
             } while (i2);
             const f2 = Date.now();
-            (0, c.logDebug)(h, "Flattened wrapper elements:", { count: r3, processingTime: `${(f2 - o2).toFixed(2)}ms` });
+            (0, c.logDebug)(m, "Flattened wrapper elements:", { count: r3, processingTime: `${(f2 - o2).toFixed(2)}ms` });
           }
         }, 2552(t2, e2) {
           Object.defineProperty(e2, "__esModule", { value: true }), e2.CJK_CHAR_RANGES = void 0, e2.isElement = function(t3) {
@@ -18968,10 +18980,10 @@ ${s.join("\n")}
             }));
           }
           var d = {};
-          function h(t3) {
+          function m(t3) {
             return t3 ? t3.replace(/(\n+\s*)+/g, "\n") : "";
           }
-          function m(t3) {
+          function h(t3) {
             for (var e3 in this.options = t3, this._keep = [], this._remove = [], this.blankRule = { replacement: t3.blankReplacement }, this.keepReplacement = t3.keepReplacement, this.defaultRule = { replacement: t3.defaultReplacement }, this.array = [], t3.rules) this.array.push(t3.rules[e3]);
           }
           function p(t3, e3, r3) {
@@ -19035,12 +19047,12 @@ ${s.join("\n")}
           }, replacement: function(t3, e3) {
             var r3 = e3.getAttribute("href");
             r3 && (r3 = r3.replace(/([()])/g, "\\$1"));
-            var n3 = h(e3.getAttribute("title"));
+            var n3 = m(e3.getAttribute("title"));
             return n3 && (n3 = ' "' + n3.replace(/"/g, '\\"') + '"'), "[" + t3 + "](" + r3 + n3 + ")";
           } }, d.referenceLink = { filter: function(t3, e3) {
             return "referenced" === e3.linkStyle && "A" === t3.nodeName && t3.getAttribute("href");
           }, replacement: function(t3, e3, r3) {
-            var n3, o2, i2 = e3.getAttribute("href"), a2 = h(e3.getAttribute("title"));
+            var n3, o2, i2 = e3.getAttribute("href"), a2 = m(e3.getAttribute("title"));
             switch (a2 && (a2 = ' "' + a2 + '"'), r3.linkReferenceStyle) {
               case "collapsed":
                 n3 = "[" + t3 + "][]", o2 = "[" + t3 + "]: " + i2 + a2;
@@ -19069,9 +19081,9 @@ ${s.join("\n")}
             for (var e3 = /^`|^ .*?[^ ].* $|`$/.test(t3) ? " " : "", r3 = "`", n3 = t3.match(/`+/gm) || []; -1 !== n3.indexOf(r3); ) r3 += "`";
             return r3 + e3 + t3 + e3 + r3;
           } }, d.image = { filter: "img", replacement: function(t3, e3) {
-            var r3 = h(e3.getAttribute("alt")), n3 = e3.getAttribute("src") || "", o2 = h(e3.getAttribute("title"));
+            var r3 = m(e3.getAttribute("alt")), n3 = e3.getAttribute("src") || "", o2 = m(e3.getAttribute("title"));
             return n3 ? "![" + r3 + "](" + n3 + (o2 ? ' "' + o2 + '"' : "") + ")" : "";
-          } }, m.prototype = { add: function(t3, e3) {
+          } }, h.prototype = { add: function(t3, e3) {
             this.array.unshift(e3);
           }, keep: function(t3) {
             this._keep.unshift({ filter: t3, replacement: this.keepReplacement });
@@ -19180,7 +19192,7 @@ ${s.join("\n")}
                 for (var n3 in r3) r3.hasOwnProperty(n3) && (t4[n3] = r3[n3]);
               }
               return t4;
-            })({}, e3, t3), this.rules = new m(this.options);
+            })({}, e3, t3), this.rules = new h(this.options);
           }
           function q(t3) {
             var e3 = this;
@@ -19278,7 +19290,7 @@ ${s.join("\n")}
               return t3.length <= 1 ? t3 : this.wrap(t3);
             }
           }
-          const h = { _: "\\underline", "&#x23E1;": "\\underbrace", "&#x23E0;": "\\overbrace", "&#x23DF;": "\\underbrace", "&#x23DE;": "\\overbrace", "&#x23DD;": "\\underbrace", "&#x23DC;": "\\overbrace", "&#x23B5;": "\\underbrace", "&#x23B4;": "\\overbrace", "&#x20DC;": "\\square", "&#x20DB;": "\\square", "&#x2064;": "", "&#x2057;": "''''", "&#x203E;": "\\bar", "&#x2037;": "```", "&#x2036;": "``", "&#x2035;": "`", "&#x2034;": "'''", "&#x2033;": "''", "&#x201F;": "``", "&#x201E;": ",,", "&#x201B;": "`", "&#x201A;": ",", "&#x302;": "\\hat", "&#x2F7;": "\\sim", "&#x2DD;": "\\sim", "&#x2DC;": "\\sim", "&#x2DA;": "\\circ", "&#x2D9;": "\\cdot", "&#x2D8;": "", "&#x2CD;": "\\_", "&#x2CB;": "\u02CB", "&#x2CA;": "\u02CA", "&#x2C9;": "\u02C9", "&#x2C7;": "", "&#x2C6;": "\\hat", "&#xBA;": "o", "&#xB9;": "1", "&#xB8;": "\xB8", "&#xB4;": "\xB4", "&#xB3;": "3", "&#xB2;": "2", "&#xB0;": "\\circ", "&#xAF;": "\\bar", "&#xAA;": "a", "&#xA8;": "\\cdot\\cdot", "~": "\\sim", "`": "`", "^": "\\hat", "--": "--", "++": "++", "&amp;": "\\&", "&#x2061;": "", "&#x221C;": "\\sqrt[4]{}", "&#x221B;": "\\sqrt[3]{}", "&#x221A;": "\\sqrt{}", "&#x2146;": "d", "&#x2145;": "\\mathbb{D}", "?": "?", "@": "@", "//": "//", "!!": "!!", "!": "!", "&#x266F;": "\\#", "&#x266E;": "", "&#x266D;": "", "&#x2032;": "'", "&lt;>": "<>", "**": "\\star\\star", "&#x2207;": "\\nabla", "&#x2202;": "\\partial", "&#x2299;": "\\bigodot", "&#xAC;": "\\neg", "&#x2222;": "\\measuredangle", "&#x2221;": "\\measuredangle", "&#x2220;": "\\angle", "&#xF7;": "\\div", "/": "/", "&#x2216;": "\\backslash", "\\": "\\backslash", "%": "\\%", "&#x2297;": "\\bigotimes", "&#xB7;": "\\cdot", "&#x2A3F;": "\\coprod", "&#x2A2F;": "\\times", "&#x22C5;": "\\cdot", "&#x22A1;": "\\boxdot", "&#x22A0;": "\\boxtimes", "&#x2062;": "", "&#x2043;": "-", "&#x2022;": "\\cdot", "&#xD7;": "\\times", ".": ".", "*": "\\star", "&#x222A;": "\\cup", "&#x2229;": "\\cap", "&#x2210;": "\\coprod", "&#x220F;": "\\prod", "&#x2240;": "", "&#x2AFF;": "", "&#x2AFC;": "\\mid\\mid\\mid", "&#x2A09;": "\\times", "&#x2A08;": "", "&#x2A07;": "", "&#x2A06;": "\\sqcup", "&#x2A05;": "\\sqcap", "&#x2A02;": "\\otimes", "&#x2A00;": "\\odot", "&#x22C2;": "\\cap", "&#x22C1;": "\\vee", "&#x22C0;": "\\wedge", "&#x2A04;": "\\uplus", "&#x2A03;": "\\cup", "&#x22C3;": "\\cup", "&#x2A1C;": "\\underline{\\int}", "&#x2A1B;": "\\overline{\\int}", "&#x2A1A;": "\\int", "&#x2A19;": "\\int", "&#x2A18;": "\\int", "&#x2A17;": "\\int", "&#x2A16;": "\\oint", "&#x2A15;": "\\oint", "&#x2A14;": "\\int", "&#x2A13;": "\\int", "&#x2A12;": "\\int", "&#x2A11;": "\\int", "&#x2A10;": "\\int", "&#x2A0F;": "\\bcancel{\\int}", "&#x2A0E;": "", "&#x2A0D;": "\\hcancel{\\int}", "&#x2A0C;": "\\iiiint", "&#x2233;": "\\oint", "&#x2232;": "\\oint", "&#x2231;": "\\int", "&#x2230;": "\\oiint", "&#x222F;": "\\oiint", "&#x222E;": "\\oint", "&#x222B;": "\\int", "&#x2A01;": "\\oplus", "&#x2298;": "\\oslash", "&#x2296;": "\\ominus", "&#x2295;": "\\oplus", "&#x222D;": "\\iiint", "&#x222C;": "\\iint", "&#x2A0B;": "", "&#x2A0A;": "", "&#x2211;": "\\sum", "&#x229F;": "\\boxminus", "&#x229E;": "\\boxplus", "&#x2214;": "\\dot{+}", "&#x2213;": "+-", "&#x2212;": "-", "&#xB1;": "\\pm", "-": "-", "+": "+", "&#x2B46;": "\\Rrightarrow", "&#x2B45;": "\\Lleftarrow", "&#x29F4;": ":\\rightarrow", "&#x29EF;": "", "&#x29DF;": "\\bullet-\\bullet", "&#x299F;": "\\angle", "&#x299E;": "\\measuredangle", "&#x299D;": "\\measuredangle", "&#x299C;": "\\perp", "&#x299B;": "\\measuredangle", "&#x299A;": "", "&#x2999;": "\\vdots", "&#x297F;": "", "&#x297E;": "", "&#x297D;": "\\prec", "&#x297C;": "\\succ", "&#x297B;": "\\underset{\\rightarrow}{\\supset}", "&#x297A;": "", "&#x2979;": "\\underset{\\rightarrow}{\\subset}", "&#x2978;": "\\underset{\\rightarrow}{>}", "&#x2977;": "", "&#x2976;": "\\underset{\\leftarrow}{<}", "&#x2975;": "\\underset{\\approx}{\\rightarrow}", "&#x2974;": "\\underset{\\sim}{\\rightarrow}", "&#x2973;": "\\underset{\\sim}{\\leftarrow}", "&#x2972;": "\\overset{\\sim}{\\rightarrow}", "&#x2971;": "\\overset{=}{\\rightarrow}", "&#x2970;": "", "&#x296F;": "", "&#x296E;": "", "&#x296D;": "\\overline{\\rightharpoondown}", "&#x296C;": "\\underline{\\rightharpoonup}", "&#x296B;": "\\overline{\\leftharpoondown}", "&#x296A;": "\\underline{\\leftharpoonup}", "&#x2969;": "\\rightleftharpoons", "&#x2968;": "\\rightleftharpoons", "&#x2967;": "\\rightleftharpoons", "&#x2966;": "\\rightleftharpoons", "&#x2965;": "\\Downarrow", "&#x2964;": "\\Rightarrow", "&#x2963;": "\\Uparrow", "&#x2962;": "\\Leftarrow", "&#x2961;": "\\downarrow", "&#x2960;": "\\uparrow", "&#x295F;": "\\rightarrow", "&#x295E;": "\\leftarrow", "&#x295D;": "\\downarrow", "&#x295C;": "\\uparrow", "&#x295B;": "\\rightarrow", "&#x295A;": "\\leftarrow", "&#x2959;": "\\downarrow", "&#x2958;": "\\uparrow", "&#x2957;": "\\rightarrow", "&#x2956;": "\\leftarrow", "&#x2955;": "\\downarrow", "&#x2954;": "\\uparrow", "&#x2953;": "\\rightarrow", "&#x2952;": "\\leftarrow", "&#x2951;": "\\updownarrow", "&#x2950;": "\\leftrightarrow", "&#x294F;": "\\updownarrow", "&#x294E;": "\\leftrightarrow", "&#x294D;": "\\updownarrow", "&#x294C;": "\\updownarrow", "&#x294B;": "\\leftrightarrow", "&#x294A;": "\\leftrightarrow", "&#x2949;": "", "&#x2948;": "\\leftrightarrow", "&#x2947;": "\\nrightarrow", "&#x2946;": "", "&#x2945;": "", "&#x2944;": "\\rightleftarrows", "&#x2943;": "\\leftrightarrows", "&#x2942;": "\\rightleftarrows", "&#x2941;": "\\circlearrowright", "&#x2940;": "\\circlearrowleft", "&#x293F;": "\\rightarrow", "&#x293E;": "\\leftarrow", "&#x293D;": "", "&#x293C;": "", "&#x293B;": "", "&#x293A;": "", "&#x2939;": "", "&#x2938;": "", "&#x2937;": "\\Rsh", "&#x2936;": "\\Lsh", "&#x2935;": "\\downarrow", "&#x2934;": "\\uparrow", "&#x2933;": "\\leadsto", "&#x2932;": "", "&#x2931;": "", "&#x2930;": "", "&#x292F;": "", "&#x292E;": "", "&#x292D;": "", "&#x292C;": "\\times", "&#x292B;": "\\times", "&#x292A;": "", "&#x2929;": "", "&#x2928;": "", "&#x2927;": "", "&#x2926;": "", "&#x2925;": "", "&#x2924;": "", "&#x2923;": "", "&#x2922;": "", "&#x2921;": "", "&#x2920;": "\\mapsto\\cdot", "&#x291F;": "\\cdot\\leftarrow", "&#x291E;": "\\rightarrow\\cdot", "&#x291D;": "\\leftarrow", "&#x291C;": "\\rightarrow", "&#x291B;": "\\leftarrow", "&#x291A;": "\\rightarrow", "&#x2919;": "\\leftarrow", "&#x2918;": "\\rightarrow", "&#x2917;": "\\rightarrow", "&#x2916;": "\\rightarrow", "&#x2915;": "\\rightarrow", "&#x2914;": "\\rightarrow", "&#x2913;": "\\downarrow", "&#x2912;": "\\uparrow", "&#x2911;": "\\rightarrow", "&#x2910;": "\\rightarrow", "&#x290F;": "\\rightarrow", "&#x290E;": "\\leftarrow", "&#x290D;": "\\rightarrow", "&#x290C;": "\\leftarrow", "&#x290B;": "\\Downarrow", "&#x290A;": "\\Uparrow", "&#x2909;": "\\uparrow", "&#x2908;": "\\downarrow", "&#x2907;": "\\Rightarrow", "&#x2906;": "\\Leftarrow", "&#x2905;": "\\mapsto", "&#x2904;": "\\nLeftrightarrow", "&#x2903;": "\\nRightarrow", "&#x2902;": "\\nLeftarrow", "&#x2901;": "\\rightsquigarrow", "&#x2900;": "\\rightsquigarrow", "&#x27FF;": "\\rightsquigarrow", "&#x27FE;": "\\Rightarrow", "&#x27FD;": "\\Leftarrow", "&#x27FC;": "\\mapsto", "&#x27FB;": "\\leftarrow", "&#x27FA;": "\\Longleftrightarrow", "&#x27F9;": "\\Longrightarrow", "&#x27F8;": "\\Longleftarrow", "&#x27F7;": "\\leftrightarrow", "&#x27F6;": "\\rightarrow", "&#x27F5;": "\\leftarrow", "&#x27F1;": "\\Downarrow", "&#x27F0;": "\\Uparrow", "&#x22B8;": "\\rightarrow", "&#x21FF;": "\\leftrightarrow", "&#x21FE;": "\\rightarrow", "&#x21FD;": "\\leftarrow", "&#x21FC;": "\\nleftrightarrow", "&#x21FB;": "\\nrightarrow", "&#x21FA;": "\\nleftarrow", "&#x21F9;": "\\nleftrightarrow", "&#x21F8;": "\\nrightarrow", "&#x21F7;": "\\nleftarrow", "&#x21F6;": "\\Rrightarrow", "&#x21F5;": "", "&#x21F4;": "\\rightarrow", "&#x21F3;": "\\Updownarrow", "&#x21F2;": "\\searrow", "&#x21F1;": "\\nwarrow", "&#x21F0;": "\\Leftarrow", "&#x21EF;": "\\Uparrow", "&#x21EE;": "\\Uparrow", "&#x21ED;": "\\Uparrow", "&#x21EC;": "\\Uparrow", "&#x21EB;": "\\Uparrow", "&#x21EA;": "\\Uparrow", "&#x21E9;": "\\Downarrow", "&#x21E8;": "\\Rightarrow", "&#x21E7;": "\\Uparrow", "&#x21E6;": "\\Leftarrow", "&#x21E5;": "\\rightarrow", "&#x21E4;": "\\leftarrow", "&#x21E3;": "\\downarrow", "&#x21E2;": "\\rightarrow", "&#x21E1;": "\\uparrow", "&#x21E0;": "\\leftarrow", "&#x21DF;": "\\downarrow", "&#x21DE;": "\\uparrow", "&#x21DD;": "\\rightsquigarrow", "&#x21DC;": "\\leftarrow", "&#x21DB;": "\\Rrightarrow", "&#x21DA;": "\\Lleftarrow", "&#x21D9;": "\\swarrow", "&#x21D8;": "\\searrow", "&#x21D7;": "\\nearrow", "&#x21D6;": "\\nwarrow", "&#x21D5;": "\\Updownarrow", "&#x21D4;": "\\Leftrightarrow", "&#x21D3;": "\\Downarrow", "&#x21D2;": "\\Rightarrow", "&#x21D1;": "\\Uparrow", "&#x21D0;": "\\Leftarrow", "&#x21CF;": "\\nRightarrow", "&#x21CE;": "\\nLeftrightarrow", "&#x21CD;": "\\nLeftarrow", "&#x21CC;": "\\rightleftharpoons", "&#x21CB;": "\\leftrightharpoons", "&#x21CA;": "\\downdownarrows", "&#x21C9;": "\\rightrightarrows", "&#x21C8;": "\\upuparrows", "&#x21C7;": "\\leftleftarrows", "&#x21C6;": "\\leftrightarrows", "&#x21C5;": "", "&#x21C4;": "\\rightleftarrows", "&#x21C3;": "\\downharpoonleft", "&#x21C2;": "\\downharpoonright", "&#x21C1;": "\\rightharpoondown", "&#x21C0;": "\\rightharpoonup", "&#x21BF;": "\\upharpoonleft", "&#x21BE;": "\\upharpoonright", "&#x21BD;": "\\leftharpoondown", "&#x21BC;": "\\leftharpoonup", "&#x21BB;": "\\circlearrowright", "&#x21BA;": "\\circlearrowleft", "&#x21B9;": "\\leftrightarrows", "&#x21B8;": "\\overline{\\nwarrow}", "&#x21B7;": "\\curvearrowright", "&#x21B6;": "\\curvearrowleft", "&#x21B5;": "\\swarrow", "&#x21B4;": "\\searrow", "&#x21B3;": "\\Rsh", "&#x21B2;": "\\Lsh", "&#x21B1;": "\\Rsh", "&#x21B0;": "\\Lsh", "&#x21AF;": "\\swarrow", "&#x21AE;": "", "&#x21AD;": "\\leftrightsquigarrow", "&#x21AC;": "\\looparrowright", "&#x21AB;": "\\looparrowleft", "&#x21AA;": "\\hookrightarrow", "&#x21A9;": "\\hookleftarrow", "&#x21A8;": "\\underline{\\updownarrow}", "&#x21A7;": "\\downarrow", "&#x21A6;": "\\rightarrowtail", "&#x21A5;": "\\uparrow", "&#x21A4;": "\\leftarrowtail", "&#x21A3;": "\\rightarrowtail", "&#x21A2;": "\\leftarrowtail", "&#x21A1;": "\\downarrow", "&#x21A0;": "\\twoheadrightarrow", "&#x219F;": "\\uparrow", "&#x219E;": "\\twoheadleftarrow", "&#x219D;": "\\nearrow", "&#x219C;": "\\nwarrow", "&#x219B;": "", "&#x219A;": "", "&#x2199;": "\\swarrow", "&#x2198;": "\\searrow", "&#x2197;": "\\nearrow", "&#x2196;": "\\nwarrow", "&#x2195;": "\\updownarrow", "&#x2194;": "\\leftrightarrow", "&#x2193;": "\\downarrow", "&#x2192;": "\\rightarrow", "&#x2191;": "\\uparrow", "&#x2190;": "\\leftarrow", "|||": "\\left|||\\right.", "||": "\\left\\|\\right.", "|": "\\left|\\right.", "&#x2AFE;": "", "&#x2AFD;": "//", "&#x2AFB;": "///", "&#x2AFA;": "", "&#x2AF9;": "", "&#x2AF8;": "", "&#x2AF7;": "", "&#x2AF6;": "\\vdots", "&#x2AF5;": "", "&#x2AF4;": "", "&#x2AF3;": "", "&#x2AF2;": "\\nparallel", "&#x2AF1;": "", "&#x2AF0;": "", "&#x2AEF;": "", "&#x2AEE;": "\\bcancel{\\mid}", "&#x2AED;": "", "&#x2AEC;": "", "&#x2AEB;": "", "&#x2AEA;": "", "&#x2AE9;": "", "&#x2AE8;": "\\underline{\\perp}", "&#x2AE7;": "\\overline{\\top}", "&#x2AE6;": "", "&#x2AE5;": "", "&#x2AE4;": "", "&#x2AE3;": "", "&#x2AE2;": "", "&#x2AE1;": "", "&#x2AE0;": "\\perp", "&#x2ADF;": "\\top", "&#x2ADE;": "\\dashv", "&#x2ADD;&#x338;": "", "&#x2ADD;": "", "&#x2ADB;": "\\pitchfork", "&#x2ADA;": "", "&#x2AD9;": "", "&#x2AD8;": "", "&#x2AD7;": "", "&#x2AD6;": "", "&#x2AD5;": "", "&#x2AD4;": "", "&#x2AD3;": "", "&#x2AD2;": "", "&#x2AD1;": "", "&#x2AD0;": "", "&#x2ACF;": "", "&#x2ACE;": "", "&#x2ACD;": "", "&#x2ACC;": "\\underset{\\neq}{\\supset}", "&#x2ACB;": "\\underset{\\neq}{\\subset}", "&#x2ACA;": "\\underset{\\approx}{\\supset}", "&#x2AC9;": "\\underset{\\approx}{\\subset}", "&#x2AC8;": "\\underset{\\sim}{\\supset}", "&#x2AC7;": "\\underset{\\sim}{\\subset}", "&#x2AC6;": "\\supseteqq", "&#x2AC5;": "\\subseteqq", "&#x2AC4;": "\\dot{\\supseteq}", "&#x2AC3;": "\\dot{\\subseteq}", "&#x2AC2;": "\\underset{\\times}{\\supset}", "&#x2AC1;": "\\underset{\\times}{\\subset}", "&#x2AC0;": "\\underset{+}{\\supset}", "&#x2ABF;": "\\underset{+}{\\subset}", "&#x2ABE;": "", "&#x2ABD;": "", "&#x2ABC;": "\\gg ", "&#x2ABB;": "\\ll", "&#x2ABA;": "\\underset{\\cancel{\\approx}}{\\succ}", "&#x2AB9;": "\\underset{\\cancel{\\approx}}{\\prec}", "&#x2AB8;": "\\underset{\\approx}{\\succ}", "&#x2AB7;": "\\underset{\\approx}{\\prec}", "&#x2AB6;": "\\underset{\\cancel{=}}{\\succ}", "&#x2AB5;": "\\underset{\\cancel{=}}{\\prec}", "&#x2AB4;": "\\underset{=}{\\succ}", "&#x2AB3;": "\\underset{=}{\\prec}", "&#x2AB2;": "", "&#x2AB1;": "", "&#x2AAE;": "", "&#x2AAD;": "\\underline{\\hcancel{>}}", "&#x2AAC;": "\\underline{\\hcancel{>}}", "&#x2AAB;": "\\hcancel{>}", "&#x2AAA;": "\\hcancel{<}", "&#x2AA9;": "", "&#x2AA8;": "", "&#x2AA7;": "\\vartriangleright", "&#x2AA6;": "\\vartriangleleft", "&#x2AA5;": "><", "&#x2AA4;": "><", "&#x2AA3;": "\\underline{\\ll}", "&#x2AA2;&#x338;": "\\cancel{\\gg}", "&#x2AA2;": "\\gg", "&#x2AA1;&#x338;": "\\cancel{\\ll}", "&#x2AA1;": "\\ll", "&#x2AA0;": "\\overset{\\sim}{\\geqq}", "&#x2A9F;": "\\overset{\\sim}{\\leqq}", "&#x2A9E;": "\\overset{\\sim}{>}", "&#x2A9D;": "\\overset{\\sim}{<}", "&#x2A9C;": "", "&#x2A9B;": "", "&#x2A9A;": "\\overset{=}{>}", "&#x2A99;": "\\overset{=}{<}", "&#x2A98;": "", "&#x2A97;": "", "&#x2A96;": "", "&#x2A95;": "", "&#x2A94;": "", "&#x2A93;": "", "&#x2A92;": "\\underset{=}{\\gtrless}", "&#x2A91;": "\\underset{=}{\\lessgtr}", "&#x2A90;": "\\underset{<}{\\gtrsim}", "&#x2A8F;": "\\underset{>}{\\lesssim}", "&#x2A8E;": "\\underset{\\simeq}{>}", "&#x2A8D;": "\\underset{\\simeq}{<}", "&#x2A8C;": "\\gtreqqless", "&#x2A8B;": "\\lesseqqgtr", "&#x2A8A;": "\\underset{\\cancel{\\approx}}{>}", "&#x2A89;": "\\underset{\\approx}{<}", "&#x2A86;": "\\underset{\\approx}{>}", "&#x2A85;": "\\underset{\\approx}{<}", "&#x2A84;": "", "&#x2A83;": "", "&#x2A82;": "", "&#x2A81;": "", "&#x2A80;": "", "&#x2A7F;": "", "&#x2A7E;&#x338;": "\\bcancel{\\geq}", "&#x2A7E;": "\\geq", "&#x2A7D;&#x338;": "\\bcancel{\\leq}", "&#x2A7D;": "\\leq", "&#x2A7C;": "", "&#x2A7B;": "", "&#x2A7A;": "", "&#x2A79;": "", "&#x2A78;": "\\overset{\\dots}{\\equiv}", "&#x2A77;": "", "&#x2A76;": "===", "&#x2A75;": "==", "&#x2A74;": "::=", "&#x2A73;": "", "&#x2A72;": "\\underset{=}{+}", "&#x2A71;": "\\overset{=}{+}", "&#x2A70;": "\\overset{\\approx}{=}", "&#x2A6F;": "\\overset{\\wedge}{=}", "&#x2A6E;": "\\overset{*}{=}", "&#x2A6D;": "\\dot{\\approx}", "&#x2A6C;": "", "&#x2A6B;": "", "&#x2A6A;": "\\dot{\\sim}", "&#x2A69;": "", "&#x2A68;": "", "&#x2A67;": "\\dot{\\equiv}", "&#x2A66;": "\\underset{\\cdot}{=}", "&#x2A65;": "", "&#x2A64;": "", "&#x2A63;": "\\underset{=}{\\vee}", "&#x2A62;": "\\overset{=}{\\vee}", "&#x2A61;": "ul(vv)", "&#x2A60;": "\\underset{=}{\\wedge}", "&#x2A5F;": "\\underline{\\wedge}", "&#x2A5E;": "\\overset{=}{\\wedge}", "&#x2A5D;": "\\hcancel{\\vee}", "&#x2A5C;": "\\hcancel{\\wedge}", "&#x2A5B;": "", "&#x2A5A;": "", "&#x2A59;": "", "&#x2A58;": "\\vee", "&#x2A57;": "\\wedge", "&#x2A56;": "", "&#x2A55;": "", "&#x2A54;": "", "&#x2A53;": "", "&#x2A52;": "\\dot{\\vee}", "&#x2A51;": "\\dot{\\wedge}", "&#x2A50;": "", "&#x2A4F;": "", "&#x2A4E;": "", "&#x2A4D;": "\\overline{\\cap}", "&#x2A4C;": "\\overline{\\cup}", "&#x2A4B;": "", "&#x2A4A;": "", "&#x2A49;": "", "&#x2A48;": "", "&#x2A47;": "", "&#x2A46;": "", "&#x2A45;": "", "&#x2A44;": "", "&#x2A43;": "\\overline{\\cap}", "&#x2A42;": "\\overline{\\cup}", "&#x2A41;": "", "&#x2A40;": "", "&#x2A3E;": "", "&#x2A3D;": "\\llcorner", "&#x2A3C;": "\\lrcorner", "&#x2A3B;": "", "&#x2A3A;": "", "&#x2A39;": "", "&#x2A38;": "", "&#x2A37;": "", "&#x2A36;": "\\hat{\\otimes}", "&#x2A35;": "", "&#x2A34;": "", "&#x2A33;": "", "&#x2A32;": "\\underline{\\times}", "&#x2A31;": "\\underline{\\times}", "&#x2A30;": "\\dot{\\times}", "&#x2A2E;": "", "&#x2A2D;": "", "&#x2A2C;": "", "&#x2A2B;": "", "&#x2A2A;": "", "&#x2A29;": "", "&#x2A28;": "", "&#x2A27;": "", "&#x2A26;": "\\underset{\\sim}{+}", "&#x2A25;": "\\underset{\\circ}{+}", "&#x2A24;": "\\overset{\\sim}{+}", "&#x2A23;": "\\hat{+}", "&#x2A22;": "\\dot{+}", "&#x2A21;": "\\upharpoonright", "&#x2A20;": ">>", "&#x2A1F;": "", "&#x2A1E;": "\\triangleleft", "&#x2A1D;": "\\bowtie", "&#x29FF;": "", "&#x29FE;": "+", "&#x29FB;": "\\hcancel{|||}", "&#x29FA;": "\\hcancel{||}", "&#x29F9;": "\\backslash", "&#x29F8;": "/", "&#x29F7;": "hcancel{\backslash}", "&#x29F6;": "", "&#x29F5;": "\\backslash", "&#x29F2;": "\\Phi", "&#x29F1;": "", "&#x29F0;": "", "&#x29EE;": "", "&#x29ED;": "", "&#x29EC;": "", "&#x29EB;": "\\lozenge", "&#x29EA;": "", "&#x29E9;": "", "&#x29E8;": "", "&#x29E7;": "\\ddagger", "&#x29E2;": "\\sqcup\\sqcup", "&#x29E1;": "", "&#x29E0;": "\\square", "&#x29DE;": "", "&#x29DD;": "", "&#x29DC;": "", "&#x29DB;": "\\{\\{", "&#x29D9;": "\\{", "&#x29D8;": "\\}", "&#x29D7;": "", "&#x29D6;": "", "&#x29D5;": "\\bowtie", "&#x29D4;": "\\bowtie", "&#x29D3;": "\\bowtie", "&#x29D2;": "\\bowtie", "&#x29D1;": "\\bowtie", "&#x29D0;&#x338;": "| \\not\\triangleright", "&#x29D0;": "| \\triangleright", "&#x29CF;&#x338;": "\\not\\triangleleft |", "&#x29CF;": "\\triangleleft |", "&#x29CE;": "", "&#x29CD;": "\\triangle", "&#x29CC;": "", "&#x29CB;": "\\underline{\\triangle}", "&#x29CA;": "\\dot{\\triangle}", "&#x29C9;": "", "&#x29C8;": "\\boxed{\\circ}", "&#x29C7;": "\\boxed{\\circ}", "&#x29C6;": "\\boxed{\\rightarrow}", "&#x29C5;": "\\bcancel{\\square}", "&#x29C4;": "\\cancel{\\square}", "&#x29C3;": "\\odot", "&#x29C2;": "\\odot", "&#x29BF;": "\\odot", "&#x29BE;": "\\odot", "&#x29BD;": "\\varnothing", "&#x29BC;": "\\oplus", "&#x29BB;": "\\otimes", "&#x29BA;": "", "&#x29B9;": "\\varnothing", "&#x29B8;": "\\varnothing", "&#x29B7;": "\\ominus", "&#x29B6;": "\\ominus", "&#x29B5;": "\\ominus", "&#x29B4;": "\\vec{\\varnothing}", "&#x29B3;": "\\vec{\\varnothing}", "&#x29B2;": "\\dot{\\varnothing}", "&#x29B1;": "\\overline{\\varnothing}", "&#x29B0;": "\\varnothing", "&#x29AF;": "", "&#x29AE;": "", "&#x29AD;": "", "&#x29AC;": "", "&#x29AB;": "", "&#x29AA;": "", "&#x29A9;": "", "&#x29A8;": "", "&#x29A7;": "", "&#x29A6;": "", "&#x29A5;": "", "&#x29A4;": "", "&#x29A3;": "", "&#x29A2;": "", "&#x29A1;": "\\not\\lor", "&#x29A0;": "\\bcancel{>}", "&#x2982;": ":", "&#x2981;": "\\circ", "&#x2758;": "|", "&#x25B2;": "\\bigtriangleup", "&#x22FF;": "\\Epsilon", "&#x22FE;": "\\overline{\\ni}", "&#x22FD;": "\\overline{\\ni}", "&#x22FC;": "\\in", "&#x22FB;": "\\in", "&#x22FA;": "\\in", "&#x22F9;": "\\underline{\\in}", "&#x22F8;": "\\underline{\\in}", "&#x22F7;": "\\overline{\\in}", "&#x22F6;": "\\overline{\\in}", "&#x22F5;": "\\dot{\\in}", "&#x22F4;": "\\in", "&#x22F3;": "\\in", "&#x22F2;": "\\in", "&#x22F0;": "\\ddots", "&#x22E9;": "\\underset{\\sim}{\\succ}", "&#x22E8;": "\\underset{\\sim}{\\prec}", "&#x22E7;": "\\underset{\\not\\sim}{>}", "&#x22E6;": "\\underset{\\not\\sim}{<}", "&#x22E5;": "\\not\\sqsupseteq", "&#x22E4;": "\\not\\sqsubseteq", "&#x22E3;": "\\not\\sqsupseteq", "&#x22E2;": "\\not\\sqsubseteq", "&#x22E1;": "\\nsucc", "&#x22E0;": "\\nprec", "&#x22DF;": "\\succ", "&#x22DE;": "\\prec", "&#x22DD;": "\\overline{>}", "&#x22DC;": "\\overline{<}", "&#x22DB;": "\\underset{>}{\\leq}", "&#x22DA;": "\\underset{<}{\\geq}", "&#x22D5;": "\\#", "&#x22D3;": "\\cup", "&#x22D2;": "\\cap", "&#x22D1;": "\\supset", "&#x22D0;": "\\subset", "&#x22CF;": "\\wedge", "&#x22CE;": "\\vee", "&#x22CD;": "\\simeq", "&#x22C8;": "\\bowtie", "&#x22C7;": "\\ast", "&#x22C6;": "\\star", "&#x22C4;": "\\diamond", "&#x22BF;": "\\triangle", "&#x22BE;": "\\measuredangle", "&#x22BD;": "\\overline{\\lor}", "&#x22BC;": "\\overline{\\land}", "&#x22BB;": "\\underline{\\lor}", "&#x22BA;": "\\top", "&#x22B9;": "", "&#x22B7;": "\\circ\\multimap", "&#x22B6;": "\\circ\\multimap", "&#x22B3;": "\\triangleright", "&#x22B2;": "\\triangleleft", "&#x22B1;": "\\succ", "&#x22B0;": "\\prec", "&#x22AB;": "|\\models", "&#x22AA;": "|\\models", "&#x22A7;": "\\models", "&#x22A6;": "\\vdash", "&#x229D;": "\\ominus", "&#x229C;": "\\ominus", "&#x229B;": "\\odot", "&#x229A;": "\\odot", "&#x2294;": "\\sqcup", "&#x2293;": "\\sqcap", "&#x2292;": "\\sqsupseteq", "&#x2291;": "\\sqsubseteq", "&#x2290;&#x338;": "\\not\\sqsupset", "&#x2290;": "\\sqsupset", "&#x228F;&#x338;": "\\not\\sqsubset", "&#x228F;": "\\sqsubset", "&#x228E;": "\\cup", "&#x228D;": "\\cup", "&#x228C;": "\\cup", "&#x227F;&#x338;": "\\not\\succsim", "&#x227F;": "\\succsim", "&#x227E;": "\\precsim", "&#x2279;": "\\not\\overset{>}{<}", "&#x2278;": "\\not\\overset{>}{<}", "&#x2277;": "\\overset{>}{<}", "&#x2276;": "\\overset{<}{>}", "&#x2275;": "\\not\\geg", "&#x2274;": "\\not\\leq", "&#x2273;": "\\geg", "&#x2272;": "\\leq", "&#x226C;": "", "&#x2267;": "\\geg", "&#x2266;&#x338;": "\\not\\leq", "&#x2266;": "\\leq", "&#x2263;": "\\overset{=}{=} ", "&#x225E;": "\\overset{m}{=} ", "&#x225D;": "\\overset{def}{=}", "&#x2258;": "=", "&#x2256;": "=", "&#x2255;": "=:", "&#x2253;": "\\doteq", "&#x2252;": "\\doteq", "&#x2251;": "\\doteq", "&#x2250;": "\\doteq", "&#x224F;&#x338;": "", "&#x224F;": "", "&#x224E;&#x338;": "", "&#x224E;": "", "&#x224C;": "\\approx", "&#x224B;": "\\approx", "&#x224A;": "\\approx", "&#x2242;&#x338;": "\\neq", "&#x2242;": "=", "&#x223F;": "\\sim", "&#x223E;": "\\infty", "&#x223D;&#x331;": "\\sim", "&#x223D;": "\\sim", "&#x223B;": "\\sim", "&#x223A;": ":-:", "&#x2239;": "-:", "&#x2238;": "\\bot", "&#x2237;": "::", "&#x2236;": ":", "&#x2223;": "|", "&#x221F;": "\\llcorner", "&#x2219;": "\\cdot", "&#x2218;": "\\circ", "&#x2217;": "*", "&#x2215;": "/", "&#x220E;": "\\square", "&#x220D;": "\\ni", "&#x220A;": "\\in", "&#x2206;": "\\Delta", "&#x2044;": "/", "&#x2AB0;&#x338;": "\\nsucceq", "&#x2AB0;": "\\succeq", "&#x2AAF;&#x338;": "\\npreceq", "&#x2AAF;": "\\preceq", "&#x2A88;": "\\ngeqslant", "&#x2A87;": "\\nleqslant", "&#x29F3;": "\\Phi", "&#x29E6;": "\\models", "&#x29E5;": "\\not\\equiv", "&#x29E4;": "\\approx\\neq", "&#x29E3;": "\\neq", "&#x29C1;": "\\circle", "&#x29C0;": "\\circle", "&#x25E6;": "\\circle", "&#x25D7;": "\\circle", "&#x25D6;": "\\circle", "&#x25CF;": "\\circle", "&#x25CE;": "\\circledcirc", "&#x25CD;": "\\circledcirc", "&#x25CC;": "\\circledcirc", "&#x25C9;": "\\circledcirc", "&#x25C8;": "\\diamond", "&#x25C7;": "\\diamond", "&#x25C6;": "\\diamond", "&#x25C5;": "\\triangleleft", "&#x25C4;": "\\triangleleft", "&#x25C3;": "\\triangleleft", "&#x25C2;": "\\triangleleft", "&#x25C1;": "\\triangleleft", "&#x25C0;": "\\triangleleft", "&#x25BF;": "\\triangledown", "&#x25BE;": "\\triangledown", "&#x25BD;": "\\triangledown", "&#x25BC;": "\\triangledown", "&#x25B9;": "\\triangleright", "&#x25B8;": "\\triangleright", "&#x25B7;": "\\triangleright", "&#x25B6;": "\\triangleright", "&#x25B5;": "\\triangle", "&#x25B4;": "\\triangle", "&#x25B3;": "\\triangle", "&#x25B1;": "\\square", "&#x25B0;": "\\square", "&#x25AF;": "\\square", "&#x25AE;": "\\square", "&#x25AD;": "\\square", "&#x25AB;": "\\square", "&#x25AA;": "\\square", "&#x25A1;": "\\square", "&#x25A0;": "\\square", "&#x22ED;": "\\not\\triangleright", "&#x22EC;": "\\not\\triangleleft", "&#x22EB;": "\\not\\triangleright", "&#x22EA;": "\\not\\triangleleft", "&#x22D9;": "\\ggg", "&#x22D8;": "\\lll", "&#x22D7;": "*>", "&#x22D6;": "<*", "&#x22D4;": "\\pitchfork", "&#x22CC;": "", "&#x22CB;": "", "&#x22CA;": "\\rtimes", "&#x22C9;": "\\ltimes", "&#x22B5;": "\\triangleright", "&#x22B4;": "", "&#x22A5;": "\\bot", "&#x2281;": "\\nsucc", "&#x2280;": "\\preceq", "&#x227D;": "\\succeq", "&#x227C;": "\\preceq", "&#x227B;": "\\succ", "&#x227A;": "\\prec", "&#x2271;": "\\geq/", "&#x2270;": "\\leq/", "&#x226D;": "\\neq", "&#x226B;&#x338;": "\\not\\gg", "&#x226B;": "\\gg", "&#x226A;&#x338;": "\\not\\ll", "&#x226A;": "\\ll", "&#x2269;": "\\ngeqslant", "&#x2268;": "\\nleqslant", "&#x2261;": "\\equiv", "&#x225F;": "\\doteq", "&#x225C;": "\\triangleq", "&#x225B;": "\\doteq", "&#x225A;": "\\triangleq", "&#x2259;": "\\triangleq", "&#x2257;": "\\doteq", "&#x2254;": ":=", "&#x224D;": "\\asymp", "&#x2247;": "\\ncong", "&#x2246;": "\\ncong", "&#x2245;": "\\cong", "&#x2244;": "\\not\\simeq", "&#x2243;": "\\simeq", "&#x2241;": "\\not\\sim", "&#x2226;": "\\not\\parallel", "&#x2225;": "\\parallel", "&#x2224;": "\\not|", "&#x221D;": "\\propto", "==": "==", "=": "=", ":=": ":=", "/=": "=", "-=": "-=", "+=": "+=", "*=": "*=", "!=": "!=", "&#x2260;": "\\neq", "&#x2262;": "\\equiv /", "&#x2249;": "\\approx /", "&#x223C;": "sim", "&#x2248;": "\\approx", "&#x226E;": "</", "&lt;": "<", "&#x226F;": ">/", ">=": ">=", ">": ">", "&#x2265;": "\\geq", "&#x2264;": "\\leq", "&lt;=": "<=", "&#x228B;": "\\supsetneq", "&#x228A;": "\\subsetneq", "&#x2289;": "\\nsupseteq", "&#x2288;": "\\nsubseteq", "&#x2287;": "\\supseteq", "&#x2286;": "\\subseteq", "&#x2285;": "\\not\\supset", "&#x2284;": "\\not\\subset", "&#x2283;&#x20D2;": "\\supset |", "&#x2283;": "\\supset", "&#x2282;&#x20D2;": "\\subset |", "&#x2282;": "\\subset", "&#x220C;": "\\not\\in", "&#x2209;": "\\notin", "&#x2208;": "\\in", "&#x2201;": "C", "&#x2204;": "\\nexists", "&#x2203;": "\\exists", "&#x2200;": "\\forall", "&#x2227;": "\\land", "&amp;&amp;": "\\&\\&", "&#x2228;": "\\lor", "&#x22AF;": "\\cancel{\\vDash}", "&#x22AE;": "\\cancel{\\Vdash}", "&#x22AD;": "\\nvDash", "&#x22AC;": "\\nvDash", "&#x22A9;": "\\Vdash", "&#x22A8;": "\\vDash", "&#x22A4;": "\\top", "&#x22A3;": "\\dashv", "&#x22A2;": "\\vdash", "&#x220B;": "\\ni", "&#x22F1;": "\\ddots", "&#x22EF;": "\\hdots", "&#x22EE;": "\\vdots", "&#x2026;": "\\hdots", "&#x3F6;": "\\ni", ":": ":", "...": "\\cdots", "..": "..", "->": "->", "&#x2235;": "\\because", "&#x2234;": "\\therefore ", "&#x2063;": "", ",": ",", ";": ";", "&#x29FD;": "\\}", "&#x29FC;": "\\{", "&#x2998;": "\\]", "&#x2997;": "\\[", "&#x2996;": "\\ll", "&#x2995;": "\\gg", "&#x2994;": "\\gg", "&#x2993;": "\\ll", "&#x2992;": "\\gg", "&#x2991;": "\\ll", "&#x2990;": "\\]", "&#x298F;": "\\]", "&#x298E;": "\\]", "&#x298D;": "\\[", "&#x298C;": "\\[", "&#x298B;": "\\]", "&#x298A;": "\\triangleright", "&#x2989;": "\\triangleleft", "&#x2988;": "|\\)", "&#x2987;": "\\(|", "&#x2986;": "|\\)", "&#x2985;": "\\(\\(", "&#x2984;": "|\\}", "&#x2983;": "\\{|", "&#x2980;": "\\||", "&#x27EF;": "\\left. \\right]", "&#x27EE;": "\\left[ \\right.", "&#x27ED;": "\\left. \\right]]", "&#x27EC;": "\\left[[ \\right.", "&#x27EB;": "\\gg", "&#x27EA;": "\\ll", "&#x27E9;": "\\rangle", "&#x27E8;": "\\langle", "&#x27E7;": "\\left. \\right]]", "&#x27E6;": "\\left[[ \\right.", "&#x2773;": "\\left.\\right)", "&#x2772;": "\\left(\\right.", "&#x232A;": "\\rangle", "&#x2329;": "\\langle", "&#x230B;": "\\rfloor", "&#x230A;": "\\lfloor", "&#x2309;": "\\rceil", "&#x2308;": "\\lceil", "&#x2016;": "\\parallel", "}": "\\left.\\right\\}", "{": "\\left\\{\\right.", "]": "\\left]\\right.", "[": "\\left[\\right.", ")": "\\left.\\right)", "(": "\\left(\\right.", "&#x201D;": '"', "&#x201C;": "``", "&#x2019;": "'", "&#x2018;": "`", "%CE%B1": "\\alpha", "%CE%B2": "\\beta", "%CE%B3": "\\gamma", "%CE%93": "\\Gamma", "%CE%B4": "\\delta", "%CE%94": "\\Delta", "%CF%B5": "\\epsilon", "%CE%B6": "\\zeta", "%CE%B7": "\\eta", "%CE%B8": "\\theta", "%CE%98": "\\Theta", "%CE%B9": "\\iota", "%CE%BA": "\\kappa", "%CE%BB": "\\lambda", "%CE%BC": "\\mu", "%CE%BD": "\\nu", "%CE%BF": "\\omicron", "%CF%80": "\\pi", "%CE%A0": "\\Pi", "%CF%81": "\\pho", "%CF%83": "\\sigma", "%CE%A3": "\\Sigma", "%CF%84": "\\tau", "%CF%85": "\\upsilon", "%CE%A5": "\\Upsilon", "%CF%95": "\\phi", "%CE%A6": "\\Phi", "%CF%87": "\\chi", "%CF%88": "\\psi", "%CE%A8": "\\Psi", "%CF%89": "\\omega", "%CE%A9": "\\Omega" }, m = { _: "\\underline", "\u23E1": "\\underbrace", "\u23E0": "\\overbrace", "\u23DF": "\\underbrace", "\u23DE": "\\overbrace", "\u23DD": "\\underbrace", "\u23DC": "\\overbrace", "\u23B5": "\\underbrace", "\u23B4": "\\overbrace", "\u20DC": "\\square", "\u20DB": "\\square", "\u2064": "", "\u2057": "''''", "\u203E": "\\overline", "\u2037": "```", "\u2036": "``", "\u2035": "`", "\u2034": "'''", "\u2033": "''", "\u201F": "``", "\u201E": ",,", "\u201B": "`", "\u201A": ",", "^": "\\hat", "\u02F7": "\\sim", "\u02DD": "\\sim", "\u02DC": "\\sim", "\u02DA": "\\circ", "\u02D9": "\\cdot", "\u02D8": " ", "\u02CD": "\\_", "\u02CB": "\u02CB", "\u02CA": "\u02CA", "\u02C9": "\u02C9", "\u02C7": "", "\u02C6": "\\hat", \u00BA: "o", "\xB9": "1", "\xB8": ",", "\xB4": "\xB4", "\xB3": "3", "\xB2": "2", "\xB0": "\\circ", "\xAF": "\\bar", \u00AA: "a", "\u219B": "\\nrightarrow", "\xA8": "\\cdot\\cdot", "~": "\\sim", "`": "`", "--": "--", "++": "++", "&": "\\&", "\u221C": "\\sqrt[4]{}", "\u221B": "\\sqrt[3]{}", "\u221A": "\\sqrt{}", "\u2146": "d", "\u2145": "\\mathbb{D}", "?": "?", "@": "@", "//": "//", "!!": "!!", "!": "!", "\u266F": "\\#", "\u266E": "", "\u266D": "", "\u2032": "'", "<>": "<>", "**": "\\star\\star", "\u2207": "\\nabla", "\u2202": "\\partial", "\u2299": "\\bigodot", "\xAC": "\\neg", "\u2222": "\\measuredangle", "\u2221": "\\measuredangle", "\u2220": "\\angle", "\xF7": "\\div", "/": "/", "\u2216": "\\backslash", "\\": "\\backslash", "%": "\\%", "\u2297": "\\bigotimes", "\xB7": "\\cdot", "\u2A3F": "\\coprod", "\u2A2F": "\\times", "\u22C5": "\\cdot", "\u22A1": "\\boxdot", "\u22A0": "\\boxtimes", "\u2062": "", "\u2061": "", "\u2043": "-", "\u2022": "\\cdot", ".": ".", "*": "\\star", "\u222A": "\\cup", "\u2229": "\\cap", "\u2210": "\\coprod", "\u220F": "\\prod", "\u2240": "", "\u2AFF": "", "\u2AFC": "\\mid\\mid\\mid", "\u2A09": "\\times", "\u2A08": "", "\u2A07": "", "\u2A06": "\\sqcup", "\u2A05": "\\sqcap", "\u2A02": "\\otimes", "\u2A00": "\\odot", "\u22C2": "\\cap", "\u22C1": "\\vee", "\u22C0": "\\wedge", "\u2A04": "\\uplus", "\u2A03": "\\cup", "\u22C3": "\\cup", "\u2A1C": "\\underline{\\int}", "\u2A1B": "\\overline{\\int}", "\u2A1A": "\\int", "\u2A19": "\\int", "\u2A18": "\\int", "\u2A17": "\\int", "\u2A16": "\\oint", "\u2A15": "\\oint", "\u2A14": "\\int", "\u2A13": "\\int", "\u2A12": "\\int", "\u2A11": "\\int", "\u2A10": "\\int", "\u2A0F": "\\bcancel{\\int}", "\u2A0E": "", "\u2A0D": "\\hcancel{\\int}", "\u2A0C": "\\iiiint", "\u2233": "\\oint", "\u2232": "\\oint", "\u2231": "\\int", "\u2230": "\\oiint", "\u222F": "\\oiint", "\u222E": "\\oint", "\u222B": "\\int", "\u2A01": "\\oplus", "\u2298": "\\oslash", "\u2296": "\\ominus", "\u2295": "\\oplus", "\u222D": "\\iiint", "\u222C": "\\iint", "\u2A0B": "", "\u2A0A": "", "\u2211": "\\sum", "\u229F": "\\boxminus", "\u229E": "\\boxplus", "\u2214": "\\dot{+}", "\u2213": "+-", "\u2212": "-", "\xB1": "\\pm", "-": "-", "+": "+", "\u2B46": "\\Rrightarrow", "\u2B45": "\\Lleftarrow", "\u29F4": ":\\rightarrow", "\u29EF": "", "\u29DF": "\\bullet-\\bullet", "\u299F": "\\angle", "\u299E": "\\measuredangle", "\u299D": "\\measuredangle", "\u299C": "\\perp", "\u299B": "\\measuredangle", "\u299A": "", "\u2999": "\\vdots", "\u297F": "", "\u297E": "", "\u297D": "\\prec", "\u297C": "\\succ", "\u297B": "\\underset{\\rightarrow}{\\supset}", "\u297A": "", "\u2979": "\\underset{\\rightarrow}{\\subset}", "\u2978": "\\underset{\\rightarrow}{>}", "\u2977": "", "\u2976": "\\underset{\\leftarrow}{<}", "\u2975": "\\underset{\\approx}{\\rightarrow}", "\u2974": "\\underset{\\sim}{\\rightarrow}", "\u2973": "\\underset{\\sim}{\\leftarrow}", "\u2972": "\\overset{\\sim}{\\rightarrow}", "\u2971": "\\overset{=}{\\rightarrow}", "\u2970": "", "\u296F": "", "\u296E": "", "\u296D": "\\overline{\\rightharpoondown}", "\u296C": "\\underline{\\rightharpoonup}", "\u296B": "\\overline{\\leftharpoondown}", "\u296A": "\\underline{\\leftharpoonup}", "\u2969": "\\rightleftharpoons", "\u2968": "\\rightleftharpoons", "\u2967": "\\rightleftharpoons", "\u2966": "\\rightleftharpoons", "\u2965": "\\Downarrow", "\u2964": "\\Rightarrow", "\u2963": "\\Uparrow", "\u2962": "\\Leftarrow", "\u2961": "\\downarrow", "\u2960": "\\uparrow", "\u295F": "\\rightarrow", "\u295E": "\\leftarrow", "\u295D": "\\downarrow", "\u295C": "\\uparrow", "\u295B": "\\rightarrow", "\u295A": "\\leftarrow", "\u2959": "\\downarrow", "\u2958": "\\uparrow", "\u2957": "\\rightarrow", "\u2956": "\\leftarrow", "\u2955": "\\downarrow", "\u2954": "\\uparrow", "\u2953": "\\rightarrow", "\u2952": "\\leftarrow", "\u2951": "\\updownarrow", "\u2950": "\\leftrightarrow", "\u294F": "\\updownarrow", "\u294E": "\\leftrightarrow", "\u294D": "\\updownarrow", "\u294C": "\\updownarrow", "\u294B": "\\leftrightarrow", "\u294A": "\\leftrightarrow", "\u2949": "", "\u2948": "\\leftrightarrow", "\u2947": "\\nrightarrow", "\u2946": "", "\u2945": "", "\u2944": "\\rightleftarrows", "\u2943": "\\leftrightarrows", "\u2942": "\\rightleftarrows", "\u2941": "\\circlearrowright", "\u2940": "\\circlearrowleft", "\u293F": "\\rightarrow", "\u293E": "\\leftarrow", "\u293D": "\\leftarrow", "\u293C": "\\rightarrow", "\u293B": "\\rightarrow", "\u293A": "\\leftarrow", "\u2939": "\\downarrow", "\u2938": "\\downarrow", "\u2937": "\\Rsh", "\u2936": "\\Lsh", "\u2935": "\\downarrow", "\u2934": "\\uparrow", "\u2933": "\\rightarrow", "\u2932": "\\leftarrow", "\u2931": " ", "\u2930": " ", "\u292F": " ", "\u292E": " ", "\u292D": " ", "\u292C": "\\times", "\u292B": "\\times", "\u292A": " ", "\u2929": " ", "\u2928": " ", "\u2927": " ", "\u2926": " ", "\u2925": " ", "\u2924": " ", "\u2923": " ", "\u2922": " ", "\u2921": " ", "\u2920": "\\mapsto\\cdot", "\u291F": "\\cdot\\leftarrow", "\u291E": "\\rightarrow\\cdot", "\u291D": "\\leftarrow", "\u291C": "\\rightarrow", "\u291B": "\\leftarrow", "\u291A": "\\rightarrow", "\u2919": "\\leftarrow", "\u2918": "\\rightarrow", "\u2917": "\\rightarrow", "\u2916": "\\rightarrow", "\u2915": "\\rightarrow", "\u2914": "\\rightarrow", "\u2913": "\\downarrow", "\u2912": "\\uparrow", "\u2911": "\\rightarrow", "\u2910": "\\rightarrow", "\u290F": "\\rightarrow", "\u290E": "\\leftarrow", "\u290D": "\\rightarrow", "\u290C": "\\leftarrow", "\u290B": "\\Downarrow", "\u290A": "\\Uparrow", "\u2909": "\\uparrow", "\u2908": "\\downarrow", "\u2907": "\\Rightarrow", "\u2906": "\\Leftarrow", "\u2905": "\\mapsto", "\u2904": "\\nLeftrightarrow", "\u2903": "\\nRightarrow", "\u2902": "\\nLeftarrow", "\u2901": "\\rightsquigarrow", "\u2900": "\\rightsquigarrow", "\u27FF": "\\rightsquigarrow", "\u27FE": "\\Rightarrow", "\u27FD": "\\Leftarrow", "\u27FC": "\\mapsto", "\u27FB": "\\leftarrow", "\u27FA": "\\Longleftrightarrow", "\u27F9": "\\Longrightarrow", "\u27F8": "\\Longleftarrow", "\u27F7": "\\leftrightarrow", "\u27F6": "\\rightarrow", "\u27F5": "\\leftarrow", "\u27F1": "\\Downarrow", "\u27F0": "\\Uparrow", "\u22B8": "\\rightarrow", "\u21FF": "\\leftrightarrow", "\u21FE": "\\rightarrow", "\u21FD": "\\leftarrow", "\u21FC": "\\nleftrightarrow", "\u21FB": "\\nrightarrow", "\u21FA": "\\nleftarrow", "\u21F9": "\\nleftrightarrow", "\u21F8": "\\nrightarrow", "\u21F7": "\\nleftarrow", "\u21F6": "\\Rrightarrow", "\u21F5": "", "\u21F4": "\\rightarrow", "\u21F3": "\\Updownarrow", "\u21F2": "\\searrow", "\u21F1": "\\nwarrow", "\u21F0": "\\Leftarrow", "\u21EF": "\\Uparrow", "\u21EE": "\\Uparrow", "\u21ED": "\\Uparrow", "\u21EC": "\\Uparrow", "\u21EB": "\\Uparrow", "\u21EA": "\\Uparrow", "\u21E9": "\\Downarrow", "\u21E8": "\\Rightarrow", "\u21E7": "\\Uparrow", "\u21E6": "\\Leftarrow", "\u21E5": "\\rightarrow", "\u21E4": "\\leftarrow", "\u21E3": "\\downarrow", "\u21E2": "\\rightarrow", "\u21E1": "\\uparrow", "\u21E0": "\\leftarrow", "\u21DF": "\\downarrow", "\u21DE": "\\uparrow", "\u21DD": "\\rightsquigarrow", "\u21DC": "\\leftarrow", "\u21DB": "\\Rrightarrow", "\u21DA": "\\Lleftarrow", "\u21D9": "\\swarrow", "\u21D8": "\\searrow", "\u21D7": "\\nearrow", "\u21D6": "\\nwarrow", "\u21D5": "\\Updownarrow", "\u21D4": "\\Leftrightarrow", "\u21D3": "\\Downarrow", "\u21D2": "\\Rightarrow", "\u21D1": "\\Uparrow", "\u21D0": "\\Leftarrow", "\u21CF": "\\nRightarrow", "\u21CE": "\\nLeftrightarrow", "\u21CD": "\\nLeftarrow", "\u21CC": "\\rightleftharpoons", "\u21CB": "\\leftrightharpoons", "\u21CA": "\\downdownarrows", "\u21C9": "\\rightrightarrows", "\u21C8": "\\upuparrows", "\u21C7": "\\leftleftarrows", "\u21C6": "\\leftrightarrows", "\u21C5": "", "\u21C4": "\\rightleftarrows", "\u21C3": "\\downharpoonleft", "\u21C2": "\\downharpoonright", "\u21C1": "\\rightharpoondown", "\u21C0": "\\rightharpoonup", "\u21BF": "\\upharpoonleft", "\u21BE": "\\upharpoonright", "\u21BD": "\\leftharpoondown", "\u21BC": "\\leftharpoonup", "\u21BB": "\\circlearrowright", "\u21BA": "\\circlearrowleft", "\u21B9": "\\leftrightarrows", "\u21B8": "\\overline{\\nwarrow}", "\u21B7": "\\curvearrowright", "\u21B6": "\\curvearrowleft", "\u21B5": "\\swarrow", "\u21B4": "\\searrow", "\u21B3": "\\Rsh", "\u21B2": "\\Lsh", "\u21B1": "\\Rsh", "\u21B0": "\\Lsh", "\u21AF": "\\swarrow", "\u21AE": "", "\u21AD": "\\leftrightsquigarrow", "\u21AC": "\\looparrowright", "\u21AB": "\\looparrowleft", "\u21AA": "\\hookrightarrow", "\u21A9": "\\hookleftarrow", "\u21A8": "\\underline{\\updownarrow}", "\u21A7": "\\downarrow", "\u21A6": "\\mapsto", "\u21A5": "\\uparrow", "\u21A4": "\\leftarrowtail", "\u21A3": "\\rightarrowtail", "\u21A2": "\\leftarrowtail", "\u21A1": "\\downarrow", "\u21A0": "\\twoheadrightarrow", "\u219F": "\\uparrow", "\u219E": "\\twoheadleftarrow", "\u219D": "\\nearrow", "\u219C": "\\nwarrow", "\u219A": "", "\u2199": "\\swarrow", "\u2198": "\\searrow", "\u2197": "\\nearrow", "\u2196": "\\nwarrow", "\u2195": "\\updownarrow", "\u2194": "\\leftrightarrow", "\u2193": "\\downarrow", "\u2192": "\\rightarrow", "\u2191": "\\uparrow", "\u2190": "\\leftarrow", "|||": "\\left|||\\right.", "||": "\\left\\|\\right.", "|": "\\mid", "\u2AFE": "", "\u2AFD": "//", "\u2AFB": "///", "\u2AFA": "", "\u2AF9": "", "\u2AF8": "", "\u2AF7": "", "\u2AF6": "\\vdots", "\u2AF5": "", "\u2AF4": "", "\u2AF3": "", "\u2AF2": "\\nparallel", "\u2AF1": "", "\u2AF0": "", "\u2AEF": "", "\u2AEE": "\\bcancel{\\mid}", "\u2AED": "", "\u2AEC": "", "\u2AEB": "", "\u2AEA": "", "\u2AE9": "", "\u2AE8": "\\underline{\\perp}", "\u2AE7": "\\overline{\\top}", "\u2AE6": "", "\u2AE5": "", "\u2AE4": "", "\u2AE3": "", "\u2AE2": "", "\u2AE1": "", "\u2AE0": "\\perp", "\u2ADF": "\\top", "\u2ADE": "\\dashv", "\u2ADD\u0338": "", "\u2ADD": "", "\u2ADB": "\\pitchfork", "\u2ADA": "", "\u2AD9": "", "\u2AD8": "", "\u2AD7": "", "\u2AD6": "", "\u2AD5": "", "\u2AD4": "", "\u2AD3": "", "\u2AD2": "", "\u2AD1": "", "\u2AD0": "", "\u2ACF": "", "\u2ACE": "", "\u2ACD": "", "\u2ACC": "\\underset{\\neq}{\\supset}", "\u2ACB": "\\underset{\\neq}{\\subset}", "\u2ACA": "\\underset{\\approx}{\\supset}", "\u2AC9": "\\underset{\\approx}{\\subset}", "\u2AC8": "\\underset{\\sim}{\\supset}", "\u2AC7": "\\underset{\\sim}{\\subset}", "\u2AC6": "\\supseteqq", "\u2AC5": "\\subseteqq", "\u2AC4": "\\dot{\\supseteq}", "\u2AC3": "\\dot{\\subseteq}", "\u2AC2": "\\underset{\\times}{\\supset}", "\u2AC1": "\\underset{\\times}{\\subset}", "\u2AC0": "\\underset{+}{\\supset}", "\u2ABF": "\\underset{+}{\\subset}", "\u2ABE": "", "\u2ABD": "", "\u2ABC": "\\gg ", "\u2ABB": "\\ll", "\u2ABA": "\\underset{\\cancel{\\approx}}{\\succ}", "\u2AB9": "\\underset{\\cancel{\\approx}}{\\prec}", "\u2AB8": "\\underset{\\approx}{\\succ}", "\u2AB7": "\\underset{\\approx}{\\prec}", "\u2AB6": "\\underset{\\cancel{=}}{\\succ}", "\u2AB5": "\\underset{\\cancel{=}}{\\prec}", "\u2AB4": "\\underset{=}{\\succ}", "\u2AB3": "\\underset{=}{\\prec}", "\u2AB2": "", "\u2AB1": "", "\u2AAE": "", "\u2AAD": "\\underline{\\hcancel{>}}", "\u2AAC": "\\underline{\\hcancel{>}}", "\u2AAB": "\\hcancel{>}", "\u2AAA": "\\hcancel{<}", "\u2AA9": "", "\u2AA8": "", "\u2AA7": "\\vartriangleright", "\u2AA6": "\\vartriangleleft", "\u2AA5": "><", "\u2AA4": "><", "\u2AA3": "\\underline{\\ll}", "\u2AA2\u0338": "\\cancel{\\gg}", "\u2AA2": "\\gg", "\u2AA1\u0338": "\\cancel{\\ll}", "\u2AA1": "\\ll", "\u2AA0": "\\overset{\\sim}{\\geqq}", "\u2A9F": "\\overset{\\sim}{\\leqq}", "\u2A9E": "\\overset{\\sim}{>}", "\u2A9D": "\\overset{\\sim}{<}", "\u2A9C": "", "\u2A9B": "", "\u2A9A": "\\overset{=}{>}", "\u2A99": "\\overset{=}{<}", "\u2A98": "", "\u2A97": "", "\u2A96": "", "\u2A95": "", "\u2A94": "", "\u2A93": "", "\u2A92": "\\underset{=}{\\gtrless}", "\u2A91": "\\underset{=}{\\lessgtr}", "\u2A90": "\\underset{<}{\\gtrsim}", "\u2A8F": "\\underset{>}{\\lesssim}", "\u2A8E": "\\underset{\\simeq}{>}", "\u2A8D": "\\underset{\\simeq}{<}", "\u2A8C": "\\gtreqqless", "\u2A8B": "\\lesseqqgtr", "\u2A8A": "\\underset{\\cancel{\\approx}}{>}", "\u2A89": "\\underset{\\approx}{<}", "\u2A86": "\\underset{\\approx}{>}", "\u2A85": "\\underset{\\approx}{<}", "\u2A84": "", "\u2A83": "", "\u2A82": "", "\u2A81": "", "\u2A80": "", "\u2A7F": "", "\u2A7E\u0338": "\\bcancel{\\geq}", "\u2A7E": "\\geq", "\u2A7D\u0338": "\\bcancel{\\leq}", "\u2A7D": "\\leq", "\u2A7C": "", "\u2A7B": "", "\u2A7A": "", "\u2A79": "", "\u2A78": "\\overset{\\dots}{\\equiv}", "\u2A77": "", "\u2A76": "===", "\u2A75": "==", "\u2A74": "::=", "\u2A73": "", "\u2A72": "\\underset{=}{+}", "\u2A71": "\\overset{=}{+}", "\u2A70": "\\overset{\\approx}{=}", "\u2A6F": "\\overset{\\wedge}{=}", "\u2A6E": "\\overset{*}{=}", "\u2A6D": "\\dot{\\approx}", "\u2A6C": "", "\u2A6B": "", "\u2A6A": "\\dot{\\sim}", "\u2A69": "", "\u2A68": "", "\u2A67": "\\dot{\\equiv}", "\u2A66": "\\underset{\\cdot}{=}", "\u2A65": "", "\u2A64": "", "\u2A63": "\\underset{=}{\\vee}", "\u2A62": "\\overset{=}{\\vee}", "\u2A61": "ul(vv)", "\u2A60": "\\underset{=}{\\wedge}", "\u2A5F": "\\underline{\\wedge}", "\u2A5E": "\\overset{=}{\\wedge}", "\u2A5D": "\\hcancel{\\vee}", "\u2A5C": "\\hcancel{\\wedge}", "\u2A5B": "", "\u2A5A": "", "\u2A59": "", "\u2A58": "\\vee", "\u2A57": "\\wedge", "\u2A56": "", "\u2A55": "", "\u2A54": "", "\u2A53": "", "\u2A52": "\\dot{\\vee}", "\u2A51": "\\dot{\\wedge}", "\u2A50": "", "\u2A4F": "", "\u2A4E": "", "\u2A4D": "\\overline{\\cap}", "\u2A4C": "\\overline{\\cup}", "\u2A4B": "", "\u2A4A": "", "\u2A49": "", "\u2A48": "", "\u2A47": "", "\u2A46": "", "\u2A45": "", "\u2A44": "", "\u2A43": "\\overline{\\cap}", "\u2A42": "\\overline{\\cup}", "\u2A41": "", "\u2A40": "", "\u2A3E": "", "\u2A3D": "\\llcorner", "\u2A3C": "\\lrcorner", "\u2A3B": "", "\u2A3A": "", "\u2A39": "", "\u2A38": "", "\u2A37": "", "\u2A36": "\\hat{\\otimes}", "\u2A35": "", "\u2A34": "", "\u2A33": "", "\u2A32": "\\underline{\\times}", "\u2A31": "\\underline{\\times}", "\u2A30": "\\dot{\\times}", "\u2A2E": "\\bigodot", "\u2A2D": "\\bigodot", "\u2A2C": "", "\u2A2B": "", "\u2A2A": "", "\u2A29": "", "\u2A28": "", "\u2A27": "", "\u25FB": "\\Box", "\u2A26": "\\underset{\\sim}{+}", "\u2A25": "\\underset{\\circ}{+}", "\u2A24": "\\overset{\\sim}{+}", "\u2A23": "\\hat{+}", "\u2A22": "\\dot{+}", "\u2A21": "\\upharpoonright", "\u2A20": ">>", "\u2A1F": "", "\u2A1E": "\\triangleleft", "\u2A1D": "\\bowtie", "\u29FF": "", "\u29FE": "+", "\u29FB": "\\hcancel{|||}", "\u29FA": "\\hcancel{||}", "\u29F9": "\\backslash", "\u29F8": "/", "\u29F7": "hcancel{\backslash}", "\u29F6": "", "\u29F5": "\\backslash", "\u29F2": "\\Phi", "\u29F1": "", "\u29F0": "", "\u29EE": "", "\u29ED": "", "\u29EC": "", "\u29EB": "\\lozenge", "\u29EA": "", "\u29E9": "", "\u29E8": "", "\u29E7": "\\ddagger", "\u29E2": "\\sqcup\\sqcup", "\u29E1": "", "\u29E0": "\\square", "\u29DE": "", "\u29DD": "", "\u29DC": "", "\u29DB": "\\{\\{", "\u29D9": "\\{", "\u29D8": "\\}", "\u29D7": "", "\u29D6": "", "\u29D5": "\\bowtie", "\u29D4": "\\bowtie", "\u29D3": "\\bowtie", "\u29D2": "\\bowtie", "\u29D1": "\\bowtie", "\u29D0\u0338": "| \\not\\triangleright", "\u29D0": "| \\triangleright", "\u29CF\u0338": "\\not\\triangleleft |", "\u29CF": "\\triangleleft |", "\u29CE": "", "\u29CD": "\\triangle", "\u29CC": "", "\u29CB": "\\underline{\\triangle}", "\u29CA": "\\dot{\\triangle}", "\u29C9": "", "\u29C8": "\\boxed{\\circ}", "\u29C7": "\\boxed{\\circ}", "\u29C6": "\\boxed{\\rightarrow}", "\u29C5": "\\bcancel{\\square}", "\u29C4": "\\cancel{\\square}", "\u29C3": "\\odot", "\u29C2": "\\odot", "\u29BF": "\\odot", "\u29BE": "\\odot", "\u29BD": "\\varnothing", "\u29BC": "\\oplus", "\u29BB": "\\otimes", "\u29BA": "", "\u29B9": "\\varnothing", "\u29B8": "\\varnothing", "\u29B7": "\\ominus", "\u29B6": "\\ominus", "\u29B5": "\\ominus", "\u29B4": "\\vec{\\varnothing}", "\u29B3": "\\vec{\\varnothing}", "\u29B2": "\\dot{\\varnothing}", "\u29B1": "\\overline{\\varnothing}", "\u29B0": "\\varnothing", "\u29AF": "\\measuredangle", "\u29AE": "\\measuredangle", "\u29AD": "\\measuredangle", "\u29AC": "\\measuredangle", "\u29AB": "\\measuredangle", "\u29AA": "\\measuredangle", "\u29A9": "\\measuredangle", "\u29A8": "\\measuredangle", "\u29A7": "", "\u29A6": "", "\u29A5": "", "\u29A4": "", "\u29A3": "\\ulcorner", "\u29A2": "\\measuredangle", "\u29A1": "\\not\\lor", "\u29A0": "\\bcancel{>}", "\u2982": ":", "\u2981": "\\cdot", "\u2758": "\\mid", "\u25B2": "\\bigtriangleup", "\u22FF": "\\Epsilon", "\u22FE": "\\overline{\\ni}", "\u22FD": "\\overline{\\ni}", "\u22FC": "\\in", "\u22FB": "\\in", "\u22FA": "\\in", "\u22F9": "\\underline{\\in}", "\u22F8": "\\underline{\\in}", "\u22F7": "\\overline{\\in}", "\u22F6": "\\overline{\\in}", "\u22F5": "\\dot{\\in}", "\u22F4": "\\in", "\u22F3": "\\in", "\u22F2": "\\in", "\u22F0": "\\ddots", "\u0589": ":", "\u22E9": "\\underset{\\sim}{\\succ}", "\u22E8": "\\underset{\\sim}{\\prec}", "\u22E7": "\\underset{\\not\\sim}{>}", "\u22E6": "\\underset{\\not\\sim}{<}", "\u22E5": "\\not\\sqsupseteq", "\u22E4": "\\not\\sqsubseteq", "\u22E3": "\\not\\sqsupseteq", "\u22E2": "\\not\\sqsubseteq", "\u22E1": "\\nsucc", "\u22E0": "\\nprec", "\u22DF": "\\succ", "\u22DE": "\\prec", "\u22DD": "\\overline{>}", "\u22DC": "\\overline{<}", "\u22DB": "\\underset{>}{\\leq}", "\u22DA": "\\underset{<}{\\geq}", "\u22D5": "\\#", "\u22D3": "\\cup", "\u22D2": "\\cap", "\u22D1": "\\supset", "\u22D0": "\\subset", "\u22CF": "\\wedge", "\u22CE": "\\vee", "\u22CD": "\\simeq", "\u22C8": "\\Join", "\u22C7": "\\ast", "\u22C6": "\\star", "\u22C4": "\\diamond", "\u22BF": "\\triangle", "\u22BE": "\\measuredangle", "\u22BD": "\\overline{\\lor}", "\u22BC": "\\overline{\\land}", "\u22BB": "\\underline{\\lor}", "\u22BA": "\\top", \u571F: "\\pm", \u5341: "+", "\u22B9": "", "\u22B7": "\\circ\\multimap", "\u22B6": "\\circ\\multimap", "\u22B3": "\\triangleright", "\u22B2": "\\triangleleft", "\u22B1": "\\succ", "\u22B0": "\\prec", "\u22AB": "|\\models", "\u22AA": "|\\models", "\u22A7": "\\models", "\u22A6": "\\vdash", "\u229D": "\\ominus", "\u229C": "\\ominus", "\u229B": "\\odot", "\u229A": "\\odot", "\u2294": "\\sqcup", "\u2293": "\\sqcap", "\u2292": "\\sqsupseteq", "\u2291": "\\sqsubseteq", "\u2290\u0338": "\\not\\sqsupset", "\u2290": "\\sqsupset", "\u228F\u0338": "\\not\\sqsubset", "\u228F": "\\sqsubset", "\u228E": "\\cup", "\u228D": "\\cup", "\u228C": "\\cup", "\u227F\u0338": "\\not\\succsim", "\u227F": "\\succsim", "\u227E": "\\precsim", "\u2279": "\\not\\overset{>}{<}", "\u2278": "\\not\\overset{>}{<}", "\u2277": "\\overset{>}{<}", "\u2276": "\\overset{<}{>}", "\u2275": "\\not\\geg", "\u2274": "\\not\\leq", "\u2273": "\\geg", "\u2272": "\\leq", "\u226C": "", "\u2267": "\\geqq", "\u2266\u0338": "\\not\\leq", "\u2266": "\\leq", "\u2263": "\\overset{=}{=} ", "\u225E": "\\overset{m}{=} ", "\u225D": "\\overset{def}{=}", "\u2258": "=", "\u2256": "=", "\u2255": "=:", "\u2253": "\\doteq", "\u2252": "\\doteq", "\u2251": "\\doteq", "\u2250": "\\doteq", "\u224F\u0338": "", "\u224F": "", "\u224E\u0338": "", "\u224E": "", "\u224C": "\\approx", "\u224B": "\\approx", "\u224A": "\\approx", "\u2242\u0338": "\\neq", "\u2242": "=", "\u223F": "\\sim", "\u223E": "\\infty", "\u223D\u0331": "\\sim", "\u223D": "\\sim", "\u223B": "\\sim", "\u223A": ":-:", "\u2239": "-:", "\u2238": "\\bot", "\u2237": "::", "\u2236": ":", "\u2223": "\\mid", "\u221F": "\\llcorner", "\u2218": "\\circ", "\u2217": "*", "\u2215": "/", "\u220E": "\\square", "\u220D": "\\ni", "\u220A": "\\in", "\u2206": "\\Delta", "\u2044": "/", "\u2AB0\u0338": "\\nsucceq", "\u2AB0": "\\succeq", "\u2AAF\u0338": "\\npreceq", "\u2AAF": "\\preceq", "\u2A88": "\\ngeqslant", "\u2A87": "\\nleqslant", "\u29F3": "\\Phi", "\u29E6": "\\models", "\u29E5": "\\not\\equiv", "\u29E4": "\\approx\\neq", "\u29E3": "\\neq", "\u29C1": "\\circle", "\u29C0": "\\circle", "\u25E6": "\\circle", "\u25D7": "\\circle", "\u25D6": "\\circle", "\u25CF": "\\circle", "\u25CE": "\\circledcirc", "\u25CD": "\\circledcirc", "\u25CC": "\\circledcirc", "\u25C9": "\\circledcirc", "\u25C8": "\\diamond", "\u25C7": "\\diamond", "\u25C6": "\\diamond", "\u25C5": "\\triangleleft", "\u25C4": "\\triangleleft", "\u25C3": "\\triangleleft", "\u25C2": "\\triangleleft", "\u25C1": "\\triangleleft", "\u25C0": "\\triangleleft", "\u25BF": "\\triangledown", "\u25BE": "\\triangledown", "\u25BD": "\\triangledown", "\u25BC": "\\triangledown", "\u25B9": "\\triangleright", "\u25B8": "\\triangleright", "\u25B7": "\\triangleright", "\u25B6": "\\triangleright", "\u25B5": "\\triangle", "\u25B4": "\\triangle", "\u25B3": "\\triangle", "\u25B1": "\\square", "\u25B0": "\\blacksquare", "\u25AF": "\\square", "\u25AE": "\\blacksquare", "\u25AD": "\\square", "\u25AB": "\\square", "\u25AA": "\\square", "\u25A1": "\\square", "\u25A0": "\\blacksquare", "\u22ED": "\\not\\triangleright", "\u22EC": "\\not\\triangleleft", "\u22EB": "\\not\\triangleright", "\u22EA": "\\not\\triangleleft", "\u22D9": "\\ggg", "\u22D8": "\\lll", "\u22D7": "*>", "\u22D6": "<*", "\u22D4": "\\pitchfork", "\u22CC": "", "\u22CB": "\\bowtie", "\u22CA": "\\ltimes", "\u22C9": "\\rtimes", "\u22B5": "\\triangleright", "\\triangleleft": "", "\u22A5": "\\bot", "\u2281": "\\nsucc", "\u2280": "\\preceq", "\u227D": "\\succeq", "\u227C": "\\preceq", "\u227B": "\\succ", "\u227A": "\\prec", "\u2271": "\\geq/", "\u2270": "\\leq/", "\u226D": "\\neq", "\u226B\u0338": "\\not\\gg", "\u226B": "\\gg", "\u226A\u0338": "\\not\\ll", "\u226A": "\\ll", "\u2269": "\\ngeqslant", "\u2268": "\\nleqslant", "\u2261": "\\equiv", "\u225F": "\\doteq", "\u225C": "\\triangleq", "\u225B": "\\doteq", "\u225A": "\\triangleq", "\u2259": "\\triangleq", "\u2257": "\\doteq", "\u2254": ":=", "\u224D": "\\asymp", "\u2247": "\\ncong", "\u2246": "\\ncong", "\u2245": "\\cong", "\u2244": "\\not\\simeq", "\u2243": "\\simeq", "\u2241": "\\not\\sim", "\u2226": "\\not\\parallel", "\u2225": "\\parallel", "\u2224": "\\not|", "\u221D": "\\propto", "==": "==", "=": "=", ":=": ":=", "/=": "=", "-=": "-=", "+=": "+=", "*=": "*=", "!=": "!=", "\u2260": "\\neq", "\u2262": "\\equiv /", "\u2249": "\\approx /", "\u223C": "\\sim", "\u2248": "\\approx", "\u226E": "</", "<": "<", "\u226F": ">/", ">=": ">=", ">": ">", "\u2265": "\\geq", "\u2264": "\\leq", "<=": "<=", "\u228B": "\\supsetneq", "\u228A": "\\subsetneq", "\u2289": "\\nsupseteq", "\u2288": "\\nsubseteq", "\u2287": "\\supseteq", "\u2286": "\\subseteq", "\u2285": "\\not\\supset", "\u2284": "\\not\\subset", "\u2283\u20D2": "\\supset |", "\u2283": "\\supset", "\u2282\u20D2": "\\subset |", "\u2282": "\\subset", "\u220C": "\\not\\in", "\u2209": "\\notin", "\u2208": "\\in", "\u2201": "C", "\u2204": "\\nexists", "\u2203": "\\exists", "\u2200": "\\forall", "\u2227": "\\land", "&&": "\\&\\&", "\u2228": "\\lor", "\u22AF": "\\cancel{\\vDash}", "\u22AE": "\\cancel{\\Vdash}", "\u22AD": "\\nvDash", "\u22AC": "\\nvDash", "\u22A9": "\\Vdash", "\u22A8": "\\vDash", "\u22A4": "\\top", "\u22A3": "\\dashv", "\u22A2": "\\vdash", "\u220B": "\\ni", "\u22F1": "\\ddots", "\u22EF": "\\hdots", "\u22EE": "\\vdots", "\u03F6": "\\ni", ":": ":", "...": "\\cdots", "..": "..", "->": "->", "\u2235": "\\because", "\u2234": "\\therefore ", "\u2063": "", ",": ",", ";": ";", "\u29FD": "\\}", "\u29FC": "\\{", "\u2998": "\\]", "\u2997": "\\[", "\u2996": "\\ll", "\u2995": "\\gg", "\u2994": "\\gg", "\u2993": "\\ll", "\u2992": "\\gg", "\u2991": "\\ll", "\u2990": "\\]", "\u298F": "\\]", "\u298E": "\\]", "\u298D": "\\[", "\u298C": "\\[", "\u298B": "\\]", "\u298A": "\\triangleright", "\u2989": "\\triangleleft", "\u2988": "|\\)", "\u2987": "\\(|", "\u2986": "|\\)", "\u2985": "\\(\\(", "\u2984": "|\\}", "\u2983": "\\{|", "\u2980": "\\||", "\u27EF": "\\left. \\right]", "\u27EE": "\\left[ \\right.", "\u27ED": "\\left. \\right]]", "\u27EC": "\\left[[ \\right.", "\u27EB": "\\gg", "\u27EA": "\\ll", "\u27E7": "\\)|", "\u27E6": "\\(|", "\u2773": "\\left.\\right)", "\u2772": "\\left(\\right.", "\u232A": "\\rangle", "\u2329": "\\langle", "\u230B": "\\rfloor", "\u230A": "\\lfloor", "\u2309": "\\rceil", "\u2308": "\\lceil", "\u2016": "\\parallel", "}": "\\left.\\right\\}", "{": "\\left\\{\\right.", "]": "\\left]\\right.", "[": "\\left[\\right.", ")": "\\left.\\right)", "(": "\\left(\\right.", "\u201D": '\\"', "\u201C": "\\text{``}", "\u2019": "'", "\u2018": "`", \u03B1: "\\alpha", \u03B2: "\\beta", \u03B3: "\\gamma", \u0393: "\\Gamma", \u03B4: "\\delta", \u0394: "\\Delta", "\u03F5": "\\epsilon", \u03B6: "\\zeta", \u03B7: "\\eta", \u03B8: "\\theta", \u0398: "\\Theta", \u03B9: "\\iota", \u03BA: "\\kappa", \u03BB: "\\lambda", \u03BD: "\\nu", \u03BF: "\\omicron", \u03C0: "\\pi", \u03A0: "\\Pi", \u03C1: "\\rho", \u03C3: "\\sigma", \u03A3: "\\Sigma", \u03C4: "\\tau", \u03C5: "\\upsilon", \u03A5: "\\Upsilon", \u03D5: "\\phi", \u03A6: "\\Phi", \u03C7: "\\chi", \u03C8: "\\psi", \u03A8: "\\Psi", \u03C9: "\\omega", \u03A9: "\\Omega", \u2126: "\\Omega", "\u2205": "\\emptyset", "\u27F2": "\\circlearrowleft", "\u27F3": "\\circlearrowright", "\xD7": "\\times", "\xBD": "\\dfrac{1}{2}", \u03BC: "\\mu", \u04E8: "\\theta", "\u2713": "\\checkmark", "\u27E9": "\\rangle", "\u27E8": "\\langle", "\xBC": "\\dfrac{1}{4}", "\u2026": "\\ldots", \u210F: "\\hbar", \u211C: "\\mathfrak{R}", \u0472: "\\theta", \u00D8: "\\emptyset", \u03F1: "\\varrho", \u0444: "\\phi", \u2107: "\\varepsilon", T: "T", "\u2219": "\\cdot", \u03A1: "P", "\u221E": "\\infty", \u1401: "\\nabla", \u019E: "\\eta", "\u207A": "^{+}", "\u207B": "^{-}", "\u207C": "^{=}", "\u207D": "^{(}", "\u207E": "^{)}", "\u3017": "\\)|", "\u3016": "\\langle", "\u037E": ";", "\u0D66": "\\circ", "\u2534": "\\perp", "\u2715": "\\times", "\u23BB": "-", "\xBB": "\\gg", "\u2B06": "\\uparrow", "\u2B07": "\\downarrow", "\u2B05": "\\leftarrow", "\u27A1": "\\rightarrow", "\u23BC": "-", "\u239C": "\\mid", "\u23A5": "\\mid", \u0127: "\\hbar", "\u2B95": "\\rightarrow", "\u30FB": "\\cdot", "\xA6": "\\mid", "\xA3": "\\pounds", "\xA5": "\\yen", "\u2717": "\\times", "\u2714": "\\checkmark", \u207F: "^{n}", "\xAB": "\\ll", \u0E40: "\\prime", "\u2020": "\\dagger", "\u2502": "\\mid", $: "\\$", "#": "\\#", "\u2103": "\\text{\\textdegree C}", "\u2109": "\\text{\\textdegree F}", "\u2588": "\\blacksquare", "\u2127": "\\mho", "\u2147": "\\text{e}", \u027C: "r", "\u2021": "\\ddagger", \u1F31: "i", \u03D2: "\\Upsilon", "\u{1D6FF}": "\\delta", "\u02F3": "\\cdot", \u0473: "\\theta", "\u{1D719}": "\\phi", \u041F: "\\prod", \u043E: "o", \u0452: "\\hbar", "\u0245": "\\Lambda", "\u0964": "\\mid", "\u20AC": "\\euro", \u1FE1: "\\bar{u}", \u03C6: "\\varphi", "\u023C": "c", "\u{1D7AE}": "\\epsilon", \u03A7: "\\mathsf{X}", "\u2099": "_{n}" }, p = { "&#xA0;": "\\textrm{ }", "&#x2203;": "\\exists", "&#x2200;": "\\forall", "&#x21D4;": "\\iff", "&#x21D2;": "=>", "&#xAC;": "\\neg", "&#x2124;": "\\mathbb{Z}", "&#x211D;": "\\mathbb{R}", "&#x211A;": "\\mathbb{Q}", "&#x2115;": "\\mathbb{N}", "&#x2102;": "CC", "&#x25A1;": "\\square", "&#x22C4;": "\\diamond", "&#x25B3;": "\\triangle", "&#x2322;": "\\frown", "&#x2220;": "\\angle", "&#x22F1;": "\\ddots", "&#x22EE;": "\\vdots", "&#x2235;": "\\because", "&#x2234;": "\\therefore", "&#x2135;": "\\aleph", "&#x2205;": "\\oslash", "&#xB1;": "\\pm", "&#x2207;": "\\nabla", "&#x2202;": "\\partial", "&#x222E;": "\\oint", "&#x222B;": "\\int", "&#x22C3;": "\\cup", "&#x222A;": "\\cup", "&#x22C2;": "\\cap", "&#x2229;": "\\cap", "&#x22C1;": "\\vee", "&#x2228;": "\\vee", "&#x22C0;": "\\wedge", "&#x2227;": "\\wedge", "&#x220F;": "\\prod", "&#x2211;": "\\sum", "&#x2299;": "\\bigodot", "&#x2297;": "\\bigoplus", "&#x2295;": "o+", "&#x2218;": "@", "&#x22C8;": "\\bowtie", "&#x22CA;": "\\rtimes", "&#x22C9;": "\\ltimes", "&#xF7;": "\\div", "&#xD7;": "\\times", "\\": "\\backslash", "&#x22C6;": "\\star", "&#x2217;": "\\star", "&#x22C5;": "\\cdot", "&#x3A9;": "\\Omega", "&#x3C9;": "\\omega", "&#x3A8;": "\\Psi", "&#x3C8;": "\\psi", "&#x3C7;": "\\chi", "&#x3C6;": "\\varphi", "&#x3A6;": "\\Phi", "&#x3D5;": "\\phi", "&#x3C5;": "\\upsilon", "&#x3C4;": "\\tau", "&#x3A3;": "\\Sigma", "&#x3C3;": "\\sigma", "&#x3C1;": "\\rho", "&#x3A0;": "\\Pi", "&#x3C0;": "\\pi", "&#x39E;": "\\Xi", "&#x3BE;": "\\xi", "&#x3BD;": "\\nu", "&#x3BC;": "\\mu", "&#x39B;": "\\Lambda", "&#x3BB;": "\\lambda", "&#x3BA;": "\\kappa", "&#x3B9;": "\\iota", "&#x3D1;": "\\vartheta", "&#x398;": "\\Theta", "&#x3B8;": "\\theta", "&#x3B7;": "\\eta", "&#x3B6;": "\\zeta", "&#x25B;": "\\varepsilon", "&#x3B5;": "\\epsilon", "&#x394;": "\\Delta", "&#x3B4;": "\\delta", "&#x393;": "\\Gamma", "&#x3B3;": "\\gamma", "&#x3B2;": "\\beta", "&#x3B1;": "\\alpha", "&#x221E;": "\\infty", "\u202C": "\\text{\\textdir TRT}", "\u200E": "\\text{\\textdir LTR}" }, f = { " ": "\\textrm{ }", "\u2061": "", "\u2062": "", "\u2063": "", "\u2064": "", "\u2203": "\\exists", "\u2200": "\\forall", "\u21D4": "\\iff", "\u21D2": "\\Rightarrow", "\xAC": "\\neg", "\u25A1": "\\square", "\u22C4": "\\diamond", "\u25B3": "\\triangle", "\u2322": "\\frown", "\u2220": "\\angle", "\u22F1": "\\ddots", "\u22EE": "\\vdots", "\u2235": "\\because", "\u2234": "\\therefore", \u2135: "\\aleph", "\u2205": "\\emptyset", "\xB1": "\\pm", "\u2207": "\\nabla", "\u2202": "\\partial", "\u222E": "\\oint", "\u222B": "\\int", "\u22C3": "\\cup", "\u222A": "\\cup", "\u22C2": "\\cap", "\u2229": "\\cap", "\u22C1": "\\vee", "\u2228": "\\vee", "\u22C0": "\\wedge", "\u2227": "\\wedge", "\u220F": "\\prod", "\u2211": "\\sum", "\u2299": "\\bigodot", "\u2297": "\\bigoplus", "\u2295": "o+", "\u2218": "@", "\u22C8": "\\bowtie", "\u22CA": "\\rtimes", "\u22C9": "\\ltimes", "\xF7": "\\div", "\xD7": "\\times", "\\": "\\backslash", "\u22C6": "\\star", "\u2217": "\\star", "\u22C5": "\\cdot", \u03A9: "\\Omega", \u03C9: "\\omega", \u03A8: "\\Psi", \u03C8: "\\psi", \u03C7: "\\chi", \u03C6: "\\varphi", \u03A6: "\\Phi", \u03D5: "\\phi", \u03C5: "\\upsilon", \u03C4: "\\tau", \u03A3: "\\Sigma", \u03C3: "\\sigma", \u03C1: "\\rho", \u03A0: "\\Pi", \u03C0: "\\pi", \u039E: "\\Xi", \u03BE: "\\xi", \u03BD: "\\nu", \u03BC: "\\mu", \u039B: "\\Lambda", \u03BB: "\\lambda", \u03BA: "\\kappa", \u03B9: "\\iota", \u03D1: "\\vartheta", \u0398: "\\Theta", \u03B8: "\\theta", \u03B7: "\\eta", \u03B6: "\\zeta", \u025B: "\\varepsilon", \u03B5: "\\epsilon", \u0394: "\\Delta", \u03B4: "\\delta", \u0393: "\\Gamma", \u03B3: "\\gamma", \u03B2: "\\beta", \u03B1: "\\alpha", "\u221E": "\\infty", "\u03F5": "\\epsilon", \u00B5: "\\mu", "\xB2": "^{2}", \u0131: "\\imath", "\u220E": "\\blacksquare", \u0E21: "\\mathbf{m}", \u2126: "\\Omega", "\u27F2": "\\circlearrowleft", "\u27F3": "\\circlearrowright", \u0924: " ", "\xA5": "\\yen", "\u207D": "^{(}", "\u207E": "^{)}", \u00DF: "\\ss", \u040B: "\\hbar", "\u29B5": "\\ominus", "\u22BF": "\\bigtriangleup", "\u219B'": "\\nrightarrow", "\u2020": "\\dagger", \u0E40: "\\prime", \u767D: " ", "\u2FF1": " ", \u2138: "\\wp", \uD4F0: " ", \u207F: "^{n}", "\u2714": "\\checkmark", "\u2717": "\\times", "\xBD": "\\dfrac{1}{2}", \u04E8: "\\theta", "\u2713": "\\checkmark", "\u27E9": "\\rangle", "\u27E8": "\\langle", "\u2329": "\\langle", "\xBC": "\\dfrac{1}{4}", "\u2026": "\\ldots", \u210F: "\\hbar", \u211C: "\\mathfrak{R}", \u0472: "\\theta", \u00D8: "\\emptyset", \u03F1: "\\varrho", \u0444: "\\phi", T: "T", "\u2219": "\\cdot", \u03A1: "P", \u1401: "\\nabla", \u019E: "\\eta", \u0263: "\\gamma", \u045B: "\\hbar", \u0190: "\\varepsilon", "\u2145": "\\_{D}", "\u{1D706}": "\\lambda", "\u3017": "\\rangle", "\u3016": "\\langle", "\u037E": ";", "\u{1D465}": "x", "\u{1D466}": "y", "\u{1D467}": "z", "\u{1D456}": "i", "\u{1D457}": "j", "\u{1D458}": "k", "\u{1D45A}": "m", "\u{1D452}": "e", "\u{1D45F}": "r", \u0273: "\\eta", "\u{1D6FD}": "\\beta", "\u2375": "\\omega", "\u2118": "\\wp", "\u{1D70B}": "\\pi", \u0404: "\\epsilon", \u0454: "\\epsilon", "\u{1D700}": "\\epsilon", \u043F: "\\pi", \u039D: "\\nu", \u0275: "\\theta", "\u{1D713}": "\\psi", "\u03F4": "\\theta", \u0278: "\\phi", "\u04F6": "\\Gamma", \u026D: "\\ell", \u028B: "\\upsilon", "\u{1D6DF}": "\\varphi", "\u236C": "\\theta", \u0424: "\\Phi", "\u{1D711}": "\\varphi", "\u2148": "i", \u03BF: "o", \u01A1: "o", \u0192: "f", "\u2374": "\\rho", "\u{1F1FD}": "x", "\u{1D45D}": "p", "\u{1D45E}": "q", "\u{1D460}": "s", "\u{1D461}": "t", "\u{1D462}": "u", "\u{1D463}": "v", "\u{1D464}": "w", "\u{1D44E}": "a", "\u{1D44F}": "b", "\u{1D450}": "c", "\u{1D451}": "d", "\u{1D453}": "f", "\u{1D454}": "g", "\u{1D459}": "l", "\u{1D45B}": "n", "\u{1D45C}": "o", "\u{1D500}": "w", "\u{1D69F}": "v", \u1E41: "m", "\u0D66": "\\circ", "\u2534": "\\perp", "\u2715": "\\times", "\u2223": "\\mid", \u0553: "\\Phi", "\u239C": "\\mid", \u0127: "\\hbar", \u1348: " ", "\u29A8": "\\llbracket", \u1EBF: "\\hat{e}", "\xA2": "\\cent", "\u2939": "\\downarrow", "\u2938": "\\downarrow", "\u2937": "\\Rsh", "\u2936": "\\Lsh", "\u2935": "\\downarrow", "\u2934": "\\uparrow", "\u2933": "\\rightarrow", "|": "\\mid", "\u23A5": "\\mid", "\u2665": "\\heartsuit", \u041E: "0", \u03A5: "Y", \u0445: "x", "\u{1D4CF}": "z", "\u{1D4CE}": "y", "\u{1D4CD}": "x", \u0440: "p", \u0430: "a", "\xA3": "\\pounds", m: "m", "\u{1D6B5}": "\\Xi", "\u24EA": "\\textcircled{0}", "\u2460": "\\textcircled{1}", "\u2461": "\\textcircled{2}", "\u2462": "\\textcircled{3}", "\u2463": "\\textcircled{4}", "\u2464": "\\textcircled{5}", "\u2465": "\\textcircled{6}", "\u2466": "\\textcircled{7}", "\u2467": "\\textcircled{8}", "\u2468": "\\textcircled{9}", "\u2469": "\\textcircled{10}", "\u246A": "\\textcircled{11}", "\u246B": "\\textcircled{12}", "\u246C": "\\textcircled{13}", "\u246D": "\\textcircled{14}", "\u246E": "\\textcircled{15}", "\u246F": "\\textcircled{16}", "\u2470": "\\textcircled{17}", "\u2471": "\\textcircled{18}", "\u2472": "\\textcircled{19}", "\u2473": "\\textcircled{20}", "\u3251": "\\textcircled{21}", "\u3252": "\\textcircled{22}", "\u3253": "\\textcircled{23}", "\u3254": "\\textcircled{24}", "\u3255": "\\textcircled{25}", "\u3256": "\\textcircled{26}", "\u3257": "\\textcircled{27}", "\u3258": "\\textcircled{28}", "\u3259": "\\textcircled{29}", "\u325A": "\\textcircled{30}", "\u325B": "\\textcircled{31}", "\u325C": "\\textcircled{32}", "\u325D": "\\textcircled{33}", "\u325E": "\\textcircled{34}", "\u325F": "\\textcircled{35}", "\u32B1": "\\textcircled{36}", "\u32B2": "\\textcircled{37}", "\u32B3": "\\textcircled{38}", "\u32B4": "\\textcircled{39}", "\u32B5": "\\textcircled{40}", "\u32B6": "\\textcircled{41}", "\u32B7": "\\textcircled{42}", "\u32B8": "\\textcircled{43}", "\u32B9": "\\textcircled{44}", "\u32BA": "\\textcircled{45}", "\u32BB": "\\textcircled{46}", "\u32BC": "\\textcircled{47}", "\u32BD": "\\textcircled{48}", "\u32BE": "\\textcircled{49}", "\u32BF": "\\textcircled{50}", "&": "\\&", "\u2016": "\\parallel", "%": "\\%", "\u201C": "\\text{``}", $: "\\$", "#": "\\#", "\u2103": "\\text{\\textdegree C}", "\u2109": "\\text{\\textdegree F}", "\u2588": "\\blacksquare", "\u2127": "\\mho", "\u230B": "\\rfloor", "\u230A": "\\lfloor", "\u2309": "\\rceil", "\u2308": "\\lceil", \u2107: "\\varepsilon", "\u2147": "\\text{e}", \u027C: "r", "\u219B": "\\nrightarrow", "\u02C6": "\\hat{}", "\u203E": "\\overline", "\u2192": "\\rightarrow", "\u2021": "\\ddagger", "\u30FB": "\\cdot", "\u25B1": "\\square", "\u2206": "\\Delta", \u1F31: "i", "\u2221": "\\angle", \u03D2: "\\Upsilon", "\u2193": "\\downarrow", "\u2191": "\\uparrow", "\xBB": "\\gg", "\u22A4": "\\top", "\u29F8": "/", "\u{1D6FF}": "\\delta", "\u02F3": "\\cdot", "\u0589": ":", "\u29AA": "\\measuredangle", "\u29A9": "\\measuredangle", "\u29AB": "\\measuredangle", "\u2981": "\\cdot", \u0473: "\\theta", "\u29A2": "\\measuredangle", "\xB8": ",", "\u23BB": "\\overline", "\u27E6": "\\llbracket", "\u{1D719}": "\\phi", \u041F: "\\prod", \u043E: "o", "\u2248": "\\approx", "\u2264": "\\leq", \u0452: "\\hbar", "\u0245": "\\Lambda", \u571F: "\\pm", "\u23BC": "-", \u5341: "+", "\u2260": "\\neq", "\u2190": "\\leftarrow", "\u0964": "\\mid", "\u20AC": "\\euro", "\u02D8": " ", \u1FE1: "\\bar{u}", "\u2225": "\\parallel", "\u2194": "\\leftrightarrow", "\u221A": "\\sqrt{}", "\u023C": "c", "\u{1D7AE}": "\\epsilon", "\xB7": "\\cdot", "\u29AC": "\\measuredangle", "\u29AE": "\\measuredangle", "\u29AD": "\\measuredangle", "\xAB": "\\ll", \u03A7: "\\mathsf{X}", "\u2502": "\\mid", "\u232A": "\\rangle", "\u2099": "_{n}", "\u25AB": "\\square", "\u25CF": "\\circle", "\u201D": '\\"' }, g = /* @__PURE__ */ new Set(["||", "\u2016", "\u2225"]), x = ["\\hat", "\\bar", "\\underbrace", "\\overbrace"], b = { "\u2080": "_{0}", "\u2081": "_{1}", "\u2082": "_{2}", "\u2083": "_{3}", "\u2084": "_{4}", "\u2085": "_{5}", "\u2086": "_{6}", "\u2087": "_{7}", "\u2088": "_{8}", "\u2089": "_{9}", "\u2070": "^{0}", "\xB9": "^{1}", "\xB2": "^{2}", "\xB3": "^{3}", "\u2074": "^{4}", "\u2075": "^{5}", "\u2076": "^{6}", "\u2077": "^{7}", "\u2078": "^{8}", "\u2079": "^{9}", \u207F: "^{n}", "\u2099": "_{n}", "\u24EA": "\\textcircled{0}", "\u2460": "\\textcircled{1}", "\u2461": "\\textcircled{2}", "\u2462": "\\textcircled{3}", "\u2463": "\\textcircled{4}", "\u2464": "\\textcircled{5}", "\u2465": "\\textcircled{6}", "\u2466": "\\textcircled{7}", "\u2467": "\\textcircled{8}", "\u2468": "\\textcircled{9}", "\u2469": "\\textcircled{10}", "\u246A": "\\textcircled{11}", "\u246B": "\\textcircled{12}", "\u246C": "\\textcircled{13}", "\u246D": "\\textcircled{14}", "\u246E": "\\textcircled{15}", "\u246F": "\\textcircled{16}", "\u2470": "\\textcircled{17}", "\u2471": "\\textcircled{18}", "\u2472": "\\textcircled{19}", "\u2473": "\\textcircled{20}", "\u3251": "\\textcircled{21}", "\u3252": "\\textcircled{22}", "\u3253": "\\textcircled{23}", "\u3254": "\\textcircled{24}", "\u3255": "\\textcircled{25}", "\u3256": "\\textcircled{26}", "\u3257": "\\textcircled{27}", "\u3258": "\\textcircled{28}", "\u3259": "\\textcircled{29}", "\u325A": "\\textcircled{30}", "\u325B": "\\textcircled{31}", "\u325C": "\\textcircled{32}", "\u325D": "\\textcircled{33}", "\u325E": "\\textcircled{34}", "\u325F": "\\textcircled{35}", "\u32B1": "\\textcircled{36}", "\u32B2": "\\textcircled{37}", "\u32B3": "\\textcircled{38}", "\u32B4": "\\textcircled{39}", "\u32B5": "\\textcircled{40}", "\u32B6": "\\textcircled{41}", "\u32B7": "\\textcircled{42}", "\u32B8": "\\textcircled{43}", "\u32B9": "\\textcircled{44}", "\u32BA": "\\textcircled{45}", "\u32BB": "\\textcircled{46}", "\u32BC": "\\textcircled{47}", "\u32BD": "\\textcircled{48}", "\u32BE": "\\textcircled{49}", "\u32BF": "\\textcircled{50}", "\xBD": "\\dfrac{1}{2}", "\u2153": "\\dfrac{1}{3}", "\u2154": "\\dfrac{2}{3}", "\xBC": "\\dfrac{1}{4}", "\xBE": "\\dfrac{3}{4}", "\u2155": "\\dfrac{1}{5}", "\u2156": "\\dfrac{2}{5}", "\u2157": "\\dfrac{3}{5}", "\u2158": "\\dfrac{4}{5}", "\u2159": "\\dfrac{1}{6}", "\u215A": "\\dfrac{5}{6}", "\u2150": "\\dfrac{1}{7}", "\u215B": "\\dfrac{1}{8}", "\u215C": "\\dfrac{3}{8}", "\u215D": "\\dfrac{5}{8}", "\u215E": "\\dfrac{7}{8}", "\u2151": "\\dfrac{1}{9}", "\u2152": "\\dfrac{1}{10}" };
+          const m = { _: "\\underline", "&#x23E1;": "\\underbrace", "&#x23E0;": "\\overbrace", "&#x23DF;": "\\underbrace", "&#x23DE;": "\\overbrace", "&#x23DD;": "\\underbrace", "&#x23DC;": "\\overbrace", "&#x23B5;": "\\underbrace", "&#x23B4;": "\\overbrace", "&#x20DC;": "\\square", "&#x20DB;": "\\square", "&#x2064;": "", "&#x2057;": "''''", "&#x203E;": "\\bar", "&#x2037;": "```", "&#x2036;": "``", "&#x2035;": "`", "&#x2034;": "'''", "&#x2033;": "''", "&#x201F;": "``", "&#x201E;": ",,", "&#x201B;": "`", "&#x201A;": ",", "&#x302;": "\\hat", "&#x2F7;": "\\sim", "&#x2DD;": "\\sim", "&#x2DC;": "\\sim", "&#x2DA;": "\\circ", "&#x2D9;": "\\cdot", "&#x2D8;": "", "&#x2CD;": "\\_", "&#x2CB;": "\u02CB", "&#x2CA;": "\u02CA", "&#x2C9;": "\u02C9", "&#x2C7;": "", "&#x2C6;": "\\hat", "&#xBA;": "o", "&#xB9;": "1", "&#xB8;": "\xB8", "&#xB4;": "\xB4", "&#xB3;": "3", "&#xB2;": "2", "&#xB0;": "\\circ", "&#xAF;": "\\bar", "&#xAA;": "a", "&#xA8;": "\\cdot\\cdot", "~": "\\sim", "`": "`", "^": "\\hat", "--": "--", "++": "++", "&amp;": "\\&", "&#x2061;": "", "&#x221C;": "\\sqrt[4]{}", "&#x221B;": "\\sqrt[3]{}", "&#x221A;": "\\sqrt{}", "&#x2146;": "d", "&#x2145;": "\\mathbb{D}", "?": "?", "@": "@", "//": "//", "!!": "!!", "!": "!", "&#x266F;": "\\#", "&#x266E;": "", "&#x266D;": "", "&#x2032;": "'", "&lt;>": "<>", "**": "\\star\\star", "&#x2207;": "\\nabla", "&#x2202;": "\\partial", "&#x2299;": "\\bigodot", "&#xAC;": "\\neg", "&#x2222;": "\\measuredangle", "&#x2221;": "\\measuredangle", "&#x2220;": "\\angle", "&#xF7;": "\\div", "/": "/", "&#x2216;": "\\backslash", "\\": "\\backslash", "%": "\\%", "&#x2297;": "\\bigotimes", "&#xB7;": "\\cdot", "&#x2A3F;": "\\coprod", "&#x2A2F;": "\\times", "&#x22C5;": "\\cdot", "&#x22A1;": "\\boxdot", "&#x22A0;": "\\boxtimes", "&#x2062;": "", "&#x2043;": "-", "&#x2022;": "\\cdot", "&#xD7;": "\\times", ".": ".", "*": "\\star", "&#x222A;": "\\cup", "&#x2229;": "\\cap", "&#x2210;": "\\coprod", "&#x220F;": "\\prod", "&#x2240;": "", "&#x2AFF;": "", "&#x2AFC;": "\\mid\\mid\\mid", "&#x2A09;": "\\times", "&#x2A08;": "", "&#x2A07;": "", "&#x2A06;": "\\sqcup", "&#x2A05;": "\\sqcap", "&#x2A02;": "\\otimes", "&#x2A00;": "\\odot", "&#x22C2;": "\\cap", "&#x22C1;": "\\vee", "&#x22C0;": "\\wedge", "&#x2A04;": "\\uplus", "&#x2A03;": "\\cup", "&#x22C3;": "\\cup", "&#x2A1C;": "\\underline{\\int}", "&#x2A1B;": "\\overline{\\int}", "&#x2A1A;": "\\int", "&#x2A19;": "\\int", "&#x2A18;": "\\int", "&#x2A17;": "\\int", "&#x2A16;": "\\oint", "&#x2A15;": "\\oint", "&#x2A14;": "\\int", "&#x2A13;": "\\int", "&#x2A12;": "\\int", "&#x2A11;": "\\int", "&#x2A10;": "\\int", "&#x2A0F;": "\\bcancel{\\int}", "&#x2A0E;": "", "&#x2A0D;": "\\hcancel{\\int}", "&#x2A0C;": "\\iiiint", "&#x2233;": "\\oint", "&#x2232;": "\\oint", "&#x2231;": "\\int", "&#x2230;": "\\oiint", "&#x222F;": "\\oiint", "&#x222E;": "\\oint", "&#x222B;": "\\int", "&#x2A01;": "\\oplus", "&#x2298;": "\\oslash", "&#x2296;": "\\ominus", "&#x2295;": "\\oplus", "&#x222D;": "\\iiint", "&#x222C;": "\\iint", "&#x2A0B;": "", "&#x2A0A;": "", "&#x2211;": "\\sum", "&#x229F;": "\\boxminus", "&#x229E;": "\\boxplus", "&#x2214;": "\\dot{+}", "&#x2213;": "+-", "&#x2212;": "-", "&#xB1;": "\\pm", "-": "-", "+": "+", "&#x2B46;": "\\Rrightarrow", "&#x2B45;": "\\Lleftarrow", "&#x29F4;": ":\\rightarrow", "&#x29EF;": "", "&#x29DF;": "\\bullet-\\bullet", "&#x299F;": "\\angle", "&#x299E;": "\\measuredangle", "&#x299D;": "\\measuredangle", "&#x299C;": "\\perp", "&#x299B;": "\\measuredangle", "&#x299A;": "", "&#x2999;": "\\vdots", "&#x297F;": "", "&#x297E;": "", "&#x297D;": "\\prec", "&#x297C;": "\\succ", "&#x297B;": "\\underset{\\rightarrow}{\\supset}", "&#x297A;": "", "&#x2979;": "\\underset{\\rightarrow}{\\subset}", "&#x2978;": "\\underset{\\rightarrow}{>}", "&#x2977;": "", "&#x2976;": "\\underset{\\leftarrow}{<}", "&#x2975;": "\\underset{\\approx}{\\rightarrow}", "&#x2974;": "\\underset{\\sim}{\\rightarrow}", "&#x2973;": "\\underset{\\sim}{\\leftarrow}", "&#x2972;": "\\overset{\\sim}{\\rightarrow}", "&#x2971;": "\\overset{=}{\\rightarrow}", "&#x2970;": "", "&#x296F;": "", "&#x296E;": "", "&#x296D;": "\\overline{\\rightharpoondown}", "&#x296C;": "\\underline{\\rightharpoonup}", "&#x296B;": "\\overline{\\leftharpoondown}", "&#x296A;": "\\underline{\\leftharpoonup}", "&#x2969;": "\\rightleftharpoons", "&#x2968;": "\\rightleftharpoons", "&#x2967;": "\\rightleftharpoons", "&#x2966;": "\\rightleftharpoons", "&#x2965;": "\\Downarrow", "&#x2964;": "\\Rightarrow", "&#x2963;": "\\Uparrow", "&#x2962;": "\\Leftarrow", "&#x2961;": "\\downarrow", "&#x2960;": "\\uparrow", "&#x295F;": "\\rightarrow", "&#x295E;": "\\leftarrow", "&#x295D;": "\\downarrow", "&#x295C;": "\\uparrow", "&#x295B;": "\\rightarrow", "&#x295A;": "\\leftarrow", "&#x2959;": "\\downarrow", "&#x2958;": "\\uparrow", "&#x2957;": "\\rightarrow", "&#x2956;": "\\leftarrow", "&#x2955;": "\\downarrow", "&#x2954;": "\\uparrow", "&#x2953;": "\\rightarrow", "&#x2952;": "\\leftarrow", "&#x2951;": "\\updownarrow", "&#x2950;": "\\leftrightarrow", "&#x294F;": "\\updownarrow", "&#x294E;": "\\leftrightarrow", "&#x294D;": "\\updownarrow", "&#x294C;": "\\updownarrow", "&#x294B;": "\\leftrightarrow", "&#x294A;": "\\leftrightarrow", "&#x2949;": "", "&#x2948;": "\\leftrightarrow", "&#x2947;": "\\nrightarrow", "&#x2946;": "", "&#x2945;": "", "&#x2944;": "\\rightleftarrows", "&#x2943;": "\\leftrightarrows", "&#x2942;": "\\rightleftarrows", "&#x2941;": "\\circlearrowright", "&#x2940;": "\\circlearrowleft", "&#x293F;": "\\rightarrow", "&#x293E;": "\\leftarrow", "&#x293D;": "", "&#x293C;": "", "&#x293B;": "", "&#x293A;": "", "&#x2939;": "", "&#x2938;": "", "&#x2937;": "\\Rsh", "&#x2936;": "\\Lsh", "&#x2935;": "\\downarrow", "&#x2934;": "\\uparrow", "&#x2933;": "\\leadsto", "&#x2932;": "", "&#x2931;": "", "&#x2930;": "", "&#x292F;": "", "&#x292E;": "", "&#x292D;": "", "&#x292C;": "\\times", "&#x292B;": "\\times", "&#x292A;": "", "&#x2929;": "", "&#x2928;": "", "&#x2927;": "", "&#x2926;": "", "&#x2925;": "", "&#x2924;": "", "&#x2923;": "", "&#x2922;": "", "&#x2921;": "", "&#x2920;": "\\mapsto\\cdot", "&#x291F;": "\\cdot\\leftarrow", "&#x291E;": "\\rightarrow\\cdot", "&#x291D;": "\\leftarrow", "&#x291C;": "\\rightarrow", "&#x291B;": "\\leftarrow", "&#x291A;": "\\rightarrow", "&#x2919;": "\\leftarrow", "&#x2918;": "\\rightarrow", "&#x2917;": "\\rightarrow", "&#x2916;": "\\rightarrow", "&#x2915;": "\\rightarrow", "&#x2914;": "\\rightarrow", "&#x2913;": "\\downarrow", "&#x2912;": "\\uparrow", "&#x2911;": "\\rightarrow", "&#x2910;": "\\rightarrow", "&#x290F;": "\\rightarrow", "&#x290E;": "\\leftarrow", "&#x290D;": "\\rightarrow", "&#x290C;": "\\leftarrow", "&#x290B;": "\\Downarrow", "&#x290A;": "\\Uparrow", "&#x2909;": "\\uparrow", "&#x2908;": "\\downarrow", "&#x2907;": "\\Rightarrow", "&#x2906;": "\\Leftarrow", "&#x2905;": "\\mapsto", "&#x2904;": "\\nLeftrightarrow", "&#x2903;": "\\nRightarrow", "&#x2902;": "\\nLeftarrow", "&#x2901;": "\\rightsquigarrow", "&#x2900;": "\\rightsquigarrow", "&#x27FF;": "\\rightsquigarrow", "&#x27FE;": "\\Rightarrow", "&#x27FD;": "\\Leftarrow", "&#x27FC;": "\\mapsto", "&#x27FB;": "\\leftarrow", "&#x27FA;": "\\Longleftrightarrow", "&#x27F9;": "\\Longrightarrow", "&#x27F8;": "\\Longleftarrow", "&#x27F7;": "\\leftrightarrow", "&#x27F6;": "\\rightarrow", "&#x27F5;": "\\leftarrow", "&#x27F1;": "\\Downarrow", "&#x27F0;": "\\Uparrow", "&#x22B8;": "\\rightarrow", "&#x21FF;": "\\leftrightarrow", "&#x21FE;": "\\rightarrow", "&#x21FD;": "\\leftarrow", "&#x21FC;": "\\nleftrightarrow", "&#x21FB;": "\\nrightarrow", "&#x21FA;": "\\nleftarrow", "&#x21F9;": "\\nleftrightarrow", "&#x21F8;": "\\nrightarrow", "&#x21F7;": "\\nleftarrow", "&#x21F6;": "\\Rrightarrow", "&#x21F5;": "", "&#x21F4;": "\\rightarrow", "&#x21F3;": "\\Updownarrow", "&#x21F2;": "\\searrow", "&#x21F1;": "\\nwarrow", "&#x21F0;": "\\Leftarrow", "&#x21EF;": "\\Uparrow", "&#x21EE;": "\\Uparrow", "&#x21ED;": "\\Uparrow", "&#x21EC;": "\\Uparrow", "&#x21EB;": "\\Uparrow", "&#x21EA;": "\\Uparrow", "&#x21E9;": "\\Downarrow", "&#x21E8;": "\\Rightarrow", "&#x21E7;": "\\Uparrow", "&#x21E6;": "\\Leftarrow", "&#x21E5;": "\\rightarrow", "&#x21E4;": "\\leftarrow", "&#x21E3;": "\\downarrow", "&#x21E2;": "\\rightarrow", "&#x21E1;": "\\uparrow", "&#x21E0;": "\\leftarrow", "&#x21DF;": "\\downarrow", "&#x21DE;": "\\uparrow", "&#x21DD;": "\\rightsquigarrow", "&#x21DC;": "\\leftarrow", "&#x21DB;": "\\Rrightarrow", "&#x21DA;": "\\Lleftarrow", "&#x21D9;": "\\swarrow", "&#x21D8;": "\\searrow", "&#x21D7;": "\\nearrow", "&#x21D6;": "\\nwarrow", "&#x21D5;": "\\Updownarrow", "&#x21D4;": "\\Leftrightarrow", "&#x21D3;": "\\Downarrow", "&#x21D2;": "\\Rightarrow", "&#x21D1;": "\\Uparrow", "&#x21D0;": "\\Leftarrow", "&#x21CF;": "\\nRightarrow", "&#x21CE;": "\\nLeftrightarrow", "&#x21CD;": "\\nLeftarrow", "&#x21CC;": "\\rightleftharpoons", "&#x21CB;": "\\leftrightharpoons", "&#x21CA;": "\\downdownarrows", "&#x21C9;": "\\rightrightarrows", "&#x21C8;": "\\upuparrows", "&#x21C7;": "\\leftleftarrows", "&#x21C6;": "\\leftrightarrows", "&#x21C5;": "", "&#x21C4;": "\\rightleftarrows", "&#x21C3;": "\\downharpoonleft", "&#x21C2;": "\\downharpoonright", "&#x21C1;": "\\rightharpoondown", "&#x21C0;": "\\rightharpoonup", "&#x21BF;": "\\upharpoonleft", "&#x21BE;": "\\upharpoonright", "&#x21BD;": "\\leftharpoondown", "&#x21BC;": "\\leftharpoonup", "&#x21BB;": "\\circlearrowright", "&#x21BA;": "\\circlearrowleft", "&#x21B9;": "\\leftrightarrows", "&#x21B8;": "\\overline{\\nwarrow}", "&#x21B7;": "\\curvearrowright", "&#x21B6;": "\\curvearrowleft", "&#x21B5;": "\\swarrow", "&#x21B4;": "\\searrow", "&#x21B3;": "\\Rsh", "&#x21B2;": "\\Lsh", "&#x21B1;": "\\Rsh", "&#x21B0;": "\\Lsh", "&#x21AF;": "\\swarrow", "&#x21AE;": "", "&#x21AD;": "\\leftrightsquigarrow", "&#x21AC;": "\\looparrowright", "&#x21AB;": "\\looparrowleft", "&#x21AA;": "\\hookrightarrow", "&#x21A9;": "\\hookleftarrow", "&#x21A8;": "\\underline{\\updownarrow}", "&#x21A7;": "\\downarrow", "&#x21A6;": "\\rightarrowtail", "&#x21A5;": "\\uparrow", "&#x21A4;": "\\leftarrowtail", "&#x21A3;": "\\rightarrowtail", "&#x21A2;": "\\leftarrowtail", "&#x21A1;": "\\downarrow", "&#x21A0;": "\\twoheadrightarrow", "&#x219F;": "\\uparrow", "&#x219E;": "\\twoheadleftarrow", "&#x219D;": "\\nearrow", "&#x219C;": "\\nwarrow", "&#x219B;": "", "&#x219A;": "", "&#x2199;": "\\swarrow", "&#x2198;": "\\searrow", "&#x2197;": "\\nearrow", "&#x2196;": "\\nwarrow", "&#x2195;": "\\updownarrow", "&#x2194;": "\\leftrightarrow", "&#x2193;": "\\downarrow", "&#x2192;": "\\rightarrow", "&#x2191;": "\\uparrow", "&#x2190;": "\\leftarrow", "|||": "\\left|||\\right.", "||": "\\left\\|\\right.", "|": "\\left|\\right.", "&#x2AFE;": "", "&#x2AFD;": "//", "&#x2AFB;": "///", "&#x2AFA;": "", "&#x2AF9;": "", "&#x2AF8;": "", "&#x2AF7;": "", "&#x2AF6;": "\\vdots", "&#x2AF5;": "", "&#x2AF4;": "", "&#x2AF3;": "", "&#x2AF2;": "\\nparallel", "&#x2AF1;": "", "&#x2AF0;": "", "&#x2AEF;": "", "&#x2AEE;": "\\bcancel{\\mid}", "&#x2AED;": "", "&#x2AEC;": "", "&#x2AEB;": "", "&#x2AEA;": "", "&#x2AE9;": "", "&#x2AE8;": "\\underline{\\perp}", "&#x2AE7;": "\\overline{\\top}", "&#x2AE6;": "", "&#x2AE5;": "", "&#x2AE4;": "", "&#x2AE3;": "", "&#x2AE2;": "", "&#x2AE1;": "", "&#x2AE0;": "\\perp", "&#x2ADF;": "\\top", "&#x2ADE;": "\\dashv", "&#x2ADD;&#x338;": "", "&#x2ADD;": "", "&#x2ADB;": "\\pitchfork", "&#x2ADA;": "", "&#x2AD9;": "", "&#x2AD8;": "", "&#x2AD7;": "", "&#x2AD6;": "", "&#x2AD5;": "", "&#x2AD4;": "", "&#x2AD3;": "", "&#x2AD2;": "", "&#x2AD1;": "", "&#x2AD0;": "", "&#x2ACF;": "", "&#x2ACE;": "", "&#x2ACD;": "", "&#x2ACC;": "\\underset{\\neq}{\\supset}", "&#x2ACB;": "\\underset{\\neq}{\\subset}", "&#x2ACA;": "\\underset{\\approx}{\\supset}", "&#x2AC9;": "\\underset{\\approx}{\\subset}", "&#x2AC8;": "\\underset{\\sim}{\\supset}", "&#x2AC7;": "\\underset{\\sim}{\\subset}", "&#x2AC6;": "\\supseteqq", "&#x2AC5;": "\\subseteqq", "&#x2AC4;": "\\dot{\\supseteq}", "&#x2AC3;": "\\dot{\\subseteq}", "&#x2AC2;": "\\underset{\\times}{\\supset}", "&#x2AC1;": "\\underset{\\times}{\\subset}", "&#x2AC0;": "\\underset{+}{\\supset}", "&#x2ABF;": "\\underset{+}{\\subset}", "&#x2ABE;": "", "&#x2ABD;": "", "&#x2ABC;": "\\gg ", "&#x2ABB;": "\\ll", "&#x2ABA;": "\\underset{\\cancel{\\approx}}{\\succ}", "&#x2AB9;": "\\underset{\\cancel{\\approx}}{\\prec}", "&#x2AB8;": "\\underset{\\approx}{\\succ}", "&#x2AB7;": "\\underset{\\approx}{\\prec}", "&#x2AB6;": "\\underset{\\cancel{=}}{\\succ}", "&#x2AB5;": "\\underset{\\cancel{=}}{\\prec}", "&#x2AB4;": "\\underset{=}{\\succ}", "&#x2AB3;": "\\underset{=}{\\prec}", "&#x2AB2;": "", "&#x2AB1;": "", "&#x2AAE;": "", "&#x2AAD;": "\\underline{\\hcancel{>}}", "&#x2AAC;": "\\underline{\\hcancel{>}}", "&#x2AAB;": "\\hcancel{>}", "&#x2AAA;": "\\hcancel{<}", "&#x2AA9;": "", "&#x2AA8;": "", "&#x2AA7;": "\\vartriangleright", "&#x2AA6;": "\\vartriangleleft", "&#x2AA5;": "><", "&#x2AA4;": "><", "&#x2AA3;": "\\underline{\\ll}", "&#x2AA2;&#x338;": "\\cancel{\\gg}", "&#x2AA2;": "\\gg", "&#x2AA1;&#x338;": "\\cancel{\\ll}", "&#x2AA1;": "\\ll", "&#x2AA0;": "\\overset{\\sim}{\\geqq}", "&#x2A9F;": "\\overset{\\sim}{\\leqq}", "&#x2A9E;": "\\overset{\\sim}{>}", "&#x2A9D;": "\\overset{\\sim}{<}", "&#x2A9C;": "", "&#x2A9B;": "", "&#x2A9A;": "\\overset{=}{>}", "&#x2A99;": "\\overset{=}{<}", "&#x2A98;": "", "&#x2A97;": "", "&#x2A96;": "", "&#x2A95;": "", "&#x2A94;": "", "&#x2A93;": "", "&#x2A92;": "\\underset{=}{\\gtrless}", "&#x2A91;": "\\underset{=}{\\lessgtr}", "&#x2A90;": "\\underset{<}{\\gtrsim}", "&#x2A8F;": "\\underset{>}{\\lesssim}", "&#x2A8E;": "\\underset{\\simeq}{>}", "&#x2A8D;": "\\underset{\\simeq}{<}", "&#x2A8C;": "\\gtreqqless", "&#x2A8B;": "\\lesseqqgtr", "&#x2A8A;": "\\underset{\\cancel{\\approx}}{>}", "&#x2A89;": "\\underset{\\approx}{<}", "&#x2A86;": "\\underset{\\approx}{>}", "&#x2A85;": "\\underset{\\approx}{<}", "&#x2A84;": "", "&#x2A83;": "", "&#x2A82;": "", "&#x2A81;": "", "&#x2A80;": "", "&#x2A7F;": "", "&#x2A7E;&#x338;": "\\bcancel{\\geq}", "&#x2A7E;": "\\geq", "&#x2A7D;&#x338;": "\\bcancel{\\leq}", "&#x2A7D;": "\\leq", "&#x2A7C;": "", "&#x2A7B;": "", "&#x2A7A;": "", "&#x2A79;": "", "&#x2A78;": "\\overset{\\dots}{\\equiv}", "&#x2A77;": "", "&#x2A76;": "===", "&#x2A75;": "==", "&#x2A74;": "::=", "&#x2A73;": "", "&#x2A72;": "\\underset{=}{+}", "&#x2A71;": "\\overset{=}{+}", "&#x2A70;": "\\overset{\\approx}{=}", "&#x2A6F;": "\\overset{\\wedge}{=}", "&#x2A6E;": "\\overset{*}{=}", "&#x2A6D;": "\\dot{\\approx}", "&#x2A6C;": "", "&#x2A6B;": "", "&#x2A6A;": "\\dot{\\sim}", "&#x2A69;": "", "&#x2A68;": "", "&#x2A67;": "\\dot{\\equiv}", "&#x2A66;": "\\underset{\\cdot}{=}", "&#x2A65;": "", "&#x2A64;": "", "&#x2A63;": "\\underset{=}{\\vee}", "&#x2A62;": "\\overset{=}{\\vee}", "&#x2A61;": "ul(vv)", "&#x2A60;": "\\underset{=}{\\wedge}", "&#x2A5F;": "\\underline{\\wedge}", "&#x2A5E;": "\\overset{=}{\\wedge}", "&#x2A5D;": "\\hcancel{\\vee}", "&#x2A5C;": "\\hcancel{\\wedge}", "&#x2A5B;": "", "&#x2A5A;": "", "&#x2A59;": "", "&#x2A58;": "\\vee", "&#x2A57;": "\\wedge", "&#x2A56;": "", "&#x2A55;": "", "&#x2A54;": "", "&#x2A53;": "", "&#x2A52;": "\\dot{\\vee}", "&#x2A51;": "\\dot{\\wedge}", "&#x2A50;": "", "&#x2A4F;": "", "&#x2A4E;": "", "&#x2A4D;": "\\overline{\\cap}", "&#x2A4C;": "\\overline{\\cup}", "&#x2A4B;": "", "&#x2A4A;": "", "&#x2A49;": "", "&#x2A48;": "", "&#x2A47;": "", "&#x2A46;": "", "&#x2A45;": "", "&#x2A44;": "", "&#x2A43;": "\\overline{\\cap}", "&#x2A42;": "\\overline{\\cup}", "&#x2A41;": "", "&#x2A40;": "", "&#x2A3E;": "", "&#x2A3D;": "\\llcorner", "&#x2A3C;": "\\lrcorner", "&#x2A3B;": "", "&#x2A3A;": "", "&#x2A39;": "", "&#x2A38;": "", "&#x2A37;": "", "&#x2A36;": "\\hat{\\otimes}", "&#x2A35;": "", "&#x2A34;": "", "&#x2A33;": "", "&#x2A32;": "\\underline{\\times}", "&#x2A31;": "\\underline{\\times}", "&#x2A30;": "\\dot{\\times}", "&#x2A2E;": "", "&#x2A2D;": "", "&#x2A2C;": "", "&#x2A2B;": "", "&#x2A2A;": "", "&#x2A29;": "", "&#x2A28;": "", "&#x2A27;": "", "&#x2A26;": "\\underset{\\sim}{+}", "&#x2A25;": "\\underset{\\circ}{+}", "&#x2A24;": "\\overset{\\sim}{+}", "&#x2A23;": "\\hat{+}", "&#x2A22;": "\\dot{+}", "&#x2A21;": "\\upharpoonright", "&#x2A20;": ">>", "&#x2A1F;": "", "&#x2A1E;": "\\triangleleft", "&#x2A1D;": "\\bowtie", "&#x29FF;": "", "&#x29FE;": "+", "&#x29FB;": "\\hcancel{|||}", "&#x29FA;": "\\hcancel{||}", "&#x29F9;": "\\backslash", "&#x29F8;": "/", "&#x29F7;": "hcancel{\backslash}", "&#x29F6;": "", "&#x29F5;": "\\backslash", "&#x29F2;": "\\Phi", "&#x29F1;": "", "&#x29F0;": "", "&#x29EE;": "", "&#x29ED;": "", "&#x29EC;": "", "&#x29EB;": "\\lozenge", "&#x29EA;": "", "&#x29E9;": "", "&#x29E8;": "", "&#x29E7;": "\\ddagger", "&#x29E2;": "\\sqcup\\sqcup", "&#x29E1;": "", "&#x29E0;": "\\square", "&#x29DE;": "", "&#x29DD;": "", "&#x29DC;": "", "&#x29DB;": "\\{\\{", "&#x29D9;": "\\{", "&#x29D8;": "\\}", "&#x29D7;": "", "&#x29D6;": "", "&#x29D5;": "\\bowtie", "&#x29D4;": "\\bowtie", "&#x29D3;": "\\bowtie", "&#x29D2;": "\\bowtie", "&#x29D1;": "\\bowtie", "&#x29D0;&#x338;": "| \\not\\triangleright", "&#x29D0;": "| \\triangleright", "&#x29CF;&#x338;": "\\not\\triangleleft |", "&#x29CF;": "\\triangleleft |", "&#x29CE;": "", "&#x29CD;": "\\triangle", "&#x29CC;": "", "&#x29CB;": "\\underline{\\triangle}", "&#x29CA;": "\\dot{\\triangle}", "&#x29C9;": "", "&#x29C8;": "\\boxed{\\circ}", "&#x29C7;": "\\boxed{\\circ}", "&#x29C6;": "\\boxed{\\rightarrow}", "&#x29C5;": "\\bcancel{\\square}", "&#x29C4;": "\\cancel{\\square}", "&#x29C3;": "\\odot", "&#x29C2;": "\\odot", "&#x29BF;": "\\odot", "&#x29BE;": "\\odot", "&#x29BD;": "\\varnothing", "&#x29BC;": "\\oplus", "&#x29BB;": "\\otimes", "&#x29BA;": "", "&#x29B9;": "\\varnothing", "&#x29B8;": "\\varnothing", "&#x29B7;": "\\ominus", "&#x29B6;": "\\ominus", "&#x29B5;": "\\ominus", "&#x29B4;": "\\vec{\\varnothing}", "&#x29B3;": "\\vec{\\varnothing}", "&#x29B2;": "\\dot{\\varnothing}", "&#x29B1;": "\\overline{\\varnothing}", "&#x29B0;": "\\varnothing", "&#x29AF;": "", "&#x29AE;": "", "&#x29AD;": "", "&#x29AC;": "", "&#x29AB;": "", "&#x29AA;": "", "&#x29A9;": "", "&#x29A8;": "", "&#x29A7;": "", "&#x29A6;": "", "&#x29A5;": "", "&#x29A4;": "", "&#x29A3;": "", "&#x29A2;": "", "&#x29A1;": "\\not\\lor", "&#x29A0;": "\\bcancel{>}", "&#x2982;": ":", "&#x2981;": "\\circ", "&#x2758;": "|", "&#x25B2;": "\\bigtriangleup", "&#x22FF;": "\\Epsilon", "&#x22FE;": "\\overline{\\ni}", "&#x22FD;": "\\overline{\\ni}", "&#x22FC;": "\\in", "&#x22FB;": "\\in", "&#x22FA;": "\\in", "&#x22F9;": "\\underline{\\in}", "&#x22F8;": "\\underline{\\in}", "&#x22F7;": "\\overline{\\in}", "&#x22F6;": "\\overline{\\in}", "&#x22F5;": "\\dot{\\in}", "&#x22F4;": "\\in", "&#x22F3;": "\\in", "&#x22F2;": "\\in", "&#x22F0;": "\\ddots", "&#x22E9;": "\\underset{\\sim}{\\succ}", "&#x22E8;": "\\underset{\\sim}{\\prec}", "&#x22E7;": "\\underset{\\not\\sim}{>}", "&#x22E6;": "\\underset{\\not\\sim}{<}", "&#x22E5;": "\\not\\sqsupseteq", "&#x22E4;": "\\not\\sqsubseteq", "&#x22E3;": "\\not\\sqsupseteq", "&#x22E2;": "\\not\\sqsubseteq", "&#x22E1;": "\\nsucc", "&#x22E0;": "\\nprec", "&#x22DF;": "\\succ", "&#x22DE;": "\\prec", "&#x22DD;": "\\overline{>}", "&#x22DC;": "\\overline{<}", "&#x22DB;": "\\underset{>}{\\leq}", "&#x22DA;": "\\underset{<}{\\geq}", "&#x22D5;": "\\#", "&#x22D3;": "\\cup", "&#x22D2;": "\\cap", "&#x22D1;": "\\supset", "&#x22D0;": "\\subset", "&#x22CF;": "\\wedge", "&#x22CE;": "\\vee", "&#x22CD;": "\\simeq", "&#x22C8;": "\\bowtie", "&#x22C7;": "\\ast", "&#x22C6;": "\\star", "&#x22C4;": "\\diamond", "&#x22BF;": "\\triangle", "&#x22BE;": "\\measuredangle", "&#x22BD;": "\\overline{\\lor}", "&#x22BC;": "\\overline{\\land}", "&#x22BB;": "\\underline{\\lor}", "&#x22BA;": "\\top", "&#x22B9;": "", "&#x22B7;": "\\circ\\multimap", "&#x22B6;": "\\circ\\multimap", "&#x22B3;": "\\triangleright", "&#x22B2;": "\\triangleleft", "&#x22B1;": "\\succ", "&#x22B0;": "\\prec", "&#x22AB;": "|\\models", "&#x22AA;": "|\\models", "&#x22A7;": "\\models", "&#x22A6;": "\\vdash", "&#x229D;": "\\ominus", "&#x229C;": "\\ominus", "&#x229B;": "\\odot", "&#x229A;": "\\odot", "&#x2294;": "\\sqcup", "&#x2293;": "\\sqcap", "&#x2292;": "\\sqsupseteq", "&#x2291;": "\\sqsubseteq", "&#x2290;&#x338;": "\\not\\sqsupset", "&#x2290;": "\\sqsupset", "&#x228F;&#x338;": "\\not\\sqsubset", "&#x228F;": "\\sqsubset", "&#x228E;": "\\cup", "&#x228D;": "\\cup", "&#x228C;": "\\cup", "&#x227F;&#x338;": "\\not\\succsim", "&#x227F;": "\\succsim", "&#x227E;": "\\precsim", "&#x2279;": "\\not\\overset{>}{<}", "&#x2278;": "\\not\\overset{>}{<}", "&#x2277;": "\\overset{>}{<}", "&#x2276;": "\\overset{<}{>}", "&#x2275;": "\\not\\geg", "&#x2274;": "\\not\\leq", "&#x2273;": "\\geg", "&#x2272;": "\\leq", "&#x226C;": "", "&#x2267;": "\\geg", "&#x2266;&#x338;": "\\not\\leq", "&#x2266;": "\\leq", "&#x2263;": "\\overset{=}{=} ", "&#x225E;": "\\overset{m}{=} ", "&#x225D;": "\\overset{def}{=}", "&#x2258;": "=", "&#x2256;": "=", "&#x2255;": "=:", "&#x2253;": "\\doteq", "&#x2252;": "\\doteq", "&#x2251;": "\\doteq", "&#x2250;": "\\doteq", "&#x224F;&#x338;": "", "&#x224F;": "", "&#x224E;&#x338;": "", "&#x224E;": "", "&#x224C;": "\\approx", "&#x224B;": "\\approx", "&#x224A;": "\\approx", "&#x2242;&#x338;": "\\neq", "&#x2242;": "=", "&#x223F;": "\\sim", "&#x223E;": "\\infty", "&#x223D;&#x331;": "\\sim", "&#x223D;": "\\sim", "&#x223B;": "\\sim", "&#x223A;": ":-:", "&#x2239;": "-:", "&#x2238;": "\\bot", "&#x2237;": "::", "&#x2236;": ":", "&#x2223;": "|", "&#x221F;": "\\llcorner", "&#x2219;": "\\cdot", "&#x2218;": "\\circ", "&#x2217;": "*", "&#x2215;": "/", "&#x220E;": "\\square", "&#x220D;": "\\ni", "&#x220A;": "\\in", "&#x2206;": "\\Delta", "&#x2044;": "/", "&#x2AB0;&#x338;": "\\nsucceq", "&#x2AB0;": "\\succeq", "&#x2AAF;&#x338;": "\\npreceq", "&#x2AAF;": "\\preceq", "&#x2A88;": "\\ngeqslant", "&#x2A87;": "\\nleqslant", "&#x29F3;": "\\Phi", "&#x29E6;": "\\models", "&#x29E5;": "\\not\\equiv", "&#x29E4;": "\\approx\\neq", "&#x29E3;": "\\neq", "&#x29C1;": "\\circle", "&#x29C0;": "\\circle", "&#x25E6;": "\\circle", "&#x25D7;": "\\circle", "&#x25D6;": "\\circle", "&#x25CF;": "\\circle", "&#x25CE;": "\\circledcirc", "&#x25CD;": "\\circledcirc", "&#x25CC;": "\\circledcirc", "&#x25C9;": "\\circledcirc", "&#x25C8;": "\\diamond", "&#x25C7;": "\\diamond", "&#x25C6;": "\\diamond", "&#x25C5;": "\\triangleleft", "&#x25C4;": "\\triangleleft", "&#x25C3;": "\\triangleleft", "&#x25C2;": "\\triangleleft", "&#x25C1;": "\\triangleleft", "&#x25C0;": "\\triangleleft", "&#x25BF;": "\\triangledown", "&#x25BE;": "\\triangledown", "&#x25BD;": "\\triangledown", "&#x25BC;": "\\triangledown", "&#x25B9;": "\\triangleright", "&#x25B8;": "\\triangleright", "&#x25B7;": "\\triangleright", "&#x25B6;": "\\triangleright", "&#x25B5;": "\\triangle", "&#x25B4;": "\\triangle", "&#x25B3;": "\\triangle", "&#x25B1;": "\\square", "&#x25B0;": "\\square", "&#x25AF;": "\\square", "&#x25AE;": "\\square", "&#x25AD;": "\\square", "&#x25AB;": "\\square", "&#x25AA;": "\\square", "&#x25A1;": "\\square", "&#x25A0;": "\\square", "&#x22ED;": "\\not\\triangleright", "&#x22EC;": "\\not\\triangleleft", "&#x22EB;": "\\not\\triangleright", "&#x22EA;": "\\not\\triangleleft", "&#x22D9;": "\\ggg", "&#x22D8;": "\\lll", "&#x22D7;": "*>", "&#x22D6;": "<*", "&#x22D4;": "\\pitchfork", "&#x22CC;": "", "&#x22CB;": "", "&#x22CA;": "\\rtimes", "&#x22C9;": "\\ltimes", "&#x22B5;": "\\triangleright", "&#x22B4;": "", "&#x22A5;": "\\bot", "&#x2281;": "\\nsucc", "&#x2280;": "\\preceq", "&#x227D;": "\\succeq", "&#x227C;": "\\preceq", "&#x227B;": "\\succ", "&#x227A;": "\\prec", "&#x2271;": "\\geq/", "&#x2270;": "\\leq/", "&#x226D;": "\\neq", "&#x226B;&#x338;": "\\not\\gg", "&#x226B;": "\\gg", "&#x226A;&#x338;": "\\not\\ll", "&#x226A;": "\\ll", "&#x2269;": "\\ngeqslant", "&#x2268;": "\\nleqslant", "&#x2261;": "\\equiv", "&#x225F;": "\\doteq", "&#x225C;": "\\triangleq", "&#x225B;": "\\doteq", "&#x225A;": "\\triangleq", "&#x2259;": "\\triangleq", "&#x2257;": "\\doteq", "&#x2254;": ":=", "&#x224D;": "\\asymp", "&#x2247;": "\\ncong", "&#x2246;": "\\ncong", "&#x2245;": "\\cong", "&#x2244;": "\\not\\simeq", "&#x2243;": "\\simeq", "&#x2241;": "\\not\\sim", "&#x2226;": "\\not\\parallel", "&#x2225;": "\\parallel", "&#x2224;": "\\not|", "&#x221D;": "\\propto", "==": "==", "=": "=", ":=": ":=", "/=": "=", "-=": "-=", "+=": "+=", "*=": "*=", "!=": "!=", "&#x2260;": "\\neq", "&#x2262;": "\\equiv /", "&#x2249;": "\\approx /", "&#x223C;": "sim", "&#x2248;": "\\approx", "&#x226E;": "</", "&lt;": "<", "&#x226F;": ">/", ">=": ">=", ">": ">", "&#x2265;": "\\geq", "&#x2264;": "\\leq", "&lt;=": "<=", "&#x228B;": "\\supsetneq", "&#x228A;": "\\subsetneq", "&#x2289;": "\\nsupseteq", "&#x2288;": "\\nsubseteq", "&#x2287;": "\\supseteq", "&#x2286;": "\\subseteq", "&#x2285;": "\\not\\supset", "&#x2284;": "\\not\\subset", "&#x2283;&#x20D2;": "\\supset |", "&#x2283;": "\\supset", "&#x2282;&#x20D2;": "\\subset |", "&#x2282;": "\\subset", "&#x220C;": "\\not\\in", "&#x2209;": "\\notin", "&#x2208;": "\\in", "&#x2201;": "C", "&#x2204;": "\\nexists", "&#x2203;": "\\exists", "&#x2200;": "\\forall", "&#x2227;": "\\land", "&amp;&amp;": "\\&\\&", "&#x2228;": "\\lor", "&#x22AF;": "\\cancel{\\vDash}", "&#x22AE;": "\\cancel{\\Vdash}", "&#x22AD;": "\\nvDash", "&#x22AC;": "\\nvDash", "&#x22A9;": "\\Vdash", "&#x22A8;": "\\vDash", "&#x22A4;": "\\top", "&#x22A3;": "\\dashv", "&#x22A2;": "\\vdash", "&#x220B;": "\\ni", "&#x22F1;": "\\ddots", "&#x22EF;": "\\hdots", "&#x22EE;": "\\vdots", "&#x2026;": "\\hdots", "&#x3F6;": "\\ni", ":": ":", "...": "\\cdots", "..": "..", "->": "->", "&#x2235;": "\\because", "&#x2234;": "\\therefore ", "&#x2063;": "", ",": ",", ";": ";", "&#x29FD;": "\\}", "&#x29FC;": "\\{", "&#x2998;": "\\]", "&#x2997;": "\\[", "&#x2996;": "\\ll", "&#x2995;": "\\gg", "&#x2994;": "\\gg", "&#x2993;": "\\ll", "&#x2992;": "\\gg", "&#x2991;": "\\ll", "&#x2990;": "\\]", "&#x298F;": "\\]", "&#x298E;": "\\]", "&#x298D;": "\\[", "&#x298C;": "\\[", "&#x298B;": "\\]", "&#x298A;": "\\triangleright", "&#x2989;": "\\triangleleft", "&#x2988;": "|\\)", "&#x2987;": "\\(|", "&#x2986;": "|\\)", "&#x2985;": "\\(\\(", "&#x2984;": "|\\}", "&#x2983;": "\\{|", "&#x2980;": "\\||", "&#x27EF;": "\\left. \\right]", "&#x27EE;": "\\left[ \\right.", "&#x27ED;": "\\left. \\right]]", "&#x27EC;": "\\left[[ \\right.", "&#x27EB;": "\\gg", "&#x27EA;": "\\ll", "&#x27E9;": "\\rangle", "&#x27E8;": "\\langle", "&#x27E7;": "\\left. \\right]]", "&#x27E6;": "\\left[[ \\right.", "&#x2773;": "\\left.\\right)", "&#x2772;": "\\left(\\right.", "&#x232A;": "\\rangle", "&#x2329;": "\\langle", "&#x230B;": "\\rfloor", "&#x230A;": "\\lfloor", "&#x2309;": "\\rceil", "&#x2308;": "\\lceil", "&#x2016;": "\\parallel", "}": "\\left.\\right\\}", "{": "\\left\\{\\right.", "]": "\\left]\\right.", "[": "\\left[\\right.", ")": "\\left.\\right)", "(": "\\left(\\right.", "&#x201D;": '"', "&#x201C;": "``", "&#x2019;": "'", "&#x2018;": "`", "%CE%B1": "\\alpha", "%CE%B2": "\\beta", "%CE%B3": "\\gamma", "%CE%93": "\\Gamma", "%CE%B4": "\\delta", "%CE%94": "\\Delta", "%CF%B5": "\\epsilon", "%CE%B6": "\\zeta", "%CE%B7": "\\eta", "%CE%B8": "\\theta", "%CE%98": "\\Theta", "%CE%B9": "\\iota", "%CE%BA": "\\kappa", "%CE%BB": "\\lambda", "%CE%BC": "\\mu", "%CE%BD": "\\nu", "%CE%BF": "\\omicron", "%CF%80": "\\pi", "%CE%A0": "\\Pi", "%CF%81": "\\pho", "%CF%83": "\\sigma", "%CE%A3": "\\Sigma", "%CF%84": "\\tau", "%CF%85": "\\upsilon", "%CE%A5": "\\Upsilon", "%CF%95": "\\phi", "%CE%A6": "\\Phi", "%CF%87": "\\chi", "%CF%88": "\\psi", "%CE%A8": "\\Psi", "%CF%89": "\\omega", "%CE%A9": "\\Omega" }, h = { _: "\\underline", "\u23E1": "\\underbrace", "\u23E0": "\\overbrace", "\u23DF": "\\underbrace", "\u23DE": "\\overbrace", "\u23DD": "\\underbrace", "\u23DC": "\\overbrace", "\u23B5": "\\underbrace", "\u23B4": "\\overbrace", "\u20DC": "\\square", "\u20DB": "\\square", "\u2064": "", "\u2057": "''''", "\u203E": "\\overline", "\u2037": "```", "\u2036": "``", "\u2035": "`", "\u2034": "'''", "\u2033": "''", "\u201F": "``", "\u201E": ",,", "\u201B": "`", "\u201A": ",", "^": "\\hat", "\u02F7": "\\sim", "\u02DD": "\\sim", "\u02DC": "\\sim", "\u02DA": "\\circ", "\u02D9": "\\cdot", "\u02D8": " ", "\u02CD": "\\_", "\u02CB": "\u02CB", "\u02CA": "\u02CA", "\u02C9": "\u02C9", "\u02C7": "", "\u02C6": "\\hat", \u00BA: "o", "\xB9": "1", "\xB8": ",", "\xB4": "\xB4", "\xB3": "3", "\xB2": "2", "\xB0": "\\circ", "\xAF": "\\bar", \u00AA: "a", "\u219B": "\\nrightarrow", "\xA8": "\\cdot\\cdot", "~": "\\sim", "`": "`", "--": "--", "++": "++", "&": "\\&", "\u221C": "\\sqrt[4]{}", "\u221B": "\\sqrt[3]{}", "\u221A": "\\sqrt{}", "\u2146": "d", "\u2145": "\\mathbb{D}", "?": "?", "@": "@", "//": "//", "!!": "!!", "!": "!", "\u266F": "\\#", "\u266E": "", "\u266D": "", "\u2032": "'", "<>": "<>", "**": "\\star\\star", "\u2207": "\\nabla", "\u2202": "\\partial", "\u2299": "\\bigodot", "\xAC": "\\neg", "\u2222": "\\measuredangle", "\u2221": "\\measuredangle", "\u2220": "\\angle", "\xF7": "\\div", "/": "/", "\u2216": "\\backslash", "\\": "\\backslash", "%": "\\%", "\u2297": "\\bigotimes", "\xB7": "\\cdot", "\u2A3F": "\\coprod", "\u2A2F": "\\times", "\u22C5": "\\cdot", "\u22A1": "\\boxdot", "\u22A0": "\\boxtimes", "\u2062": "", "\u2061": "", "\u2043": "-", "\u2022": "\\cdot", ".": ".", "*": "\\star", "\u222A": "\\cup", "\u2229": "\\cap", "\u2210": "\\coprod", "\u220F": "\\prod", "\u2240": "", "\u2AFF": "", "\u2AFC": "\\mid\\mid\\mid", "\u2A09": "\\times", "\u2A08": "", "\u2A07": "", "\u2A06": "\\sqcup", "\u2A05": "\\sqcap", "\u2A02": "\\otimes", "\u2A00": "\\odot", "\u22C2": "\\cap", "\u22C1": "\\vee", "\u22C0": "\\wedge", "\u2A04": "\\uplus", "\u2A03": "\\cup", "\u22C3": "\\cup", "\u2A1C": "\\underline{\\int}", "\u2A1B": "\\overline{\\int}", "\u2A1A": "\\int", "\u2A19": "\\int", "\u2A18": "\\int", "\u2A17": "\\int", "\u2A16": "\\oint", "\u2A15": "\\oint", "\u2A14": "\\int", "\u2A13": "\\int", "\u2A12": "\\int", "\u2A11": "\\int", "\u2A10": "\\int", "\u2A0F": "\\bcancel{\\int}", "\u2A0E": "", "\u2A0D": "\\hcancel{\\int}", "\u2A0C": "\\iiiint", "\u2233": "\\oint", "\u2232": "\\oint", "\u2231": "\\int", "\u2230": "\\oiint", "\u222F": "\\oiint", "\u222E": "\\oint", "\u222B": "\\int", "\u2A01": "\\oplus", "\u2298": "\\oslash", "\u2296": "\\ominus", "\u2295": "\\oplus", "\u222D": "\\iiint", "\u222C": "\\iint", "\u2A0B": "", "\u2A0A": "", "\u2211": "\\sum", "\u229F": "\\boxminus", "\u229E": "\\boxplus", "\u2214": "\\dot{+}", "\u2213": "+-", "\u2212": "-", "\xB1": "\\pm", "-": "-", "+": "+", "\u2B46": "\\Rrightarrow", "\u2B45": "\\Lleftarrow", "\u29F4": ":\\rightarrow", "\u29EF": "", "\u29DF": "\\bullet-\\bullet", "\u299F": "\\angle", "\u299E": "\\measuredangle", "\u299D": "\\measuredangle", "\u299C": "\\perp", "\u299B": "\\measuredangle", "\u299A": "", "\u2999": "\\vdots", "\u297F": "", "\u297E": "", "\u297D": "\\prec", "\u297C": "\\succ", "\u297B": "\\underset{\\rightarrow}{\\supset}", "\u297A": "", "\u2979": "\\underset{\\rightarrow}{\\subset}", "\u2978": "\\underset{\\rightarrow}{>}", "\u2977": "", "\u2976": "\\underset{\\leftarrow}{<}", "\u2975": "\\underset{\\approx}{\\rightarrow}", "\u2974": "\\underset{\\sim}{\\rightarrow}", "\u2973": "\\underset{\\sim}{\\leftarrow}", "\u2972": "\\overset{\\sim}{\\rightarrow}", "\u2971": "\\overset{=}{\\rightarrow}", "\u2970": "", "\u296F": "", "\u296E": "", "\u296D": "\\overline{\\rightharpoondown}", "\u296C": "\\underline{\\rightharpoonup}", "\u296B": "\\overline{\\leftharpoondown}", "\u296A": "\\underline{\\leftharpoonup}", "\u2969": "\\rightleftharpoons", "\u2968": "\\rightleftharpoons", "\u2967": "\\rightleftharpoons", "\u2966": "\\rightleftharpoons", "\u2965": "\\Downarrow", "\u2964": "\\Rightarrow", "\u2963": "\\Uparrow", "\u2962": "\\Leftarrow", "\u2961": "\\downarrow", "\u2960": "\\uparrow", "\u295F": "\\rightarrow", "\u295E": "\\leftarrow", "\u295D": "\\downarrow", "\u295C": "\\uparrow", "\u295B": "\\rightarrow", "\u295A": "\\leftarrow", "\u2959": "\\downarrow", "\u2958": "\\uparrow", "\u2957": "\\rightarrow", "\u2956": "\\leftarrow", "\u2955": "\\downarrow", "\u2954": "\\uparrow", "\u2953": "\\rightarrow", "\u2952": "\\leftarrow", "\u2951": "\\updownarrow", "\u2950": "\\leftrightarrow", "\u294F": "\\updownarrow", "\u294E": "\\leftrightarrow", "\u294D": "\\updownarrow", "\u294C": "\\updownarrow", "\u294B": "\\leftrightarrow", "\u294A": "\\leftrightarrow", "\u2949": "", "\u2948": "\\leftrightarrow", "\u2947": "\\nrightarrow", "\u2946": "", "\u2945": "", "\u2944": "\\rightleftarrows", "\u2943": "\\leftrightarrows", "\u2942": "\\rightleftarrows", "\u2941": "\\circlearrowright", "\u2940": "\\circlearrowleft", "\u293F": "\\rightarrow", "\u293E": "\\leftarrow", "\u293D": "\\leftarrow", "\u293C": "\\rightarrow", "\u293B": "\\rightarrow", "\u293A": "\\leftarrow", "\u2939": "\\downarrow", "\u2938": "\\downarrow", "\u2937": "\\Rsh", "\u2936": "\\Lsh", "\u2935": "\\downarrow", "\u2934": "\\uparrow", "\u2933": "\\rightarrow", "\u2932": "\\leftarrow", "\u2931": " ", "\u2930": " ", "\u292F": " ", "\u292E": " ", "\u292D": " ", "\u292C": "\\times", "\u292B": "\\times", "\u292A": " ", "\u2929": " ", "\u2928": " ", "\u2927": " ", "\u2926": " ", "\u2925": " ", "\u2924": " ", "\u2923": " ", "\u2922": " ", "\u2921": " ", "\u2920": "\\mapsto\\cdot", "\u291F": "\\cdot\\leftarrow", "\u291E": "\\rightarrow\\cdot", "\u291D": "\\leftarrow", "\u291C": "\\rightarrow", "\u291B": "\\leftarrow", "\u291A": "\\rightarrow", "\u2919": "\\leftarrow", "\u2918": "\\rightarrow", "\u2917": "\\rightarrow", "\u2916": "\\rightarrow", "\u2915": "\\rightarrow", "\u2914": "\\rightarrow", "\u2913": "\\downarrow", "\u2912": "\\uparrow", "\u2911": "\\rightarrow", "\u2910": "\\rightarrow", "\u290F": "\\rightarrow", "\u290E": "\\leftarrow", "\u290D": "\\rightarrow", "\u290C": "\\leftarrow", "\u290B": "\\Downarrow", "\u290A": "\\Uparrow", "\u2909": "\\uparrow", "\u2908": "\\downarrow", "\u2907": "\\Rightarrow", "\u2906": "\\Leftarrow", "\u2905": "\\mapsto", "\u2904": "\\nLeftrightarrow", "\u2903": "\\nRightarrow", "\u2902": "\\nLeftarrow", "\u2901": "\\rightsquigarrow", "\u2900": "\\rightsquigarrow", "\u27FF": "\\rightsquigarrow", "\u27FE": "\\Rightarrow", "\u27FD": "\\Leftarrow", "\u27FC": "\\mapsto", "\u27FB": "\\leftarrow", "\u27FA": "\\Longleftrightarrow", "\u27F9": "\\Longrightarrow", "\u27F8": "\\Longleftarrow", "\u27F7": "\\leftrightarrow", "\u27F6": "\\rightarrow", "\u27F5": "\\leftarrow", "\u27F1": "\\Downarrow", "\u27F0": "\\Uparrow", "\u22B8": "\\rightarrow", "\u21FF": "\\leftrightarrow", "\u21FE": "\\rightarrow", "\u21FD": "\\leftarrow", "\u21FC": "\\nleftrightarrow", "\u21FB": "\\nrightarrow", "\u21FA": "\\nleftarrow", "\u21F9": "\\nleftrightarrow", "\u21F8": "\\nrightarrow", "\u21F7": "\\nleftarrow", "\u21F6": "\\Rrightarrow", "\u21F5": "", "\u21F4": "\\rightarrow", "\u21F3": "\\Updownarrow", "\u21F2": "\\searrow", "\u21F1": "\\nwarrow", "\u21F0": "\\Leftarrow", "\u21EF": "\\Uparrow", "\u21EE": "\\Uparrow", "\u21ED": "\\Uparrow", "\u21EC": "\\Uparrow", "\u21EB": "\\Uparrow", "\u21EA": "\\Uparrow", "\u21E9": "\\Downarrow", "\u21E8": "\\Rightarrow", "\u21E7": "\\Uparrow", "\u21E6": "\\Leftarrow", "\u21E5": "\\rightarrow", "\u21E4": "\\leftarrow", "\u21E3": "\\downarrow", "\u21E2": "\\rightarrow", "\u21E1": "\\uparrow", "\u21E0": "\\leftarrow", "\u21DF": "\\downarrow", "\u21DE": "\\uparrow", "\u21DD": "\\rightsquigarrow", "\u21DC": "\\leftarrow", "\u21DB": "\\Rrightarrow", "\u21DA": "\\Lleftarrow", "\u21D9": "\\swarrow", "\u21D8": "\\searrow", "\u21D7": "\\nearrow", "\u21D6": "\\nwarrow", "\u21D5": "\\Updownarrow", "\u21D4": "\\Leftrightarrow", "\u21D3": "\\Downarrow", "\u21D2": "\\Rightarrow", "\u21D1": "\\Uparrow", "\u21D0": "\\Leftarrow", "\u21CF": "\\nRightarrow", "\u21CE": "\\nLeftrightarrow", "\u21CD": "\\nLeftarrow", "\u21CC": "\\rightleftharpoons", "\u21CB": "\\leftrightharpoons", "\u21CA": "\\downdownarrows", "\u21C9": "\\rightrightarrows", "\u21C8": "\\upuparrows", "\u21C7": "\\leftleftarrows", "\u21C6": "\\leftrightarrows", "\u21C5": "", "\u21C4": "\\rightleftarrows", "\u21C3": "\\downharpoonleft", "\u21C2": "\\downharpoonright", "\u21C1": "\\rightharpoondown", "\u21C0": "\\rightharpoonup", "\u21BF": "\\upharpoonleft", "\u21BE": "\\upharpoonright", "\u21BD": "\\leftharpoondown", "\u21BC": "\\leftharpoonup", "\u21BB": "\\circlearrowright", "\u21BA": "\\circlearrowleft", "\u21B9": "\\leftrightarrows", "\u21B8": "\\overline{\\nwarrow}", "\u21B7": "\\curvearrowright", "\u21B6": "\\curvearrowleft", "\u21B5": "\\swarrow", "\u21B4": "\\searrow", "\u21B3": "\\Rsh", "\u21B2": "\\Lsh", "\u21B1": "\\Rsh", "\u21B0": "\\Lsh", "\u21AF": "\\swarrow", "\u21AE": "", "\u21AD": "\\leftrightsquigarrow", "\u21AC": "\\looparrowright", "\u21AB": "\\looparrowleft", "\u21AA": "\\hookrightarrow", "\u21A9": "\\hookleftarrow", "\u21A8": "\\underline{\\updownarrow}", "\u21A7": "\\downarrow", "\u21A6": "\\mapsto", "\u21A5": "\\uparrow", "\u21A4": "\\leftarrowtail", "\u21A3": "\\rightarrowtail", "\u21A2": "\\leftarrowtail", "\u21A1": "\\downarrow", "\u21A0": "\\twoheadrightarrow", "\u219F": "\\uparrow", "\u219E": "\\twoheadleftarrow", "\u219D": "\\nearrow", "\u219C": "\\nwarrow", "\u219A": "", "\u2199": "\\swarrow", "\u2198": "\\searrow", "\u2197": "\\nearrow", "\u2196": "\\nwarrow", "\u2195": "\\updownarrow", "\u2194": "\\leftrightarrow", "\u2193": "\\downarrow", "\u2192": "\\rightarrow", "\u2191": "\\uparrow", "\u2190": "\\leftarrow", "|||": "\\left|||\\right.", "||": "\\left\\|\\right.", "|": "\\mid", "\u2AFE": "", "\u2AFD": "//", "\u2AFB": "///", "\u2AFA": "", "\u2AF9": "", "\u2AF8": "", "\u2AF7": "", "\u2AF6": "\\vdots", "\u2AF5": "", "\u2AF4": "", "\u2AF3": "", "\u2AF2": "\\nparallel", "\u2AF1": "", "\u2AF0": "", "\u2AEF": "", "\u2AEE": "\\bcancel{\\mid}", "\u2AED": "", "\u2AEC": "", "\u2AEB": "", "\u2AEA": "", "\u2AE9": "", "\u2AE8": "\\underline{\\perp}", "\u2AE7": "\\overline{\\top}", "\u2AE6": "", "\u2AE5": "", "\u2AE4": "", "\u2AE3": "", "\u2AE2": "", "\u2AE1": "", "\u2AE0": "\\perp", "\u2ADF": "\\top", "\u2ADE": "\\dashv", "\u2ADD\u0338": "", "\u2ADD": "", "\u2ADB": "\\pitchfork", "\u2ADA": "", "\u2AD9": "", "\u2AD8": "", "\u2AD7": "", "\u2AD6": "", "\u2AD5": "", "\u2AD4": "", "\u2AD3": "", "\u2AD2": "", "\u2AD1": "", "\u2AD0": "", "\u2ACF": "", "\u2ACE": "", "\u2ACD": "", "\u2ACC": "\\underset{\\neq}{\\supset}", "\u2ACB": "\\underset{\\neq}{\\subset}", "\u2ACA": "\\underset{\\approx}{\\supset}", "\u2AC9": "\\underset{\\approx}{\\subset}", "\u2AC8": "\\underset{\\sim}{\\supset}", "\u2AC7": "\\underset{\\sim}{\\subset}", "\u2AC6": "\\supseteqq", "\u2AC5": "\\subseteqq", "\u2AC4": "\\dot{\\supseteq}", "\u2AC3": "\\dot{\\subseteq}", "\u2AC2": "\\underset{\\times}{\\supset}", "\u2AC1": "\\underset{\\times}{\\subset}", "\u2AC0": "\\underset{+}{\\supset}", "\u2ABF": "\\underset{+}{\\subset}", "\u2ABE": "", "\u2ABD": "", "\u2ABC": "\\gg ", "\u2ABB": "\\ll", "\u2ABA": "\\underset{\\cancel{\\approx}}{\\succ}", "\u2AB9": "\\underset{\\cancel{\\approx}}{\\prec}", "\u2AB8": "\\underset{\\approx}{\\succ}", "\u2AB7": "\\underset{\\approx}{\\prec}", "\u2AB6": "\\underset{\\cancel{=}}{\\succ}", "\u2AB5": "\\underset{\\cancel{=}}{\\prec}", "\u2AB4": "\\underset{=}{\\succ}", "\u2AB3": "\\underset{=}{\\prec}", "\u2AB2": "", "\u2AB1": "", "\u2AAE": "", "\u2AAD": "\\underline{\\hcancel{>}}", "\u2AAC": "\\underline{\\hcancel{>}}", "\u2AAB": "\\hcancel{>}", "\u2AAA": "\\hcancel{<}", "\u2AA9": "", "\u2AA8": "", "\u2AA7": "\\vartriangleright", "\u2AA6": "\\vartriangleleft", "\u2AA5": "><", "\u2AA4": "><", "\u2AA3": "\\underline{\\ll}", "\u2AA2\u0338": "\\cancel{\\gg}", "\u2AA2": "\\gg", "\u2AA1\u0338": "\\cancel{\\ll}", "\u2AA1": "\\ll", "\u2AA0": "\\overset{\\sim}{\\geqq}", "\u2A9F": "\\overset{\\sim}{\\leqq}", "\u2A9E": "\\overset{\\sim}{>}", "\u2A9D": "\\overset{\\sim}{<}", "\u2A9C": "", "\u2A9B": "", "\u2A9A": "\\overset{=}{>}", "\u2A99": "\\overset{=}{<}", "\u2A98": "", "\u2A97": "", "\u2A96": "", "\u2A95": "", "\u2A94": "", "\u2A93": "", "\u2A92": "\\underset{=}{\\gtrless}", "\u2A91": "\\underset{=}{\\lessgtr}", "\u2A90": "\\underset{<}{\\gtrsim}", "\u2A8F": "\\underset{>}{\\lesssim}", "\u2A8E": "\\underset{\\simeq}{>}", "\u2A8D": "\\underset{\\simeq}{<}", "\u2A8C": "\\gtreqqless", "\u2A8B": "\\lesseqqgtr", "\u2A8A": "\\underset{\\cancel{\\approx}}{>}", "\u2A89": "\\underset{\\approx}{<}", "\u2A86": "\\underset{\\approx}{>}", "\u2A85": "\\underset{\\approx}{<}", "\u2A84": "", "\u2A83": "", "\u2A82": "", "\u2A81": "", "\u2A80": "", "\u2A7F": "", "\u2A7E\u0338": "\\bcancel{\\geq}", "\u2A7E": "\\geq", "\u2A7D\u0338": "\\bcancel{\\leq}", "\u2A7D": "\\leq", "\u2A7C": "", "\u2A7B": "", "\u2A7A": "", "\u2A79": "", "\u2A78": "\\overset{\\dots}{\\equiv}", "\u2A77": "", "\u2A76": "===", "\u2A75": "==", "\u2A74": "::=", "\u2A73": "", "\u2A72": "\\underset{=}{+}", "\u2A71": "\\overset{=}{+}", "\u2A70": "\\overset{\\approx}{=}", "\u2A6F": "\\overset{\\wedge}{=}", "\u2A6E": "\\overset{*}{=}", "\u2A6D": "\\dot{\\approx}", "\u2A6C": "", "\u2A6B": "", "\u2A6A": "\\dot{\\sim}", "\u2A69": "", "\u2A68": "", "\u2A67": "\\dot{\\equiv}", "\u2A66": "\\underset{\\cdot}{=}", "\u2A65": "", "\u2A64": "", "\u2A63": "\\underset{=}{\\vee}", "\u2A62": "\\overset{=}{\\vee}", "\u2A61": "ul(vv)", "\u2A60": "\\underset{=}{\\wedge}", "\u2A5F": "\\underline{\\wedge}", "\u2A5E": "\\overset{=}{\\wedge}", "\u2A5D": "\\hcancel{\\vee}", "\u2A5C": "\\hcancel{\\wedge}", "\u2A5B": "", "\u2A5A": "", "\u2A59": "", "\u2A58": "\\vee", "\u2A57": "\\wedge", "\u2A56": "", "\u2A55": "", "\u2A54": "", "\u2A53": "", "\u2A52": "\\dot{\\vee}", "\u2A51": "\\dot{\\wedge}", "\u2A50": "", "\u2A4F": "", "\u2A4E": "", "\u2A4D": "\\overline{\\cap}", "\u2A4C": "\\overline{\\cup}", "\u2A4B": "", "\u2A4A": "", "\u2A49": "", "\u2A48": "", "\u2A47": "", "\u2A46": "", "\u2A45": "", "\u2A44": "", "\u2A43": "\\overline{\\cap}", "\u2A42": "\\overline{\\cup}", "\u2A41": "", "\u2A40": "", "\u2A3E": "", "\u2A3D": "\\llcorner", "\u2A3C": "\\lrcorner", "\u2A3B": "", "\u2A3A": "", "\u2A39": "", "\u2A38": "", "\u2A37": "", "\u2A36": "\\hat{\\otimes}", "\u2A35": "", "\u2A34": "", "\u2A33": "", "\u2A32": "\\underline{\\times}", "\u2A31": "\\underline{\\times}", "\u2A30": "\\dot{\\times}", "\u2A2E": "\\bigodot", "\u2A2D": "\\bigodot", "\u2A2C": "", "\u2A2B": "", "\u2A2A": "", "\u2A29": "", "\u2A28": "", "\u2A27": "", "\u25FB": "\\Box", "\u2A26": "\\underset{\\sim}{+}", "\u2A25": "\\underset{\\circ}{+}", "\u2A24": "\\overset{\\sim}{+}", "\u2A23": "\\hat{+}", "\u2A22": "\\dot{+}", "\u2A21": "\\upharpoonright", "\u2A20": ">>", "\u2A1F": "", "\u2A1E": "\\triangleleft", "\u2A1D": "\\bowtie", "\u29FF": "", "\u29FE": "+", "\u29FB": "\\hcancel{|||}", "\u29FA": "\\hcancel{||}", "\u29F9": "\\backslash", "\u29F8": "/", "\u29F7": "hcancel{\backslash}", "\u29F6": "", "\u29F5": "\\backslash", "\u29F2": "\\Phi", "\u29F1": "", "\u29F0": "", "\u29EE": "", "\u29ED": "", "\u29EC": "", "\u29EB": "\\lozenge", "\u29EA": "", "\u29E9": "", "\u29E8": "", "\u29E7": "\\ddagger", "\u29E2": "\\sqcup\\sqcup", "\u29E1": "", "\u29E0": "\\square", "\u29DE": "", "\u29DD": "", "\u29DC": "", "\u29DB": "\\{\\{", "\u29D9": "\\{", "\u29D8": "\\}", "\u29D7": "", "\u29D6": "", "\u29D5": "\\bowtie", "\u29D4": "\\bowtie", "\u29D3": "\\bowtie", "\u29D2": "\\bowtie", "\u29D1": "\\bowtie", "\u29D0\u0338": "| \\not\\triangleright", "\u29D0": "| \\triangleright", "\u29CF\u0338": "\\not\\triangleleft |", "\u29CF": "\\triangleleft |", "\u29CE": "", "\u29CD": "\\triangle", "\u29CC": "", "\u29CB": "\\underline{\\triangle}", "\u29CA": "\\dot{\\triangle}", "\u29C9": "", "\u29C8": "\\boxed{\\circ}", "\u29C7": "\\boxed{\\circ}", "\u29C6": "\\boxed{\\rightarrow}", "\u29C5": "\\bcancel{\\square}", "\u29C4": "\\cancel{\\square}", "\u29C3": "\\odot", "\u29C2": "\\odot", "\u29BF": "\\odot", "\u29BE": "\\odot", "\u29BD": "\\varnothing", "\u29BC": "\\oplus", "\u29BB": "\\otimes", "\u29BA": "", "\u29B9": "\\varnothing", "\u29B8": "\\varnothing", "\u29B7": "\\ominus", "\u29B6": "\\ominus", "\u29B5": "\\ominus", "\u29B4": "\\vec{\\varnothing}", "\u29B3": "\\vec{\\varnothing}", "\u29B2": "\\dot{\\varnothing}", "\u29B1": "\\overline{\\varnothing}", "\u29B0": "\\varnothing", "\u29AF": "\\measuredangle", "\u29AE": "\\measuredangle", "\u29AD": "\\measuredangle", "\u29AC": "\\measuredangle", "\u29AB": "\\measuredangle", "\u29AA": "\\measuredangle", "\u29A9": "\\measuredangle", "\u29A8": "\\measuredangle", "\u29A7": "", "\u29A6": "", "\u29A5": "", "\u29A4": "", "\u29A3": "\\ulcorner", "\u29A2": "\\measuredangle", "\u29A1": "\\not\\lor", "\u29A0": "\\bcancel{>}", "\u2982": ":", "\u2981": "\\cdot", "\u2758": "\\mid", "\u25B2": "\\bigtriangleup", "\u22FF": "\\Epsilon", "\u22FE": "\\overline{\\ni}", "\u22FD": "\\overline{\\ni}", "\u22FC": "\\in", "\u22FB": "\\in", "\u22FA": "\\in", "\u22F9": "\\underline{\\in}", "\u22F8": "\\underline{\\in}", "\u22F7": "\\overline{\\in}", "\u22F6": "\\overline{\\in}", "\u22F5": "\\dot{\\in}", "\u22F4": "\\in", "\u22F3": "\\in", "\u22F2": "\\in", "\u22F0": "\\ddots", "\u0589": ":", "\u22E9": "\\underset{\\sim}{\\succ}", "\u22E8": "\\underset{\\sim}{\\prec}", "\u22E7": "\\underset{\\not\\sim}{>}", "\u22E6": "\\underset{\\not\\sim}{<}", "\u22E5": "\\not\\sqsupseteq", "\u22E4": "\\not\\sqsubseteq", "\u22E3": "\\not\\sqsupseteq", "\u22E2": "\\not\\sqsubseteq", "\u22E1": "\\nsucc", "\u22E0": "\\nprec", "\u22DF": "\\succ", "\u22DE": "\\prec", "\u22DD": "\\overline{>}", "\u22DC": "\\overline{<}", "\u22DB": "\\underset{>}{\\leq}", "\u22DA": "\\underset{<}{\\geq}", "\u22D5": "\\#", "\u22D3": "\\cup", "\u22D2": "\\cap", "\u22D1": "\\supset", "\u22D0": "\\subset", "\u22CF": "\\wedge", "\u22CE": "\\vee", "\u22CD": "\\simeq", "\u22C8": "\\Join", "\u22C7": "\\ast", "\u22C6": "\\star", "\u22C4": "\\diamond", "\u22BF": "\\triangle", "\u22BE": "\\measuredangle", "\u22BD": "\\overline{\\lor}", "\u22BC": "\\overline{\\land}", "\u22BB": "\\underline{\\lor}", "\u22BA": "\\top", \u571F: "\\pm", \u5341: "+", "\u22B9": "", "\u22B7": "\\circ\\multimap", "\u22B6": "\\circ\\multimap", "\u22B3": "\\triangleright", "\u22B2": "\\triangleleft", "\u22B1": "\\succ", "\u22B0": "\\prec", "\u22AB": "|\\models", "\u22AA": "|\\models", "\u22A7": "\\models", "\u22A6": "\\vdash", "\u229D": "\\ominus", "\u229C": "\\ominus", "\u229B": "\\odot", "\u229A": "\\odot", "\u2294": "\\sqcup", "\u2293": "\\sqcap", "\u2292": "\\sqsupseteq", "\u2291": "\\sqsubseteq", "\u2290\u0338": "\\not\\sqsupset", "\u2290": "\\sqsupset", "\u228F\u0338": "\\not\\sqsubset", "\u228F": "\\sqsubset", "\u228E": "\\cup", "\u228D": "\\cup", "\u228C": "\\cup", "\u227F\u0338": "\\not\\succsim", "\u227F": "\\succsim", "\u227E": "\\precsim", "\u2279": "\\not\\overset{>}{<}", "\u2278": "\\not\\overset{>}{<}", "\u2277": "\\overset{>}{<}", "\u2276": "\\overset{<}{>}", "\u2275": "\\not\\geg", "\u2274": "\\not\\leq", "\u2273": "\\geg", "\u2272": "\\leq", "\u226C": "", "\u2267": "\\geqq", "\u2266\u0338": "\\not\\leq", "\u2266": "\\leq", "\u2263": "\\overset{=}{=} ", "\u225E": "\\overset{m}{=} ", "\u225D": "\\overset{def}{=}", "\u2258": "=", "\u2256": "=", "\u2255": "=:", "\u2253": "\\doteq", "\u2252": "\\doteq", "\u2251": "\\doteq", "\u2250": "\\doteq", "\u224F\u0338": "", "\u224F": "", "\u224E\u0338": "", "\u224E": "", "\u224C": "\\approx", "\u224B": "\\approx", "\u224A": "\\approx", "\u2242\u0338": "\\neq", "\u2242": "=", "\u223F": "\\sim", "\u223E": "\\infty", "\u223D\u0331": "\\sim", "\u223D": "\\sim", "\u223B": "\\sim", "\u223A": ":-:", "\u2239": "-:", "\u2238": "\\bot", "\u2237": "::", "\u2236": ":", "\u2223": "\\mid", "\u221F": "\\llcorner", "\u2218": "\\circ", "\u2217": "*", "\u2215": "/", "\u220E": "\\square", "\u220D": "\\ni", "\u220A": "\\in", "\u2206": "\\Delta", "\u2044": "/", "\u2AB0\u0338": "\\nsucceq", "\u2AB0": "\\succeq", "\u2AAF\u0338": "\\npreceq", "\u2AAF": "\\preceq", "\u2A88": "\\ngeqslant", "\u2A87": "\\nleqslant", "\u29F3": "\\Phi", "\u29E6": "\\models", "\u29E5": "\\not\\equiv", "\u29E4": "\\approx\\neq", "\u29E3": "\\neq", "\u29C1": "\\circle", "\u29C0": "\\circle", "\u25E6": "\\circle", "\u25D7": "\\circle", "\u25D6": "\\circle", "\u25CF": "\\circle", "\u25CE": "\\circledcirc", "\u25CD": "\\circledcirc", "\u25CC": "\\circledcirc", "\u25C9": "\\circledcirc", "\u25C8": "\\diamond", "\u25C7": "\\diamond", "\u25C6": "\\diamond", "\u25C5": "\\triangleleft", "\u25C4": "\\triangleleft", "\u25C3": "\\triangleleft", "\u25C2": "\\triangleleft", "\u25C1": "\\triangleleft", "\u25C0": "\\triangleleft", "\u25BF": "\\triangledown", "\u25BE": "\\triangledown", "\u25BD": "\\triangledown", "\u25BC": "\\triangledown", "\u25B9": "\\triangleright", "\u25B8": "\\triangleright", "\u25B7": "\\triangleright", "\u25B6": "\\triangleright", "\u25B5": "\\triangle", "\u25B4": "\\triangle", "\u25B3": "\\triangle", "\u25B1": "\\square", "\u25B0": "\\blacksquare", "\u25AF": "\\square", "\u25AE": "\\blacksquare", "\u25AD": "\\square", "\u25AB": "\\square", "\u25AA": "\\square", "\u25A1": "\\square", "\u25A0": "\\blacksquare", "\u22ED": "\\not\\triangleright", "\u22EC": "\\not\\triangleleft", "\u22EB": "\\not\\triangleright", "\u22EA": "\\not\\triangleleft", "\u22D9": "\\ggg", "\u22D8": "\\lll", "\u22D7": "*>", "\u22D6": "<*", "\u22D4": "\\pitchfork", "\u22CC": "", "\u22CB": "\\bowtie", "\u22CA": "\\ltimes", "\u22C9": "\\rtimes", "\u22B5": "\\triangleright", "\\triangleleft": "", "\u22A5": "\\bot", "\u2281": "\\nsucc", "\u2280": "\\preceq", "\u227D": "\\succeq", "\u227C": "\\preceq", "\u227B": "\\succ", "\u227A": "\\prec", "\u2271": "\\geq/", "\u2270": "\\leq/", "\u226D": "\\neq", "\u226B\u0338": "\\not\\gg", "\u226B": "\\gg", "\u226A\u0338": "\\not\\ll", "\u226A": "\\ll", "\u2269": "\\ngeqslant", "\u2268": "\\nleqslant", "\u2261": "\\equiv", "\u225F": "\\doteq", "\u225C": "\\triangleq", "\u225B": "\\doteq", "\u225A": "\\triangleq", "\u2259": "\\triangleq", "\u2257": "\\doteq", "\u2254": ":=", "\u224D": "\\asymp", "\u2247": "\\ncong", "\u2246": "\\ncong", "\u2245": "\\cong", "\u2244": "\\not\\simeq", "\u2243": "\\simeq", "\u2241": "\\not\\sim", "\u2226": "\\not\\parallel", "\u2225": "\\parallel", "\u2224": "\\not|", "\u221D": "\\propto", "==": "==", "=": "=", ":=": ":=", "/=": "=", "-=": "-=", "+=": "+=", "*=": "*=", "!=": "!=", "\u2260": "\\neq", "\u2262": "\\equiv /", "\u2249": "\\approx /", "\u223C": "\\sim", "\u2248": "\\approx", "\u226E": "</", "<": "<", "\u226F": ">/", ">=": ">=", ">": ">", "\u2265": "\\geq", "\u2264": "\\leq", "<=": "<=", "\u228B": "\\supsetneq", "\u228A": "\\subsetneq", "\u2289": "\\nsupseteq", "\u2288": "\\nsubseteq", "\u2287": "\\supseteq", "\u2286": "\\subseteq", "\u2285": "\\not\\supset", "\u2284": "\\not\\subset", "\u2283\u20D2": "\\supset |", "\u2283": "\\supset", "\u2282\u20D2": "\\subset |", "\u2282": "\\subset", "\u220C": "\\not\\in", "\u2209": "\\notin", "\u2208": "\\in", "\u2201": "C", "\u2204": "\\nexists", "\u2203": "\\exists", "\u2200": "\\forall", "\u2227": "\\land", "&&": "\\&\\&", "\u2228": "\\lor", "\u22AF": "\\cancel{\\vDash}", "\u22AE": "\\cancel{\\Vdash}", "\u22AD": "\\nvDash", "\u22AC": "\\nvDash", "\u22A9": "\\Vdash", "\u22A8": "\\vDash", "\u22A4": "\\top", "\u22A3": "\\dashv", "\u22A2": "\\vdash", "\u220B": "\\ni", "\u22F1": "\\ddots", "\u22EF": "\\hdots", "\u22EE": "\\vdots", "\u03F6": "\\ni", ":": ":", "...": "\\cdots", "..": "..", "->": "->", "\u2235": "\\because", "\u2234": "\\therefore ", "\u2063": "", ",": ",", ";": ";", "\u29FD": "\\}", "\u29FC": "\\{", "\u2998": "\\]", "\u2997": "\\[", "\u2996": "\\ll", "\u2995": "\\gg", "\u2994": "\\gg", "\u2993": "\\ll", "\u2992": "\\gg", "\u2991": "\\ll", "\u2990": "\\]", "\u298F": "\\]", "\u298E": "\\]", "\u298D": "\\[", "\u298C": "\\[", "\u298B": "\\]", "\u298A": "\\triangleright", "\u2989": "\\triangleleft", "\u2988": "|\\)", "\u2987": "\\(|", "\u2986": "|\\)", "\u2985": "\\(\\(", "\u2984": "|\\}", "\u2983": "\\{|", "\u2980": "\\||", "\u27EF": "\\left. \\right]", "\u27EE": "\\left[ \\right.", "\u27ED": "\\left. \\right]]", "\u27EC": "\\left[[ \\right.", "\u27EB": "\\gg", "\u27EA": "\\ll", "\u27E7": "\\)|", "\u27E6": "\\(|", "\u2773": "\\left.\\right)", "\u2772": "\\left(\\right.", "\u232A": "\\rangle", "\u2329": "\\langle", "\u230B": "\\rfloor", "\u230A": "\\lfloor", "\u2309": "\\rceil", "\u2308": "\\lceil", "\u2016": "\\parallel", "}": "\\left.\\right\\}", "{": "\\left\\{\\right.", "]": "\\left]\\right.", "[": "\\left[\\right.", ")": "\\left.\\right)", "(": "\\left(\\right.", "\u201D": '\\"', "\u201C": "\\text{``}", "\u2019": "'", "\u2018": "`", \u03B1: "\\alpha", \u03B2: "\\beta", \u03B3: "\\gamma", \u0393: "\\Gamma", \u03B4: "\\delta", \u0394: "\\Delta", "\u03F5": "\\epsilon", \u03B6: "\\zeta", \u03B7: "\\eta", \u03B8: "\\theta", \u0398: "\\Theta", \u03B9: "\\iota", \u03BA: "\\kappa", \u03BB: "\\lambda", \u03BD: "\\nu", \u03BF: "\\omicron", \u03C0: "\\pi", \u03A0: "\\Pi", \u03C1: "\\rho", \u03C3: "\\sigma", \u03A3: "\\Sigma", \u03C4: "\\tau", \u03C5: "\\upsilon", \u03A5: "\\Upsilon", \u03D5: "\\phi", \u03A6: "\\Phi", \u03C7: "\\chi", \u03C8: "\\psi", \u03A8: "\\Psi", \u03C9: "\\omega", \u03A9: "\\Omega", \u2126: "\\Omega", "\u2205": "\\emptyset", "\u27F2": "\\circlearrowleft", "\u27F3": "\\circlearrowright", "\xD7": "\\times", "\xBD": "\\dfrac{1}{2}", \u03BC: "\\mu", \u04E8: "\\theta", "\u2713": "\\checkmark", "\u27E9": "\\rangle", "\u27E8": "\\langle", "\xBC": "\\dfrac{1}{4}", "\u2026": "\\ldots", \u210F: "\\hbar", \u211C: "\\mathfrak{R}", \u0472: "\\theta", \u00D8: "\\emptyset", \u03F1: "\\varrho", \u0444: "\\phi", \u2107: "\\varepsilon", T: "T", "\u2219": "\\cdot", \u03A1: "P", "\u221E": "\\infty", \u1401: "\\nabla", \u019E: "\\eta", "\u207A": "^{+}", "\u207B": "^{-}", "\u207C": "^{=}", "\u207D": "^{(}", "\u207E": "^{)}", "\u3017": "\\)|", "\u3016": "\\langle", "\u037E": ";", "\u0D66": "\\circ", "\u2534": "\\perp", "\u2715": "\\times", "\u23BB": "-", "\xBB": "\\gg", "\u2B06": "\\uparrow", "\u2B07": "\\downarrow", "\u2B05": "\\leftarrow", "\u27A1": "\\rightarrow", "\u23BC": "-", "\u239C": "\\mid", "\u23A5": "\\mid", \u0127: "\\hbar", "\u2B95": "\\rightarrow", "\u30FB": "\\cdot", "\xA6": "\\mid", "\xA3": "\\pounds", "\xA5": "\\yen", "\u2717": "\\times", "\u2714": "\\checkmark", \u207F: "^{n}", "\xAB": "\\ll", \u0E40: "\\prime", "\u2020": "\\dagger", "\u2502": "\\mid", $: "\\$", "#": "\\#", "\u2103": "\\text{\\textdegree C}", "\u2109": "\\text{\\textdegree F}", "\u2588": "\\blacksquare", "\u2127": "\\mho", "\u2147": "\\text{e}", \u027C: "r", "\u2021": "\\ddagger", \u1F31: "i", \u03D2: "\\Upsilon", "\u{1D6FF}": "\\delta", "\u02F3": "\\cdot", \u0473: "\\theta", "\u{1D719}": "\\phi", \u041F: "\\prod", \u043E: "o", \u0452: "\\hbar", "\u0245": "\\Lambda", "\u0964": "\\mid", "\u20AC": "\\euro", \u1FE1: "\\bar{u}", \u03C6: "\\varphi", "\u023C": "c", "\u{1D7AE}": "\\epsilon", \u03A7: "\\mathsf{X}", "\u2099": "_{n}" }, p = { "&#xA0;": "\\textrm{ }", "&#x2203;": "\\exists", "&#x2200;": "\\forall", "&#x21D4;": "\\iff", "&#x21D2;": "=>", "&#xAC;": "\\neg", "&#x2124;": "\\mathbb{Z}", "&#x211D;": "\\mathbb{R}", "&#x211A;": "\\mathbb{Q}", "&#x2115;": "\\mathbb{N}", "&#x2102;": "CC", "&#x25A1;": "\\square", "&#x22C4;": "\\diamond", "&#x25B3;": "\\triangle", "&#x2322;": "\\frown", "&#x2220;": "\\angle", "&#x22F1;": "\\ddots", "&#x22EE;": "\\vdots", "&#x2235;": "\\because", "&#x2234;": "\\therefore", "&#x2135;": "\\aleph", "&#x2205;": "\\oslash", "&#xB1;": "\\pm", "&#x2207;": "\\nabla", "&#x2202;": "\\partial", "&#x222E;": "\\oint", "&#x222B;": "\\int", "&#x22C3;": "\\cup", "&#x222A;": "\\cup", "&#x22C2;": "\\cap", "&#x2229;": "\\cap", "&#x22C1;": "\\vee", "&#x2228;": "\\vee", "&#x22C0;": "\\wedge", "&#x2227;": "\\wedge", "&#x220F;": "\\prod", "&#x2211;": "\\sum", "&#x2299;": "\\bigodot", "&#x2297;": "\\bigoplus", "&#x2295;": "o+", "&#x2218;": "@", "&#x22C8;": "\\bowtie", "&#x22CA;": "\\rtimes", "&#x22C9;": "\\ltimes", "&#xF7;": "\\div", "&#xD7;": "\\times", "\\": "\\backslash", "&#x22C6;": "\\star", "&#x2217;": "\\star", "&#x22C5;": "\\cdot", "&#x3A9;": "\\Omega", "&#x3C9;": "\\omega", "&#x3A8;": "\\Psi", "&#x3C8;": "\\psi", "&#x3C7;": "\\chi", "&#x3C6;": "\\varphi", "&#x3A6;": "\\Phi", "&#x3D5;": "\\phi", "&#x3C5;": "\\upsilon", "&#x3C4;": "\\tau", "&#x3A3;": "\\Sigma", "&#x3C3;": "\\sigma", "&#x3C1;": "\\rho", "&#x3A0;": "\\Pi", "&#x3C0;": "\\pi", "&#x39E;": "\\Xi", "&#x3BE;": "\\xi", "&#x3BD;": "\\nu", "&#x3BC;": "\\mu", "&#x39B;": "\\Lambda", "&#x3BB;": "\\lambda", "&#x3BA;": "\\kappa", "&#x3B9;": "\\iota", "&#x3D1;": "\\vartheta", "&#x398;": "\\Theta", "&#x3B8;": "\\theta", "&#x3B7;": "\\eta", "&#x3B6;": "\\zeta", "&#x25B;": "\\varepsilon", "&#x3B5;": "\\epsilon", "&#x394;": "\\Delta", "&#x3B4;": "\\delta", "&#x393;": "\\Gamma", "&#x3B3;": "\\gamma", "&#x3B2;": "\\beta", "&#x3B1;": "\\alpha", "&#x221E;": "\\infty", "\u202C": "\\text{\\textdir TRT}", "\u200E": "\\text{\\textdir LTR}" }, f = { " ": "\\textrm{ }", "\u2061": "", "\u2062": "", "\u2063": "", "\u2064": "", "\u2203": "\\exists", "\u2200": "\\forall", "\u21D4": "\\iff", "\u21D2": "\\Rightarrow", "\xAC": "\\neg", "\u25A1": "\\square", "\u22C4": "\\diamond", "\u25B3": "\\triangle", "\u2322": "\\frown", "\u2220": "\\angle", "\u22F1": "\\ddots", "\u22EE": "\\vdots", "\u2235": "\\because", "\u2234": "\\therefore", \u2135: "\\aleph", "\u2205": "\\emptyset", "\xB1": "\\pm", "\u2207": "\\nabla", "\u2202": "\\partial", "\u222E": "\\oint", "\u222B": "\\int", "\u22C3": "\\cup", "\u222A": "\\cup", "\u22C2": "\\cap", "\u2229": "\\cap", "\u22C1": "\\vee", "\u2228": "\\vee", "\u22C0": "\\wedge", "\u2227": "\\wedge", "\u220F": "\\prod", "\u2211": "\\sum", "\u2299": "\\bigodot", "\u2297": "\\bigoplus", "\u2295": "o+", "\u2218": "@", "\u22C8": "\\bowtie", "\u22CA": "\\rtimes", "\u22C9": "\\ltimes", "\xF7": "\\div", "\xD7": "\\times", "\\": "\\backslash", "\u22C6": "\\star", "\u2217": "\\star", "\u22C5": "\\cdot", \u03A9: "\\Omega", \u03C9: "\\omega", \u03A8: "\\Psi", \u03C8: "\\psi", \u03C7: "\\chi", \u03C6: "\\varphi", \u03A6: "\\Phi", \u03D5: "\\phi", \u03C5: "\\upsilon", \u03C4: "\\tau", \u03A3: "\\Sigma", \u03C3: "\\sigma", \u03C1: "\\rho", \u03A0: "\\Pi", \u03C0: "\\pi", \u039E: "\\Xi", \u03BE: "\\xi", \u03BD: "\\nu", \u03BC: "\\mu", \u039B: "\\Lambda", \u03BB: "\\lambda", \u03BA: "\\kappa", \u03B9: "\\iota", \u03D1: "\\vartheta", \u0398: "\\Theta", \u03B8: "\\theta", \u03B7: "\\eta", \u03B6: "\\zeta", \u025B: "\\varepsilon", \u03B5: "\\epsilon", \u0394: "\\Delta", \u03B4: "\\delta", \u0393: "\\Gamma", \u03B3: "\\gamma", \u03B2: "\\beta", \u03B1: "\\alpha", "\u221E": "\\infty", "\u03F5": "\\epsilon", \u00B5: "\\mu", "\xB2": "^{2}", \u0131: "\\imath", "\u220E": "\\blacksquare", \u0E21: "\\mathbf{m}", \u2126: "\\Omega", "\u27F2": "\\circlearrowleft", "\u27F3": "\\circlearrowright", \u0924: " ", "\xA5": "\\yen", "\u207D": "^{(}", "\u207E": "^{)}", \u00DF: "\\ss", \u040B: "\\hbar", "\u29B5": "\\ominus", "\u22BF": "\\bigtriangleup", "\u219B'": "\\nrightarrow", "\u2020": "\\dagger", \u0E40: "\\prime", \u767D: " ", "\u2FF1": " ", \u2138: "\\wp", \uD4F0: " ", \u207F: "^{n}", "\u2714": "\\checkmark", "\u2717": "\\times", "\xBD": "\\dfrac{1}{2}", \u04E8: "\\theta", "\u2713": "\\checkmark", "\u27E9": "\\rangle", "\u27E8": "\\langle", "\u2329": "\\langle", "\xBC": "\\dfrac{1}{4}", "\u2026": "\\ldots", \u210F: "\\hbar", \u211C: "\\mathfrak{R}", \u0472: "\\theta", \u00D8: "\\emptyset", \u03F1: "\\varrho", \u0444: "\\phi", T: "T", "\u2219": "\\cdot", \u03A1: "P", \u1401: "\\nabla", \u019E: "\\eta", \u0263: "\\gamma", \u045B: "\\hbar", \u0190: "\\varepsilon", "\u2145": "\\_{D}", "\u{1D706}": "\\lambda", "\u3017": "\\rangle", "\u3016": "\\langle", "\u037E": ";", "\u{1D465}": "x", "\u{1D466}": "y", "\u{1D467}": "z", "\u{1D456}": "i", "\u{1D457}": "j", "\u{1D458}": "k", "\u{1D45A}": "m", "\u{1D452}": "e", "\u{1D45F}": "r", \u0273: "\\eta", "\u{1D6FD}": "\\beta", "\u2375": "\\omega", "\u2118": "\\wp", "\u{1D70B}": "\\pi", \u0404: "\\epsilon", \u0454: "\\epsilon", "\u{1D700}": "\\epsilon", \u043F: "\\pi", \u039D: "\\nu", \u0275: "\\theta", "\u{1D713}": "\\psi", "\u03F4": "\\theta", \u0278: "\\phi", "\u04F6": "\\Gamma", \u026D: "\\ell", \u028B: "\\upsilon", "\u{1D6DF}": "\\varphi", "\u236C": "\\theta", \u0424: "\\Phi", "\u{1D711}": "\\varphi", "\u2148": "i", \u03BF: "o", \u01A1: "o", \u0192: "f", "\u2374": "\\rho", "\u{1F1FD}": "x", "\u{1D45D}": "p", "\u{1D45E}": "q", "\u{1D460}": "s", "\u{1D461}": "t", "\u{1D462}": "u", "\u{1D463}": "v", "\u{1D464}": "w", "\u{1D44E}": "a", "\u{1D44F}": "b", "\u{1D450}": "c", "\u{1D451}": "d", "\u{1D453}": "f", "\u{1D454}": "g", "\u{1D459}": "l", "\u{1D45B}": "n", "\u{1D45C}": "o", "\u{1D500}": "w", "\u{1D69F}": "v", \u1E41: "m", "\u0D66": "\\circ", "\u2534": "\\perp", "\u2715": "\\times", "\u2223": "\\mid", \u0553: "\\Phi", "\u239C": "\\mid", \u0127: "\\hbar", \u1348: " ", "\u29A8": "\\llbracket", \u1EBF: "\\hat{e}", "\xA2": "\\cent", "\u2939": "\\downarrow", "\u2938": "\\downarrow", "\u2937": "\\Rsh", "\u2936": "\\Lsh", "\u2935": "\\downarrow", "\u2934": "\\uparrow", "\u2933": "\\rightarrow", "|": "\\mid", "\u23A5": "\\mid", "\u2665": "\\heartsuit", \u041E: "0", \u03A5: "Y", \u0445: "x", "\u{1D4CF}": "z", "\u{1D4CE}": "y", "\u{1D4CD}": "x", \u0440: "p", \u0430: "a", "\xA3": "\\pounds", m: "m", "\u{1D6B5}": "\\Xi", "\u24EA": "\\textcircled{0}", "\u2460": "\\textcircled{1}", "\u2461": "\\textcircled{2}", "\u2462": "\\textcircled{3}", "\u2463": "\\textcircled{4}", "\u2464": "\\textcircled{5}", "\u2465": "\\textcircled{6}", "\u2466": "\\textcircled{7}", "\u2467": "\\textcircled{8}", "\u2468": "\\textcircled{9}", "\u2469": "\\textcircled{10}", "\u246A": "\\textcircled{11}", "\u246B": "\\textcircled{12}", "\u246C": "\\textcircled{13}", "\u246D": "\\textcircled{14}", "\u246E": "\\textcircled{15}", "\u246F": "\\textcircled{16}", "\u2470": "\\textcircled{17}", "\u2471": "\\textcircled{18}", "\u2472": "\\textcircled{19}", "\u2473": "\\textcircled{20}", "\u3251": "\\textcircled{21}", "\u3252": "\\textcircled{22}", "\u3253": "\\textcircled{23}", "\u3254": "\\textcircled{24}", "\u3255": "\\textcircled{25}", "\u3256": "\\textcircled{26}", "\u3257": "\\textcircled{27}", "\u3258": "\\textcircled{28}", "\u3259": "\\textcircled{29}", "\u325A": "\\textcircled{30}", "\u325B": "\\textcircled{31}", "\u325C": "\\textcircled{32}", "\u325D": "\\textcircled{33}", "\u325E": "\\textcircled{34}", "\u325F": "\\textcircled{35}", "\u32B1": "\\textcircled{36}", "\u32B2": "\\textcircled{37}", "\u32B3": "\\textcircled{38}", "\u32B4": "\\textcircled{39}", "\u32B5": "\\textcircled{40}", "\u32B6": "\\textcircled{41}", "\u32B7": "\\textcircled{42}", "\u32B8": "\\textcircled{43}", "\u32B9": "\\textcircled{44}", "\u32BA": "\\textcircled{45}", "\u32BB": "\\textcircled{46}", "\u32BC": "\\textcircled{47}", "\u32BD": "\\textcircled{48}", "\u32BE": "\\textcircled{49}", "\u32BF": "\\textcircled{50}", "&": "\\&", "\u2016": "\\parallel", "%": "\\%", "\u201C": "\\text{``}", $: "\\$", "#": "\\#", "\u2103": "\\text{\\textdegree C}", "\u2109": "\\text{\\textdegree F}", "\u2588": "\\blacksquare", "\u2127": "\\mho", "\u230B": "\\rfloor", "\u230A": "\\lfloor", "\u2309": "\\rceil", "\u2308": "\\lceil", \u2107: "\\varepsilon", "\u2147": "\\text{e}", \u027C: "r", "\u219B": "\\nrightarrow", "\u02C6": "\\hat{}", "\u203E": "\\overline", "\u2192": "\\rightarrow", "\u2021": "\\ddagger", "\u30FB": "\\cdot", "\u25B1": "\\square", "\u2206": "\\Delta", \u1F31: "i", "\u2221": "\\angle", \u03D2: "\\Upsilon", "\u2193": "\\downarrow", "\u2191": "\\uparrow", "\xBB": "\\gg", "\u22A4": "\\top", "\u29F8": "/", "\u{1D6FF}": "\\delta", "\u02F3": "\\cdot", "\u0589": ":", "\u29AA": "\\measuredangle", "\u29A9": "\\measuredangle", "\u29AB": "\\measuredangle", "\u2981": "\\cdot", \u0473: "\\theta", "\u29A2": "\\measuredangle", "\xB8": ",", "\u23BB": "\\overline", "\u27E6": "\\llbracket", "\u{1D719}": "\\phi", \u041F: "\\prod", \u043E: "o", "\u2248": "\\approx", "\u2264": "\\leq", \u0452: "\\hbar", "\u0245": "\\Lambda", \u571F: "\\pm", "\u23BC": "-", \u5341: "+", "\u2260": "\\neq", "\u2190": "\\leftarrow", "\u0964": "\\mid", "\u20AC": "\\euro", "\u02D8": " ", \u1FE1: "\\bar{u}", "\u2225": "\\parallel", "\u2194": "\\leftrightarrow", "\u221A": "\\sqrt{}", "\u023C": "c", "\u{1D7AE}": "\\epsilon", "\xB7": "\\cdot", "\u29AC": "\\measuredangle", "\u29AE": "\\measuredangle", "\u29AD": "\\measuredangle", "\xAB": "\\ll", \u03A7: "\\mathsf{X}", "\u2502": "\\mid", "\u232A": "\\rangle", "\u2099": "_{n}", "\u25AB": "\\square", "\u25CF": "\\circle", "\u201D": '\\"' }, g = /* @__PURE__ */ new Set(["||", "\u2016", "\u2225"]), x = ["\\hat", "\\bar", "\\underbrace", "\\overbrace"], b = { "\u2080": "_{0}", "\u2081": "_{1}", "\u2082": "_{2}", "\u2083": "_{3}", "\u2084": "_{4}", "\u2085": "_{5}", "\u2086": "_{6}", "\u2087": "_{7}", "\u2088": "_{8}", "\u2089": "_{9}", "\u2070": "^{0}", "\xB9": "^{1}", "\xB2": "^{2}", "\xB3": "^{3}", "\u2074": "^{4}", "\u2075": "^{5}", "\u2076": "^{6}", "\u2077": "^{7}", "\u2078": "^{8}", "\u2079": "^{9}", \u207F: "^{n}", "\u2099": "_{n}", "\u24EA": "\\textcircled{0}", "\u2460": "\\textcircled{1}", "\u2461": "\\textcircled{2}", "\u2462": "\\textcircled{3}", "\u2463": "\\textcircled{4}", "\u2464": "\\textcircled{5}", "\u2465": "\\textcircled{6}", "\u2466": "\\textcircled{7}", "\u2467": "\\textcircled{8}", "\u2468": "\\textcircled{9}", "\u2469": "\\textcircled{10}", "\u246A": "\\textcircled{11}", "\u246B": "\\textcircled{12}", "\u246C": "\\textcircled{13}", "\u246D": "\\textcircled{14}", "\u246E": "\\textcircled{15}", "\u246F": "\\textcircled{16}", "\u2470": "\\textcircled{17}", "\u2471": "\\textcircled{18}", "\u2472": "\\textcircled{19}", "\u2473": "\\textcircled{20}", "\u3251": "\\textcircled{21}", "\u3252": "\\textcircled{22}", "\u3253": "\\textcircled{23}", "\u3254": "\\textcircled{24}", "\u3255": "\\textcircled{25}", "\u3256": "\\textcircled{26}", "\u3257": "\\textcircled{27}", "\u3258": "\\textcircled{28}", "\u3259": "\\textcircled{29}", "\u325A": "\\textcircled{30}", "\u325B": "\\textcircled{31}", "\u325C": "\\textcircled{32}", "\u325D": "\\textcircled{33}", "\u325E": "\\textcircled{34}", "\u325F": "\\textcircled{35}", "\u32B1": "\\textcircled{36}", "\u32B2": "\\textcircled{37}", "\u32B3": "\\textcircled{38}", "\u32B4": "\\textcircled{39}", "\u32B5": "\\textcircled{40}", "\u32B6": "\\textcircled{41}", "\u32B7": "\\textcircled{42}", "\u32B8": "\\textcircled{43}", "\u32B9": "\\textcircled{44}", "\u32BA": "\\textcircled{45}", "\u32BB": "\\textcircled{46}", "\u32BC": "\\textcircled{47}", "\u32BD": "\\textcircled{48}", "\u32BE": "\\textcircled{49}", "\u32BF": "\\textcircled{50}", "\xBD": "\\dfrac{1}{2}", "\u2153": "\\dfrac{1}{3}", "\u2154": "\\dfrac{2}{3}", "\xBC": "\\dfrac{1}{4}", "\xBE": "\\dfrac{3}{4}", "\u2155": "\\dfrac{1}{5}", "\u2156": "\\dfrac{2}{5}", "\u2157": "\\dfrac{3}{5}", "\u2158": "\\dfrac{4}{5}", "\u2159": "\\dfrac{1}{6}", "\u215A": "\\dfrac{5}{6}", "\u2150": "\\dfrac{1}{7}", "\u215B": "\\dfrac{1}{8}", "\u215C": "\\dfrac{3}{8}", "\u215D": "\\dfrac{5}{8}", "\u215E": "\\dfrac{7}{8}", "\u2151": "\\dfrac{1}{9}", "\u2152": "\\dfrac{1}{10}" };
           class v {
             convert(t3) {
               if (t3.match(/[a-z0-9]/i)) return t3;
@@ -19410,10 +19422,10 @@ ${s.join("\n")}
               return null !== (r3 = null !== (e3 = null !== (t3 = this._findByCharacter()) && void 0 !== t3 ? t3 : this._findByGlyph()) && void 0 !== e3 ? e3 : this._findByNumber()) && void 0 !== r3 ? r3 : new v().convert(this._value);
             }
             _findByCharacter() {
-              return T(h, this._value);
+              return T(m, this._value);
             }
             _findByGlyph() {
-              return T(m, this._value);
+              return T(h, this._value);
             }
             _findByNumber() {
               return T(b, this._value);
@@ -20155,7 +20167,7 @@ ${t3.join("")}
           }, u = function(t3) {
             return +t3.toFixed(4);
           }, d = "aceg\u0131\u0237mnopqrsuvwxyz\u03B1\u03B3\u03B5\u03B7\u03B9\u03BA\u03BC\u03BD\u03BF\u03C0\u03C1\u03C2\u03C3\u03C4\u03C5\u03C7\u03C9\u03D5\u{1D41A}\u{1D41C}\u{1D41E}\u{1D420}\u{1D426}\u{1D427}\u{1D428}\u{1D429}\u{1D42A}\u{1D42B}\u{1D42C}\u{1D42E}\u{1D42F}\u{1D430}\u{1D431}\u{1D432}\u{1D433}";
-          class h {
+          class m {
             constructor(t3) {
               t3 = t3 || {}, this.displayMode = r2(t3.displayMode, false), this.annotate = r2(t3.annotate, false), this.leqno = r2(t3.leqno, false), this.throwOnError = r2(t3.throwOnError, false), this.errorColor = r2(t3.errorColor, "#b22222"), this.macros = t3.macros || {}, this.wrap = r2(t3.wrap, "none"), this.xml = r2(t3.xml, false), this.colorIsTextColor = r2(t3.colorIsTextColor, false), this.strict = r2(t3.strict, false), this.trust = r2(t3.trust, false), this.maxSize = void 0 === t3.maxSize ? [1 / 0, 1 / 0] : Array.isArray(t3.maxSize) ? t3.maxSize : [1 / 0, 1 / 0], this.maxExpand = Math.max(0, r2(t3.maxExpand, 1e3)), this.wrapDelimiterPairs = true;
             }
@@ -20172,10 +20184,10 @@ ${t3.join("")}
               return Boolean(e3);
             }
           }
-          const m = {}, p = {};
+          const h = {}, p = {};
           function f({ type: t3, names: e3, props: r3, handler: n3, mathmlBuilder: o2 }) {
             const i2 = { type: t3, numArgs: r3.numArgs, argTypes: r3.argTypes, allowedInArgument: !!r3.allowedInArgument, allowedInText: !!r3.allowedInText, allowedInMath: void 0 === r3.allowedInMath || r3.allowedInMath, numOptionalArgs: r3.numOptionalArgs || 0, infix: !!r3.infix, primitive: !!r3.primitive, handler: n3 };
-            for (let t4 = 0; t4 < e3.length; ++t4) m[e3[t4]] = i2;
+            for (let t4 = 0; t4 < e3.length; ++t4) h[e3[t4]] = i2;
             t3 && o2 && (p[t3] = o2);
           }
           function g({ type: t3, mathmlBuilder: e3 }) {
@@ -20469,7 +20481,7 @@ ${t3.join("")}
           const dt = (t3, e3) => {
             const r3 = t3[e3], n3 = t3[e3 + 1];
             return "atom" === r3.type && "," === r3.text && r3.loc && n3.loc && r3.loc.end === n3.loc.start;
-          }, ht = (t3) => "atom" === t3.type && "rel" === t3.family || "mclass" === t3.type && "mrel" === t3.mclass, mt = function(t3, e3, r3 = false) {
+          }, mt = (t3) => "atom" === t3.type && "rel" === t3.family || "mclass" === t3.type && "mrel" === t3.mclass, ht = function(t3, e3, r3 = false) {
             if (!r3 && 1 === t3.length) {
               const r4 = ft(t3[0], e3);
               return r4 instanceof q && "mo" === r4.type && (r4.setAttribute("lspace", "0em"), r4.setAttribute("rspace", "0em")), [r4];
@@ -20479,7 +20491,7 @@ ${t3.join("")}
             for (let r4 = 0; r4 < t3.length; r4++) o2.push(ft(t3[r4], e3));
             for (let e4 = 0; e4 < o2.length; e4++) {
               const r4 = o2[e4];
-              if (e4 < t3.length - 1 && ht(t3[e4]) && ht(t3[e4 + 1]) && r4.setAttribute("rspace", "0em"), e4 > 0 && ht(t3[e4]) && ht(t3[e4 - 1]) && r4.setAttribute("lspace", "0em"), "mn" === r4.type && i2 && "mn" === i2.type) i2.children.push(...r4.children);
+              if (e4 < t3.length - 1 && mt(t3[e4]) && mt(t3[e4 + 1]) && r4.setAttribute("rspace", "0em"), e4 > 0 && mt(t3[e4]) && mt(t3[e4 - 1]) && r4.setAttribute("lspace", "0em"), "mn" === r4.type && i2 && "mn" === i2.type) i2.children.push(...r4.children);
               else if (ut(r4) && i2 && "mn" === i2.type) i2.children.push(...r4.children);
               else if (i2 && "mn" === i2.type && e4 < o2.length - 1 && "mn" === o2[e4 + 1].type && dt(t3, e4)) i2.children.push(...r4.children);
               else {
@@ -20493,7 +20505,7 @@ ${t3.join("")}
             }
             return n3;
           }, pt = function(t3, e3, r3 = false) {
-            return ct(mt(t3, e3, r3), r3);
+            return ct(ht(t3, e3, r3), r3);
           }, ft = function(t3, r3) {
             if (!t3) return new q("mrow");
             if (p[t3.type]) {
@@ -20517,7 +20529,7 @@ ${t3.join("")}
           function vt(t3, e3, r3, n3) {
             let o2 = null;
             1 === t3.length && "tag" === t3[0].type && (o2 = t3[0].tag, t3 = t3[0].body);
-            const i2 = mt(t3, r3);
+            const i2 = ht(t3, r3);
             if (1 === i2.length && i2[0] instanceof T) return i2[0];
             const a2 = n3.displayMode || n3.annotate ? "none" : n3.wrap, s2 = 0 === i2.length ? null : i2[0];
             let l2 = 1 === i2.length && null === o2 && s2 instanceof q ? i2[0] : (function(t4, e4, r4) {
@@ -20657,20 +20669,20 @@ ${t3.join("")}
           }, Lt = (t3, e3) => Number(t3) / _t(e3), Dt = (t3, e3, r3, n3) => {
             const o2 = I(t3), i2 = "eq" === t3.slice(1, 3), a2 = "x" === t3.charAt(1) ? "1.75" : "cd" === t3.slice(2, 4) ? "3.0" : i2 ? "1.0" : "2.0";
             o2.setAttribute("lspace", "0"), o2.setAttribute("rspace", i2 ? "0.5em" : "0");
-            const s2 = n3.withLevel(n3.level < 2 ? 2 : 3), l2 = Lt(a2, s2.level), c2 = Lt(a2, 3), u2 = kt(null, l2.toFixed(4), 0), d2 = kt(null, c2.toFixed(4), 0), h2 = Lt(i2 ? 0 : 0.3, s2.level).toFixed(4);
-            let m2, p2;
+            const s2 = n3.withLevel(n3.level < 2 ? 2 : 3), l2 = Lt(a2, s2.level), c2 = Lt(a2, 3), u2 = kt(null, l2.toFixed(4), 0), d2 = kt(null, c2.toFixed(4), 0), m2 = Lt(i2 ? 0 : 0.3, s2.level).toFixed(4);
+            let h2, p2;
             const f2 = e3 && e3.body && (e3.body.body || e3.body.length > 0);
             if (f2) {
               let r4 = ft(e3, s2);
-              r4 = kt(r4, h2, h2, "\\\\cdrightarrow" === t3 || "\\\\cdleftarrow" === t3), m2 = new q("mover", [r4, d2]);
+              r4 = kt(r4, m2, m2, "\\\\cdrightarrow" === t3 || "\\\\cdleftarrow" === t3), h2 = new q("mover", [r4, d2]);
             }
             const g2 = r3 && r3.body && (r3.body.body || r3.body.length > 0);
             if (g2) {
               let t4 = ft(r3, s2);
-              t4 = kt(t4, h2, h2), p2 = new q("munder", [t4, d2]);
+              t4 = kt(t4, m2, m2), p2 = new q("munder", [t4, d2]);
             }
             let x2;
-            return x2 = f2 || g2 ? f2 && g2 ? new q("munderover", [o2, p2, m2]) : f2 ? new q("mover", [o2, m2]) : new q("munder", [o2, p2]) : new q("mover", [o2, u2]), "3.0" === a2 && (x2.style.height = "1em"), x2.setAttribute("accent", "false"), x2;
+            return x2 = f2 || g2 ? f2 && g2 ? new q("munderover", [o2, p2, h2]) : f2 ? new q("mover", [o2, h2]) : new q("munder", [o2, p2]) : new q("mover", [o2, u2]), "3.0" === a2 && (x2.style.height = "1em"), x2.setAttribute("accent", "false"), x2;
           };
           f({ type: "xArrow", names: ["\\xleftarrow", "\\xrightarrow", "\\xLeftarrow", "\\xRightarrow", "\\xleftrightarrow", "\\xLeftrightarrow", "\\xhookleftarrow", "\\xhookrightarrow", "\\xmapsto", "\\xrightharpoondown", "\\xrightharpoonup", "\\xleftharpoondown", "\\xleftharpoonup", "\\xlongequal", "\\xtwoheadrightarrow", "\\xtwoheadleftarrow", "\\xtofrom", "\\xleftrightharpoons", "\\xrightleftharpoons", "\\yields", "\\yieldsLeft", "\\mesomerism", "\\longrightharpoonup", "\\longleftharpoondown", "\\yieldsLeftRight", "\\chemequilibrium", "\\\\cdrightarrow", "\\\\cdleftarrow", "\\\\cdlongequal"], props: { numArgs: 1, numOptionalArgs: 1 }, handler: ({ parser: t3, funcName: e3 }, r3, n3) => ({ type: "xArrow", mode: t3.mode, name: e3, body: r3[0], below: n3[0] }), mathmlBuilder(t3, e3) {
             const r3 = [Dt(t3.name, t3.body, t3.below, e3)];
@@ -20886,14 +20898,14 @@ ${t3.join("")}
               t: for (var c2 = 0; c2 < l2.length; c2++) {
                 var u2 = ce.patterns.match_(l2[c2].pattern, t3);
                 if (u2) {
-                  for (var d2 = l2[c2].task, h2 = 0; h2 < d2.action_.length; h2++) {
-                    var m2;
-                    if (s2.actions[d2.action_[h2].type_]) m2 = s2.actions[d2.action_[h2].type_](o2, u2.match_, d2.action_[h2].option);
+                  for (var d2 = l2[c2].task, m2 = 0; m2 < d2.action_.length; m2++) {
+                    var h2;
+                    if (s2.actions[d2.action_[m2].type_]) h2 = s2.actions[d2.action_[m2].type_](o2, u2.match_, d2.action_[m2].option);
                     else {
-                      if (!ce.actions[d2.action_[h2].type_]) throw ["MhchemBugA", "mhchem bug A. Please report. (" + d2.action_[h2].type_ + ")"];
-                      m2 = ce.actions[d2.action_[h2].type_](o2, u2.match_, d2.action_[h2].option);
+                      if (!ce.actions[d2.action_[m2].type_]) throw ["MhchemBugA", "mhchem bug A. Please report. (" + d2.action_[m2].type_ + ")"];
+                      h2 = ce.actions[d2.action_[m2].type_](o2, u2.match_, d2.action_[m2].option);
                     }
-                    ce.concatArray(a2, m2);
+                    ce.concatArray(a2, h2);
                   }
                   if (n3 = d2.nextState || n3, !(t3.length > 0)) return a2;
                   if (d2.revisit || (t3 = u2.remainder), !d2.toContinue) break t;
@@ -20984,7 +20996,7 @@ ${t3.join("")}
             }, d2 = u2(t3, e3);
             if (null === d2) return null;
             if (t3 = t3.substr(d2.length), null === (d2 = u2(t3, r3))) return null;
-            var h2 = (function(t4, e4, r4) {
+            var m2 = (function(t4, e4, r4) {
               for (var n4 = 0; e4 < t4.length; ) {
                 var o3 = t4.charAt(e4), i3 = u2(t4.substr(e4), r4);
                 if (null !== i3 && 0 === n4) return { endMatchBegin: e4, endMatchEnd: e4 + i3.length };
@@ -20997,15 +21009,15 @@ ${t3.join("")}
               }
               return null;
             })(t3, d2.length, n3 || o2);
-            if (null === h2) return null;
-            var m2 = t3.substring(0, n3 ? h2.endMatchEnd : h2.endMatchBegin);
+            if (null === m2) return null;
+            var h2 = t3.substring(0, n3 ? m2.endMatchEnd : m2.endMatchBegin);
             if (i2 || a2) {
-              var p2 = this.findObserveGroups(t3.substr(h2.endMatchEnd), i2, a2, s2, l2);
+              var p2 = this.findObserveGroups(t3.substr(m2.endMatchEnd), i2, a2, s2, l2);
               if (null === p2) return null;
-              var f2 = [m2, p2.match_];
+              var f2 = [h2, p2.match_];
               return { match_: c2 ? f2.join("") : f2, remainder: p2.remainder };
             }
-            return { match_: m2, remainder: t3.substr(h2.endMatchEnd) };
+            return { match_: h2, remainder: t3.substr(m2.endMatchEnd) };
           }, match_: function(t3, e3) {
             var r3 = ce.patterns.patterns[t3];
             if (void 0 === r3) throw ["MhchemBugP", "mhchem bug P. Please report. (" + t3 + ")"];
@@ -21466,14 +21478,14 @@ ${t3.join("")}
             return e3;
           }
           Zt("\\darr", "\\downarrow"), Zt("\\dArr", "\\Downarrow"), Zt("\\Darr", "\\Downarrow"), Zt("\\lang", "\\langle"), Zt("\\rang", "\\rangle"), Zt("\\uarr", "\\uparrow"), Zt("\\uArr", "\\Uparrow"), Zt("\\Uarr", "\\Uparrow"), Zt("\\N", "\\mathbb{N}"), Zt("\\R", "\\mathbb{R}"), Zt("\\Z", "\\mathbb{Z}"), Zt("\\alef", "\\aleph"), Zt("\\alefsym", "\\aleph"), Zt("\\bull", "\\bullet"), Zt("\\clubs", "\\clubsuit"), Zt("\\cnums", "\\mathbb{C}"), Zt("\\Complex", "\\mathbb{C}"), Zt("\\Dagger", "\\ddagger"), Zt("\\diamonds", "\\diamondsuit"), Zt("\\empty", "\\emptyset"), Zt("\\exist", "\\exists"), Zt("\\harr", "\\leftrightarrow"), Zt("\\hArr", "\\Leftrightarrow"), Zt("\\Harr", "\\Leftrightarrow"), Zt("\\hearts", "\\heartsuit"), Zt("\\image", "\\Im"), Zt("\\infin", "\\infty"), Zt("\\isin", "\\in"), Zt("\\larr", "\\leftarrow"), Zt("\\lArr", "\\Leftarrow"), Zt("\\Larr", "\\Leftarrow"), Zt("\\lrarr", "\\leftrightarrow"), Zt("\\lrArr", "\\Leftrightarrow"), Zt("\\Lrarr", "\\Leftrightarrow"), Zt("\\natnums", "\\mathbb{N}"), Zt("\\plusmn", "\\pm"), Zt("\\rarr", "\\rightarrow"), Zt("\\rArr", "\\Rightarrow"), Zt("\\Rarr", "\\Rightarrow"), Zt("\\real", "\\Re"), Zt("\\reals", "\\mathbb{R}"), Zt("\\Reals", "\\mathbb{R}"), Zt("\\sdot", "\\cdot"), Zt("\\sect", "\\S"), Zt("\\spades", "\\spadesuit"), Zt("\\sub", "\\subset"), Zt("\\sube", "\\subseteq"), Zt("\\supe", "\\supseteq"), Zt("\\thetasym", "\\vartheta"), Zt("\\weierp", "\\wp"), Zt("\\quantity", "{\\left\\{ #1 \\right\\}}"), Zt("\\qty", "{\\left\\{ #1 \\right\\}}"), Zt("\\pqty", "{\\left( #1 \\right)}"), Zt("\\bqty", "{\\left[ #1 \\right]}"), Zt("\\vqty", "{\\left\\vert #1 \\right\\vert}"), Zt("\\Bqty", "{\\left\\{ #1 \\right\\}}"), Zt("\\absolutevalue", "{\\left\\vert #1 \\right\\vert}"), Zt("\\abs", "{\\left\\vert #1 \\right\\vert}"), Zt("\\norm", "{\\left\\Vert #1 \\right\\Vert}"), Zt("\\evaluated", "{\\left.#1 \\right\\vert}"), Zt("\\eval", "{\\left.#1 \\right\\vert}"), Zt("\\order", "{\\mathcal{O} \\left( #1 \\right)}"), Zt("\\commutator", "{\\left[ #1 , #2 \\right]}"), Zt("\\comm", "{\\left[ #1 , #2 \\right]}"), Zt("\\anticommutator", "{\\left\\{ #1 , #2 \\right\\}}"), Zt("\\acomm", "{\\left\\{ #1 , #2 \\right\\}}"), Zt("\\poissonbracket", "{\\left\\{ #1 , #2 \\right\\}}"), Zt("\\pb", "{\\left\\{ #1 , #2 \\right\\}}"), Zt("\\vectorbold", "{\\boldsymbol{ #1 }}"), Zt("\\vb", "{\\boldsymbol{ #1 }}"), Zt("\\vectorarrow", "{\\vec{\\boldsymbol{ #1 }}}"), Zt("\\va", "{\\vec{\\boldsymbol{ #1 }}}"), Zt("\\vectorunit", "{{\\boldsymbol{\\hat{ #1 }}}}"), Zt("\\vu", "{{\\boldsymbol{\\hat{ #1 }}}}"), Zt("\\dotproduct", "\\mathbin{\\boldsymbol\\cdot}"), Zt("\\vdot", "{\\boldsymbol\\cdot}"), Zt("\\crossproduct", "\\mathbin{\\boldsymbol\\times}"), Zt("\\cross", "\\mathbin{\\boldsymbol\\times}"), Zt("\\cp", "\\mathbin{\\boldsymbol\\times}"), Zt("\\gradient", "{\\boldsymbol\\nabla}"), Zt("\\grad", "{\\boldsymbol\\nabla}"), Zt("\\divergence", "{\\grad\\vdot}"), Zt("\\curl", "{\\grad\\cross}"), Zt("\\laplacian", "\\nabla^2"), Zt("\\tr", "{\\operatorname{tr}}"), Zt("\\Tr", "{\\operatorname{Tr}}"), Zt("\\rank", "{\\operatorname{rank}}"), Zt("\\erf", "{\\operatorname{erf}}"), Zt("\\Res", "{\\operatorname{Res}}"), Zt("\\principalvalue", "{\\mathcal{P}}"), Zt("\\pv", "{\\mathcal{P}}"), Zt("\\PV", "{\\operatorname{P.V.}}"), Zt("\\qqtext", "{\\quad\\text{ #1 }\\quad}"), Zt("\\qq", "{\\quad\\text{ #1 }\\quad}"), Zt("\\qcomma", "{\\text{,}\\quad}"), Zt("\\qc", "{\\text{,}\\quad}"), Zt("\\qcc", "{\\quad\\text{c.c.}\\quad}"), Zt("\\qif", "{\\quad\\text{if}\\quad}"), Zt("\\qthen", "{\\quad\\text{then}\\quad}"), Zt("\\qelse", "{\\quad\\text{else}\\quad}"), Zt("\\qotherwise", "{\\quad\\text{otherwise}\\quad}"), Zt("\\qunless", "{\\quad\\text{unless}\\quad}"), Zt("\\qgiven", "{\\quad\\text{given}\\quad}"), Zt("\\qusing", "{\\quad\\text{using}\\quad}"), Zt("\\qassume", "{\\quad\\text{assume}\\quad}"), Zt("\\qsince", "{\\quad\\text{since}\\quad}"), Zt("\\qlet", "{\\quad\\text{let}\\quad}"), Zt("\\qfor", "{\\quad\\text{for}\\quad}"), Zt("\\qall", "{\\quad\\text{all}\\quad}"), Zt("\\qeven", "{\\quad\\text{even}\\quad}"), Zt("\\qodd", "{\\quad\\text{odd}\\quad}"), Zt("\\qinteger", "{\\quad\\text{integer}\\quad}"), Zt("\\qand", "{\\quad\\text{and}\\quad}"), Zt("\\qor", "{\\quad\\text{or}\\quad}"), Zt("\\qas", "{\\quad\\text{as}\\quad}"), Zt("\\qin", "{\\quad\\text{in}\\quad}"), Zt("\\differential", "{\\text{d}}"), Zt("\\dd", "{\\text{d}}"), Zt("\\derivative", "{\\frac{\\text{d}{ #1 }}{\\text{d}{ #2 }}}"), Zt("\\dv", "{\\frac{\\text{d}{ #1 }}{\\text{d}{ #2 }}}"), Zt("\\partialderivative", "{\\frac{\\partial{ #1 }}{\\partial{ #2 }}}"), Zt("\\variation", "{\\delta}"), Zt("\\var", "{\\delta}"), Zt("\\functionalderivative", "{\\frac{\\delta{ #1 }}{\\delta{ #2 }}}"), Zt("\\fdv", "{\\frac{\\delta{ #1 }}{\\delta{ #2 }}}"), Zt("\\innerproduct", "{\\left\\langle {#1} \\mid { #2} \\right\\rangle}"), Zt("\\outerproduct", "{\\left\\vert { #1 } \\right\\rangle\\left\\langle { #2} \\right\\vert}"), Zt("\\dyad", "{\\left\\vert { #1 } \\right\\rangle\\left\\langle { #2} \\right\\vert}"), Zt("\\ketbra", "{\\left\\vert { #1 } \\right\\rangle\\left\\langle { #2} \\right\\vert}"), Zt("\\op", "{\\left\\vert { #1 } \\right\\rangle\\left\\langle { #2} \\right\\vert}"), Zt("\\expectationvalue", "{\\left\\langle {#1 } \\right\\rangle}"), Zt("\\expval", "{\\left\\langle {#1 } \\right\\rangle}"), Zt("\\ev", "{\\left\\langle {#1 } \\right\\rangle}"), Zt("\\matrixelement", "{\\left\\langle{ #1 }\\right\\vert{ #2 }\\left\\vert{#3}\\right\\rangle}"), Zt("\\matrixel", "{\\left\\langle{ #1 }\\right\\vert{ #2 }\\left\\vert{#3}\\right\\rangle}"), Zt("\\mel", "{\\left\\langle{ #1 }\\right\\vert{ #2 }\\left\\vert{#3}\\right\\rangle}");
-          const he = (t3) => {
+          const me = (t3) => {
             if (!t3.parser.settings.displayMode) throw new e2(`{${t3.envName}} can be used only in display mode.`);
-          }, me = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/, pe = (t3) => {
+          }, he = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/, pe = (t3) => {
             let e3 = t3.get("\\arraystretch");
             "string" != typeof e3 && (e3 = Qt(e3.tokens)), e3 = isNaN(e3) ? null : Number(e3);
             let r3 = t3.get("\\arraycolsep");
             "string" != typeof r3 && (r3 = Qt(r3.tokens));
-            const n3 = me.exec(r3);
+            const n3 = he.exec(r3);
             return [e3, n3 ? { number: +(n3[1] + n3[2]), unit: n3[3] } : null];
           }, fe = (t3) => {
             let r3 = "";
@@ -21487,10 +21499,10 @@ ${t3.join("")}
             if (-1 === t3.indexOf("ed")) return -1 === t3.indexOf("*");
           }
           function xe(t3, { cols: r3, envClasses: n3, autoTag: o2, singleRow: i2, emptySingleRow: a2, maxNumCols: s2, leqno: l2, arraystretch: c2, arraycolsep: u2 }, d2) {
-            const h2 = n3 && n3.includes("bordermatrix") ? "}" : "\\end";
+            const m2 = n3 && n3.includes("bordermatrix") ? "}" : "\\end";
             t3.gullet.beginGroup(), i2 || t3.gullet.macros.set("\\cr", "\\\\\\relax"), t3.gullet.beginGroup();
-            let m2 = [];
-            const p2 = [m2], f2 = [], g2 = [], x2 = [], b2 = null != o2 ? [] : void 0;
+            let h2 = [];
+            const p2 = [h2], f2 = [], g2 = [], x2 = [], b2 = null != o2 ? [] : void 0;
             function v2() {
               o2 && t3.gullet.macros.set("\\@eqnsw", "1", true);
             }
@@ -21499,23 +21511,23 @@ ${t3.join("")}
             }
             for (v2(), x2.push(de(t3)); ; ) {
               let r4 = t3.parseExpression(false, i2 ? "\\end" : "\\\\");
-              t3.gullet.endGroup(), t3.gullet.beginGroup(), r4 = { type: "ordgroup", mode: t3.mode, body: r4, semisimple: true }, m2.push(r4);
+              t3.gullet.endGroup(), t3.gullet.beginGroup(), r4 = { type: "ordgroup", mode: t3.mode, body: r4, semisimple: true }, h2.push(r4);
               const o3 = t3.fetch().text;
               if ("&" === o3) {
-                if (s2 && m2.length === s2) {
+                if (s2 && h2.length === s2) {
                   if (!n3.includes("array")) throw new e2(2 === s2 ? "The split environment accepts no more than two columns" : "The equation environment accepts only one column", t3.nextToken);
                   if (t3.settings.strict) throw new e2("Too few columns specified in the {array} column argument.", t3.nextToken);
                 }
                 t3.consume();
               } else {
-                if (o3 === h2) {
-                  y2(), 1 === m2.length && 0 === r4.body.length && (p2.length > 1 || !a2) && p2.pop(), g2.push(fe(r4.body)), x2.length < p2.length + 1 && x2.push([]);
+                if (o3 === m2) {
+                  y2(), 1 === h2.length && 0 === r4.body.length && (p2.length > 1 || !a2) && p2.pop(), g2.push(fe(r4.body)), x2.length < p2.length + 1 && x2.push([]);
                   break;
                 }
-                if ("\\\\" !== o3) throw new e2("Expected & or \\\\ or \\cr or " + h2, t3.nextToken);
+                if ("\\\\" !== o3) throw new e2("Expected & or \\\\ or \\cr or " + m2, t3.nextToken);
                 {
                   let e3;
-                  t3.consume(), " " !== t3.gullet.future().text && (e3 = t3.parseSizeGroup(true)), f2.push(e3 ? e3.value : null), y2(), g2.push(fe(r4.body)), x2.push(de(t3)), m2 = [], p2.push(m2), v2();
+                  t3.consume(), " " !== t3.gullet.future().text && (e3 = t3.parseSizeGroup(true)), f2.push(e3 ? e3.value : null), y2(), g2.push(fe(r4.body)), x2.push(de(t3)), h2 = [], p2.push(h2), v2();
                 }
               }
             }
@@ -21546,8 +21558,8 @@ ${t3.join("")}
                 let n4;
                 true === r4 ? n4 = new q("mtext", [new C(["tml-eqn"])]) : false === r4 ? n4 = new q("mtext", [], []) : (n4 = pt(r4[0].body, e3.withLevel(c2), true), n4 = lt(n4), n4.classes = ["tml-tag"]), n4 && (l3.unshift(ye(t3)), l3.push(ye(t3)), t3.leqno ? l3[0].children.push(n4) : l3[l3.length - 1].children.push(n4));
               }
-              const d2 = new q("mtr", l3, []), h2 = t3.labels.shift();
-              h2 && t3.tags && t3.tags[a3] && (d2.setAttribute("id", h2), Array.isArray(t3.tags[a3]) && d2.classes.push("tml-tageqn")), 0 === a3 && o2[0].length > 0 && (2 === o2[0].length ? d2.children.forEach(((t4) => {
+              const d2 = new q("mtr", l3, []), m2 = t3.labels.shift();
+              m2 && t3.tags && t3.tags[a3] && (d2.setAttribute("id", m2), Array.isArray(t3.tags[a3]) && d2.classes.push("tml-tageqn")), 0 === a3 && o2[0].length > 0 && (2 === o2[0].length ? d2.children.forEach(((t4) => {
                 t4.style.borderTop = "0.15em double";
               })) : d2.children.forEach(((t4) => {
                 t4.style.borderTop = o2[0][0] ? "0.06em dashed" : "0.06em solid";
@@ -21556,15 +21568,15 @@ ${t3.join("")}
               })) : d2.children.forEach(((t4) => {
                 t4.style.borderBottom = o2[a3 + 1][0] ? "0.06em dashed" : "0.06em solid";
               })));
-              let m2 = true;
+              let h2 = true;
               for (let t4 = 0; t4 < d2.children.length; t4++) {
                 const e4 = d2.children[t4].children[0];
                 if (!e4 || "mpadded" !== e4.type || "0px" !== e4.attributes.height) {
-                  m2 = false;
+                  h2 = false;
                   break;
                 }
               }
-              if (m2) {
+              if (h2) {
                 d2.classes.push("ff-squash");
                 for (let t4 = 0; t4 < d2.children.length; t4++) d2.children[t4].style.paddingTop = "0", d2.children[t4].style.paddingBottom = "0";
               }
@@ -21628,7 +21640,7 @@ ${t3.join("")}
             }
             return t3.envClasses.includes("small") && (l2 = new q("mstyle", [l2]), l2.setAttribute("scriptlevel", "1")), l2;
           }, Ee = function(t3, r3) {
-            -1 === t3.envName.indexOf("ed") && he(t3);
+            -1 === t3.envName.indexOf("ed") && me(t3);
             const n3 = "split" === t3.envName, o2 = [], i2 = xe(t3.parser, { cols: o2, emptySingleRow: true, autoTag: n3 ? void 0 : ge(t3.envName), envClasses: ["abut", "jot"], maxNumCols: "split" === t3.envName ? 2 : void 0, leqno: t3.parser.settings.leqno }, "display");
             let a2, s2 = 0;
             const l2 = t3.envName.indexOf("at") > -1;
@@ -21709,18 +21721,18 @@ ${t3.join("")}
             const e3 = xe(t3.parser, { cols: [], envClasses: ["cases"] }, be(t3.envName));
             return { type: "leftright", mode: t3.mode, body: [e3], left: t3.envName.indexOf("r") > -1 ? "." : "\\{", right: t3.envName.indexOf("r") > -1 ? "\\}" : ".", rightColor: void 0 };
           }, mathmlBuilder: we }), $t({ type: "array", names: ["align", "align*", "aligned", "split"], props: { numArgs: 0 }, handler: Ee, mathmlBuilder: we }), $t({ type: "array", names: ["alignat", "alignat*", "alignedat"], props: { numArgs: 1 }, handler: Ee, mathmlBuilder: we }), $t({ type: "array", names: ["gathered", "gather", "gather*"], props: { numArgs: 0 }, handler(t3) {
-            "gathered" !== t3.envName && he(t3);
+            "gathered" !== t3.envName && me(t3);
             const e3 = { cols: [], envClasses: ["abut", "jot"], autoTag: ge(t3.envName), emptySingleRow: true, leqno: t3.parser.settings.leqno };
             return xe(t3.parser, e3, "display");
           }, mathmlBuilder: we }), $t({ type: "array", names: ["equation", "equation*"], props: { numArgs: 0 }, handler(t3) {
-            he(t3);
+            me(t3);
             const e3 = { autoTag: ge(t3.envName), emptySingleRow: true, singleRow: true, maxNumCols: 1, envClasses: ["align"], leqno: t3.parser.settings.leqno };
             return xe(t3.parser, e3, "display");
           }, mathmlBuilder: we }), $t({ type: "array", names: ["multline", "multline*"], props: { numArgs: 0 }, handler(t3) {
-            he(t3);
+            me(t3);
             const e3 = { autoTag: "multline" === t3.envName, maxNumCols: 1, envClasses: ["jot", "multline"], leqno: t3.parser.settings.leqno };
             return xe(t3.parser, e3, "display");
-          }, mathmlBuilder: we }), $t({ type: "array", names: ["CD"], props: { numArgs: 0 }, handler: (t3) => (he(t3), (function(t4) {
+          }, mathmlBuilder: we }), $t({ type: "array", names: ["CD"], props: { numArgs: 0 }, handler: (t3) => (me(t3), (function(t4) {
             const r3 = [];
             for (t4.gullet.beginGroup(), t4.gullet.macros.set("\\cr", "\\\\\\relax"), t4.gullet.beginGroup(); ; ) {
               r3.push(t4.parseExpression(false, "\\\\")), t4.gullet.endGroup(), t4.gullet.beginGroup();
@@ -21844,7 +21856,7 @@ ${t3.join("")}
             if (!Se.exec(t3)) throw new e2("Invalid color: '" + t3 + "'", n3);
             return Ne.test(t3) ? "#" + t3 : ("#" === t3.charAt(0) || (r3.has(o2) ? t3 = r3.get(o2).tokens[0].text : ke[t3] && (t3 = ke[t3])), t3);
           }, Oe = (t3, e3) => {
-            let r3 = mt(t3.body, e3.withColor(t3.color));
+            let r3 = ht(t3.body, e3.withColor(t3.color));
             return 0 === r3.length && r3.push(new q("mrow")), r3 = r3.map(((e4) => (e4.style.color = t3.color, e4))), N(r3);
           };
           f({ type: "color", names: ["\\textcolor"], props: { numArgs: 2, numOptionalArgs: 1, allowedInText: true, argTypes: ["raw", "raw", "original"] }, handler({ parser: t3, token: e3 }, r3, n3) {
@@ -21986,7 +21998,7 @@ ${t3.join("")}
             return { type: "leftright", mode: o2.mode, body: i2, left: n3.text, right: s2.delim, isStretchy: true };
           }, mathmlBuilder: (t3, e3) => {
             Ve(t3);
-            const r3 = mt(t3.body, e3), n3 = Ge(t3.left, t3.mode, "prefix", true);
+            const r3 = ht(t3.body, e3), n3 = Ge(t3.left, t3.mode, "prefix", true);
             r3.unshift(n3);
             const o2 = Ge(t3.right, t3.mode, "postfix", true);
             if (t3.body.length > 0) {
@@ -22002,7 +22014,7 @@ ${t3.join("")}
             return t3.consume(), { type: "delimiter", mode: t3.mode, body: i2, left: r3, right: o2 };
           }, mathmlBuilder: (t3, e3) => {
             Ve(t3);
-            const r3 = mt(t3.body, e3), n3 = Ge(t3.left, t3.mode, "prefix", false);
+            const r3 = ht(t3.body, e3), n3 = Ge(t3.left, t3.mode, "prefix", false);
             r3.unshift(n3);
             const o2 = Ge(t3.right, t3.mode, "postfix", false);
             if (t3.body.length > 0) {
@@ -22236,21 +22248,21 @@ ${t3.join("")}
             }
             return { type: "infix", mode: t3.mode, replaceWith: n3, token: r3 };
           } });
-          const hr = function(t3) {
+          const mr = function(t3) {
             let e3 = null;
             return t3.length > 0 && (e3 = t3, e3 = "." === e3 ? null : e3), e3;
           };
           f({ type: "genfrac", names: ["\\genfrac"], props: { numArgs: 6, allowedInArgument: true, argTypes: ["math", "math", "size", "text", "math", "math"] }, handler({ parser: t3 }, e3) {
-            const r3 = e3[4], n3 = e3[5], o2 = x(e3[0]), i2 = "atom" === o2.type && "open" === o2.family ? hr(o2.text) : null, a2 = x(e3[1]), s2 = "atom" === a2.type && "close" === a2.family ? hr(a2.text) : null, l2 = Rt(e3[2], "size");
+            const r3 = e3[4], n3 = e3[5], o2 = x(e3[0]), i2 = "atom" === o2.type && "open" === o2.family ? mr(o2.text) : null, a2 = x(e3[1]), s2 = "atom" === a2.type && "close" === a2.family ? mr(a2.text) : null, l2 = Rt(e3[2], "size");
             let c2, u2 = null;
             l2.isBlank ? c2 = true : (u2 = l2.value, c2 = u2.number > 0);
-            let d2 = "auto", h2 = e3[3];
-            if ("ordgroup" === h2.type) {
-              if (h2.body.length > 0) {
-                const t4 = Rt(h2.body[0], "textord");
+            let d2 = "auto", m2 = e3[3];
+            if ("ordgroup" === m2.type) {
+              if (m2.body.length > 0) {
+                const t4 = Rt(m2.body[0], "textord");
                 d2 = cr[Number(t4.text)];
               }
-            } else h2 = Rt(h2, "textord"), d2 = cr[Number(h2.text)];
+            } else m2 = Rt(m2, "textord"), d2 = cr[Number(m2.text)];
             return { type: "genfrac", mode: t3.mode, numer: r3, denom: n3, continued: false, hasBarLine: c2, barSize: u2, leftDelim: i2, rightDelim: s2, scriptLevel: d2 };
           }, mathmlBuilder: dr }), f({ type: "infix", names: ["\\above"], props: { numArgs: 1, argTypes: ["size"], infix: true }, handler: ({ parser: t3, funcName: e3, token: r3 }, n3) => ({ type: "infix", mode: t3.mode, replaceWith: "\\\\abovefrac", barSize: Rt(n3[0], "size").value, token: r3 }) }), f({ type: "genfrac", names: ["\\\\abovefrac"], props: { numArgs: 3, argTypes: ["math", "size", "math"] }, handler: ({ parser: t3, funcName: e3 }, r3) => {
             const n3 = r3[0], o2 = (function(t4) {
@@ -22301,7 +22313,7 @@ ${t3.join("")}
             for (const e4 in t3.attributes) "class" !== e4 && Object.prototype.hasOwnProperty.call(t3.attributes, e4) && r3.setAttribute(e4, t3.attributes[e4]);
             return r3;
           } });
-          const mr = function(t3) {
+          const hr = function(t3) {
             if (/^[-+]? *(\d+(\.\d*)?|\.\d+)$/.test(t3)) return { number: +t3, unit: "bp" };
             {
               const r3 = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/.exec(t3);
@@ -22324,13 +22336,13 @@ ${t3.join("")}
                       l2 = t5;
                       break;
                     case "width":
-                      i2 = mr(t5);
+                      i2 = hr(t5);
                       break;
                     case "height":
-                      a2 = mr(t5);
+                      a2 = hr(t5);
                       break;
                     case "totalheight":
-                      s2 = mr(t5);
+                      s2 = hr(t5);
                       break;
                     default:
                       throw new e2("Invalid key: '" + n4[0] + "' in \\includegraphics.");
@@ -22394,7 +22406,7 @@ ${t3.join("")}
           }, mathmlBuilder: (t3, e3) => {
             let r3;
             if ("llap" === t3.alignment) {
-              const n4 = mt(b(t3.body), e3), o3 = new q("mphantom", n4);
+              const n4 = ht(b(t3.body), e3), o3 = new q("mphantom", n4);
               r3 = new q("mpadded", [o3]), r3.setAttribute("width", "0.1px");
             }
             const n3 = ft(t3.body, e3);
@@ -22433,7 +22445,7 @@ ${t3.join("")}
           const xr = ["text", "textord", "mathord", "atom"];
           function br(t3, e3) {
             let r3;
-            const n3 = mt(t3.body, e3);
+            const n3 = ht(t3.body, e3);
             if ("minner" === t3.mclass) r3 = new q("mpadded", n3);
             else if ("mord" === t3.mclass) t3.isCharacterBox || "mathord" === n3[0].type ? (r3 = n3[0], r3.type = "mi", 1 === r3.children.length && r3.children[0].text && "\u2207" === r3.children[0].text && r3.setAttribute("mathvariant", "normal")) : r3 = new q("mi", n3);
             else {
@@ -22503,7 +22515,7 @@ ${t3.join("")}
             return { type: "not", mode: t3.mode, body: n3, isCharacterBox: r3 };
           }, mathmlBuilder(t3, e3) {
             if (t3.isCharacterBox) {
-              return mt(t3.body, e3, true)[0];
+              return ht(t3.body, e3, true)[0];
             }
             return pt(t3.body, e3);
           } });
@@ -22512,7 +22524,7 @@ ${t3.join("")}
           }, Sr = (t3, e3) => {
             let r3;
             if (t3.symbol) r3 = new q("mo", [at(t3.name, t3.mode)]), Er.includes(t3.name) ? r3.setAttribute("largeop", "false") : r3.setAttribute("movablelimits", "false"), t3.fromMathOp && Cr(r3);
-            else if (t3.body) r3 = new q("mo", mt(t3.body, e3)), t3.fromMathOp && Cr(r3);
+            else if (t3.body) r3 = new q("mo", ht(t3.body, e3)), t3.fromMathOp && Cr(r3);
             else if (r3 = new q("mi", [new k(t3.name.slice(1))]), !t3.parentIsSupSub) {
               const e4 = [r3, new q("mo", [at("\u2061", "text")])];
               if (t3.needsLeadingSpace) {
@@ -22549,7 +22561,7 @@ ${t3.join("")}
             const n3 = r3[0], o2 = t3.prevAtomType, i2 = t3.gullet.future().text;
             return { type: "operatorname", mode: t3.mode, body: b(n3), alwaysHandleSupSub: "\\operatornamewithlimits" === e3, limits: false, parentIsSupSub: false, isFollowedByDelimiter: Ue(i2), needsLeadingSpace: o2.length > 0 && Ar.includes(o2) };
           }, mathmlBuilder: (t3, e3) => {
-            let r3, n3 = mt(t3.body, e3.withFont("mathrm")), o2 = true;
+            let r3, n3 = ht(t3.body, e3.withFont("mathrm")), o2 = true;
             for (let t4 = 0; t4 < n3.length; t4++) {
               let e4 = n3[t4];
               if (e4 instanceof q) switch ((("mrow" === e4.type || "mpadded" === e4.type) && 1 === e4.children.length && e4.children[0] instanceof q || "mrow" === e4.type && 2 === e4.children.length && e4.children[0] instanceof q && e4.children[1] instanceof q && "mspace" === e4.children[1].type && !e4.children[1].attributes.width && 0 === e4.children[1].children.length) && (e4 = e4.children[0]), e4.type) {
@@ -22601,22 +22613,22 @@ ${t3.join("")}
             const r3 = e3[0];
             return { type: "phantom", mode: t3.mode, body: b(r3) };
           }, mathmlBuilder: (t3, e3) => {
-            const r3 = mt(t3.body, e3);
+            const r3 = ht(t3.body, e3);
             return new q("mphantom", r3);
           } }), f({ type: "hphantom", names: ["\\hphantom"], props: { numArgs: 1, allowedInText: true }, handler: ({ parser: t3 }, e3) => {
             const r3 = e3[0];
             return { type: "hphantom", mode: t3.mode, body: r3 };
           }, mathmlBuilder: (t3, e3) => {
-            const r3 = mt(b(t3.body), e3), n3 = new q("mphantom", r3), o2 = new q("mpadded", [n3]);
+            const r3 = ht(b(t3.body), e3), n3 = new q("mphantom", r3), o2 = new q("mpadded", [n3]);
             return o2.setAttribute("height", "0px"), o2.setAttribute("depth", "0px"), o2;
           } }), f({ type: "vphantom", names: ["\\vphantom"], props: { numArgs: 1, allowedInText: true }, handler: ({ parser: t3 }, e3) => {
             const r3 = e3[0];
             return { type: "vphantom", mode: t3.mode, body: r3 };
           }, mathmlBuilder: (t3, e3) => {
-            const r3 = mt(b(t3.body), e3), n3 = new q("mphantom", r3), o2 = new q("mpadded", [n3]);
+            const r3 = ht(b(t3.body), e3), n3 = new q("mphantom", r3), o2 = new q("mpadded", [n3]);
             return o2.setAttribute("width", "0.1px"), o2;
           } }), f({ type: "pmb", names: ["\\pmb"], props: { numArgs: 1, allowedInText: true }, handler: ({ parser: t3 }, e3) => ({ type: "pmb", mode: t3.mode, body: b(e3[0]) }), mathmlBuilder(t3, e3) {
-            const r3 = mt(t3.body, e3), n3 = L(r3);
+            const r3 = ht(t3.body, e3), n3 = L(r3);
             return n3.setAttribute("style", "font-weight:bold"), n3;
           } });
           const Nr = (t3, e3) => {
@@ -22669,7 +22681,7 @@ ${t3.join("")}
             const o2 = r3.parseExpression(false, t3, true);
             return { type: "sizing", mode: r3.mode, funcName: e3, body: o2 };
           }, mathmlBuilder: (t3, e3) => {
-            const r3 = e3.withFontSize(Dr[t3.funcName]), n3 = mt(t3.body, r3), o2 = L(n3), i2 = (Dr[t3.funcName] / e3.fontSize).toFixed(4);
+            const r3 = e3.withFontSize(Dr[t3.funcName]), n3 = ht(t3.body, r3), o2 = L(n3), i2 = (Dr[t3.funcName] / e3.fontSize).toFixed(4);
             return o2.setAttribute("mathsize", i2 + "em"), o2;
           } }), f({ type: "smash", names: ["\\smash"], props: { numArgs: 1, numOptionalArgs: 1, allowedInText: true }, handler: ({ parser: t3 }, e3, r3) => {
             let n3 = false, o2 = false;
@@ -22706,7 +22718,7 @@ ${t3.join("")}
             const o2 = r3.parseExpression(true, t3, true), i2 = e3.slice(1, e3.length - 5);
             return { type: "styling", mode: r3.mode, scriptLevel: i2, body: o2 };
           }, mathmlBuilder(t3, e3) {
-            const r3 = e3.withLevel(Ir[t3.scriptLevel]), n3 = mt(t3.body, r3), o2 = L(n3), i2 = $r[t3.scriptLevel];
+            const r3 = e3.withLevel(Ir[t3.scriptLevel]), n3 = ht(t3.body, r3), o2 = L(n3), i2 = $r[t3.scriptLevel];
             return o2.setAttribute("scriptlevel", i2[0]), o2.setAttribute("displaystyle", i2[1]), o2;
           } });
           const Rr = /^m(over|under|underover)$/;
@@ -22875,7 +22887,7 @@ ${t3.join("")}
             const r3 = new k(Jr(t3)), n3 = new q("mtext", [r3]);
             return n3.setAttribute("mathvariant", "monospace"), n3;
           } });
-          const Jr = (t3) => t3.body.replace(/ /g, t3.star ? "\u2423" : "\xA0"), Yr = m, Zr = "[ \r\n	]", Kr = `(\\\\[a-zA-Z@]+)${Zr}*`, Qr = "[\u0300-\u036F]", tn = new RegExp(`${Qr}+$`), en = `(${Zr}+)|\\\\(
+          const Jr = (t3) => t3.body.replace(/ /g, t3.star ? "\u2423" : "\xA0"), Yr = h, Zr = "[ \r\n	]", Kr = `(\\\\[a-zA-Z@]+)${Zr}*`, Qr = "[\u0300-\u036F]", tn = new RegExp(`${Qr}+$`), en = `(${Zr}+)|\\\\(
 |[ \r	]+
 ?)[ \r	]*|([!-\\[\\]-\u2027\u202A-\uD7FF\uF900-\uFFFF]${Qr}*|[\uD800-\uDBFF][\uDC00-\uDFFF]${Qr}*|\\\\verb\\*([^]).*?\\4|\\\\verb([^*a-zA-Z]).*?\\5|${Kr}|\\\\[^\uD800-\uDFFF])`;
           class rn {
@@ -23087,7 +23099,7 @@ ${t3.join("")}
           }
           const sn = /^[\u208a\u208b\u208c\u208d\u208e\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089\u2090\u2091\u2095\u1d62\u2c7c\u2096\u2097\u2098\u2099\u2092\u209a\u1d63\u209b\u209c\u1d64\u1d65\u2093\u1d66\u1d67\u1d68\u1d69\u1d6a]/, ln = Object.freeze({ "\u208A": "+", "\u208B": "-", "\u208C": "=", "\u208D": "(", "\u208E": ")", "\u2080": "0", "\u2081": "1", "\u2082": "2", "\u2083": "3", "\u2084": "4", "\u2085": "5", "\u2086": "6", "\u2087": "7", "\u2088": "8", "\u2089": "9", "\u2090": "a", "\u2091": "e", "\u2095": "h", "\u1D62": "i", "\u2C7C": "j", "\u2096": "k", "\u2097": "l", "\u2098": "m", "\u2099": "n", "\u2092": "o", "\u209A": "p", "\u1D63": "r", "\u209B": "s", "\u209C": "t", "\u1D64": "u", "\u1D65": "v", "\u2093": "x", "\u1D66": "\u03B2", "\u1D67": "\u03B3", "\u1D68": "\u03C1", "\u1D69": "\u03D5", "\u1D6A": "\u03C7", "\u207A": "+", "\u207B": "-", "\u207C": "=", "\u207D": "(", "\u207E": ")", "\u2070": "0", "\xB9": "1", "\xB2": "2", "\xB3": "3", "\u2074": "4", "\u2075": "5", "\u2076": "6", "\u2077": "7", "\u2078": "8", "\u2079": "9", "\u1D2C": "A", "\u1D2E": "B", "\u1D30": "D", "\u1D31": "E", "\u1D33": "G", "\u1D34": "H", "\u1D35": "I", "\u1D36": "J", "\u1D37": "K", "\u1D38": "L", "\u1D39": "M", "\u1D3A": "N", "\u1D3C": "O", "\u1D3E": "P", "\u1D3F": "R", "\u1D40": "T", "\u1D41": "U", "\u2C7D": "V", "\u1D42": "W", "\u1D43": "a", "\u1D47": "b", "\u1D9C": "c", "\u1D48": "d", "\u1D49": "e", "\u1DA0": "f", "\u1D4D": "g", \u02B0: "h", "\u2071": "i", \u02B2: "j", "\u1D4F": "k", \u02E1: "l", "\u1D50": "m", \u207F: "n", "\u1D52": "o", "\u1D56": "p", \u02B3: "r", \u02E2: "s", "\u1D57": "t", "\u1D58": "u", "\u1D5B": "v", \u02B7: "w", \u02E3: "x", \u02B8: "y", "\u1DBB": "z", "\u1D5D": "\u03B2", "\u1D5E": "\u03B3", "\u1D5F": "\u03B4", "\u1D60": "\u03D5", "\u1D61": "\u03C7", "\u1DBF": "\u03B8" }), cn = Object.freeze({ "\u{1D49C}": "A", \u212C: "B", "\u{1D49E}": "C", "\u{1D49F}": "D", \u2130: "E", \u2131: "F", "\u{1D4A2}": "G", \u210B: "H", \u2110: "I", "\u{1D4A5}": "J", "\u{1D4A6}": "K", \u2112: "L", \u2133: "M", "\u{1D4A9}": "N", "\u{1D4AA}": "O", "\u{1D4AB}": "P", "\u{1D4AC}": "Q", \u211B: "R", "\u{1D4AE}": "S", "\u{1D4AF}": "T", "\u{1D4B0}": "U", "\u{1D4B1}": "V", "\u{1D4B2}": "W", "\u{1D4B3}": "X", "\u{1D4B4}": "Y", "\u{1D4B5}": "Z" });
           var un = { "\u0301": { text: "\\'", math: "\\acute" }, "\u0300": { text: "\\`", math: "\\grave" }, "\u0308": { text: '\\"', math: "\\ddot" }, "\u0303": { text: "\\~", math: "\\tilde" }, "\u0304": { text: "\\=", math: "\\bar" }, "\u0306": { text: "\\u", math: "\\breve" }, "\u030C": { text: "\\v", math: "\\check" }, "\u0302": { text: "\\^", math: "\\hat" }, "\u0307": { text: "\\.", math: "\\dot" }, "\u030A": { text: "\\r", math: "\\mathring" }, "\u030B": { text: "\\H" }, "\u0327": { text: "\\c" } }, dn = { \u00E1: "a\u0301", \u00E0: "a\u0300", \u00E4: "a\u0308", \u01DF: "a\u0308\u0304", \u00E3: "a\u0303", \u0101: "a\u0304", \u0103: "a\u0306", \u1EAF: "a\u0306\u0301", \u1EB1: "a\u0306\u0300", \u1EB5: "a\u0306\u0303", \u01CE: "a\u030C", \u00E2: "a\u0302", \u1EA5: "a\u0302\u0301", \u1EA7: "a\u0302\u0300", \u1EAB: "a\u0302\u0303", \u0227: "a\u0307", \u01E1: "a\u0307\u0304", \u00E5: "a\u030A", \u01FB: "a\u030A\u0301", \u1E03: "b\u0307", \u0107: "c\u0301", \u010D: "c\u030C", \u0109: "c\u0302", \u010B: "c\u0307", \u010F: "d\u030C", \u1E0B: "d\u0307", \u00E9: "e\u0301", \u00E8: "e\u0300", \u00EB: "e\u0308", \u1EBD: "e\u0303", \u0113: "e\u0304", \u1E17: "e\u0304\u0301", \u1E15: "e\u0304\u0300", \u0115: "e\u0306", \u011B: "e\u030C", \u00EA: "e\u0302", \u1EBF: "e\u0302\u0301", \u1EC1: "e\u0302\u0300", \u1EC5: "e\u0302\u0303", \u0117: "e\u0307", \u1E1F: "f\u0307", \u01F5: "g\u0301", \u1E21: "g\u0304", \u011F: "g\u0306", \u01E7: "g\u030C", \u011D: "g\u0302", \u0121: "g\u0307", \u1E27: "h\u0308", \u021F: "h\u030C", \u0125: "h\u0302", \u1E23: "h\u0307", \u00ED: "i\u0301", \u00EC: "i\u0300", \u00EF: "i\u0308", \u1E2F: "i\u0308\u0301", \u0129: "i\u0303", \u012B: "i\u0304", \u012D: "i\u0306", \u01D0: "i\u030C", \u00EE: "i\u0302", \u01F0: "j\u030C", \u0135: "j\u0302", \u1E31: "k\u0301", \u01E9: "k\u030C", \u013A: "l\u0301", \u013E: "l\u030C", \u1E3F: "m\u0301", \u1E41: "m\u0307", \u0144: "n\u0301", \u01F9: "n\u0300", \u00F1: "n\u0303", \u0148: "n\u030C", \u1E45: "n\u0307", \u00F3: "o\u0301", \u00F2: "o\u0300", \u00F6: "o\u0308", \u022B: "o\u0308\u0304", \u00F5: "o\u0303", \u1E4D: "o\u0303\u0301", \u1E4F: "o\u0303\u0308", \u022D: "o\u0303\u0304", \u014D: "o\u0304", \u1E53: "o\u0304\u0301", \u1E51: "o\u0304\u0300", \u014F: "o\u0306", \u01D2: "o\u030C", \u00F4: "o\u0302", \u1ED1: "o\u0302\u0301", \u1ED3: "o\u0302\u0300", \u1ED7: "o\u0302\u0303", \u022F: "o\u0307", \u0231: "o\u0307\u0304", \u0151: "o\u030B", \u1E55: "p\u0301", \u1E57: "p\u0307", \u0155: "r\u0301", \u0159: "r\u030C", \u1E59: "r\u0307", \u015B: "s\u0301", \u1E65: "s\u0301\u0307", \u0161: "s\u030C", \u1E67: "s\u030C\u0307", \u015D: "s\u0302", \u1E61: "s\u0307", \u1E97: "t\u0308", \u0165: "t\u030C", \u1E6B: "t\u0307", \u00FA: "u\u0301", \u00F9: "u\u0300", \u00FC: "u\u0308", \u01D8: "u\u0308\u0301", \u01DC: "u\u0308\u0300", \u01D6: "u\u0308\u0304", \u01DA: "u\u0308\u030C", \u0169: "u\u0303", \u1E79: "u\u0303\u0301", \u016B: "u\u0304", \u1E7B: "u\u0304\u0308", \u016D: "u\u0306", \u01D4: "u\u030C", \u00FB: "u\u0302", \u016F: "u\u030A", \u0171: "u\u030B", \u1E7D: "v\u0303", \u1E83: "w\u0301", \u1E81: "w\u0300", \u1E85: "w\u0308", \u0175: "w\u0302", \u1E87: "w\u0307", \u1E98: "w\u030A", \u1E8D: "x\u0308", \u1E8B: "x\u0307", \u00FD: "y\u0301", \u1EF3: "y\u0300", \u00FF: "y\u0308", \u1EF9: "y\u0303", \u0233: "y\u0304", \u0177: "y\u0302", \u1E8F: "y\u0307", \u1E99: "y\u030A", \u017A: "z\u0301", \u017E: "z\u030C", \u1E91: "z\u0302", \u017C: "z\u0307", \u00C1: "A\u0301", \u00C0: "A\u0300", \u00C4: "A\u0308", \u01DE: "A\u0308\u0304", \u00C3: "A\u0303", \u0100: "A\u0304", \u0102: "A\u0306", \u1EAE: "A\u0306\u0301", \u1EB0: "A\u0306\u0300", \u1EB4: "A\u0306\u0303", \u01CD: "A\u030C", \u00C2: "A\u0302", \u1EA4: "A\u0302\u0301", \u1EA6: "A\u0302\u0300", \u1EAA: "A\u0302\u0303", \u0226: "A\u0307", \u01E0: "A\u0307\u0304", \u00C5: "A\u030A", \u01FA: "A\u030A\u0301", \u1E02: "B\u0307", \u0106: "C\u0301", \u010C: "C\u030C", \u0108: "C\u0302", \u010A: "C\u0307", \u010E: "D\u030C", \u1E0A: "D\u0307", \u00C9: "E\u0301", \u00C8: "E\u0300", \u00CB: "E\u0308", \u1EBC: "E\u0303", \u0112: "E\u0304", \u1E16: "E\u0304\u0301", \u1E14: "E\u0304\u0300", \u0114: "E\u0306", \u011A: "E\u030C", \u00CA: "E\u0302", \u1EBE: "E\u0302\u0301", \u1EC0: "E\u0302\u0300", \u1EC4: "E\u0302\u0303", \u0116: "E\u0307", \u1E1E: "F\u0307", \u01F4: "G\u0301", \u1E20: "G\u0304", \u011E: "G\u0306", \u01E6: "G\u030C", \u011C: "G\u0302", \u0120: "G\u0307", \u1E26: "H\u0308", \u021E: "H\u030C", \u0124: "H\u0302", \u1E22: "H\u0307", \u00CD: "I\u0301", \u00CC: "I\u0300", \u00CF: "I\u0308", \u1E2E: "I\u0308\u0301", \u0128: "I\u0303", \u012A: "I\u0304", \u012C: "I\u0306", \u01CF: "I\u030C", \u00CE: "I\u0302", \u0130: "I\u0307", \u0134: "J\u0302", \u1E30: "K\u0301", \u01E8: "K\u030C", \u0139: "L\u0301", \u013D: "L\u030C", \u1E3E: "M\u0301", \u1E40: "M\u0307", \u0143: "N\u0301", \u01F8: "N\u0300", \u00D1: "N\u0303", \u0147: "N\u030C", \u1E44: "N\u0307", \u00D3: "O\u0301", \u00D2: "O\u0300", \u00D6: "O\u0308", \u022A: "O\u0308\u0304", \u00D5: "O\u0303", \u1E4C: "O\u0303\u0301", \u1E4E: "O\u0303\u0308", \u022C: "O\u0303\u0304", \u014C: "O\u0304", \u1E52: "O\u0304\u0301", \u1E50: "O\u0304\u0300", \u014E: "O\u0306", \u01D1: "O\u030C", \u00D4: "O\u0302", \u1ED0: "O\u0302\u0301", \u1ED2: "O\u0302\u0300", \u1ED6: "O\u0302\u0303", \u022E: "O\u0307", \u0230: "O\u0307\u0304", \u0150: "O\u030B", \u1E54: "P\u0301", \u1E56: "P\u0307", \u0154: "R\u0301", \u0158: "R\u030C", \u1E58: "R\u0307", \u015A: "S\u0301", \u1E64: "S\u0301\u0307", \u0160: "S\u030C", \u1E66: "S\u030C\u0307", \u015C: "S\u0302", \u1E60: "S\u0307", \u0164: "T\u030C", \u1E6A: "T\u0307", \u00DA: "U\u0301", \u00D9: "U\u0300", \u00DC: "U\u0308", \u01D7: "U\u0308\u0301", \u01DB: "U\u0308\u0300", \u01D5: "U\u0308\u0304", \u01D9: "U\u0308\u030C", \u0168: "U\u0303", \u1E78: "U\u0303\u0301", \u016A: "U\u0304", \u1E7A: "U\u0304\u0308", \u016C: "U\u0306", \u01D3: "U\u030C", \u00DB: "U\u0302", \u016E: "U\u030A", \u0170: "U\u030B", \u1E7C: "V\u0303", \u1E82: "W\u0301", \u1E80: "W\u0300", \u1E84: "W\u0308", \u0174: "W\u0302", \u1E86: "W\u0307", \u1E8C: "X\u0308", \u1E8A: "X\u0307", \u00DD: "Y\u0301", \u1EF2: "Y\u0300", \u0178: "Y\u0308", \u1EF8: "Y\u0303", \u0232: "Y\u0304", \u0176: "Y\u0302", \u1E8E: "Y\u0307", \u0179: "Z\u0301", \u017D: "Z\u030C", \u1E90: "Z\u0302", \u017B: "Z\u0307", \u03AC: "\u03B1\u0301", \u1F70: "\u03B1\u0300", \u1FB1: "\u03B1\u0304", \u1FB0: "\u03B1\u0306", \u03AD: "\u03B5\u0301", \u1F72: "\u03B5\u0300", \u03AE: "\u03B7\u0301", \u1F74: "\u03B7\u0300", \u03AF: "\u03B9\u0301", \u1F76: "\u03B9\u0300", \u03CA: "\u03B9\u0308", \u0390: "\u03B9\u0308\u0301", \u1FD2: "\u03B9\u0308\u0300", \u1FD1: "\u03B9\u0304", \u1FD0: "\u03B9\u0306", \u03CC: "\u03BF\u0301", \u1F78: "\u03BF\u0300", \u03CD: "\u03C5\u0301", \u1F7A: "\u03C5\u0300", \u03CB: "\u03C5\u0308", \u03B0: "\u03C5\u0308\u0301", \u1FE2: "\u03C5\u0308\u0300", \u1FE1: "\u03C5\u0304", \u1FE0: "\u03C5\u0306", \u03CE: "\u03C9\u0301", \u1F7C: "\u03C9\u0300", \u038E: "\u03A5\u0301", \u1FEA: "\u03A5\u0300", \u03AB: "\u03A5\u0308", \u1FE9: "\u03A5\u0304", \u1FE8: "\u03A5\u0306", \u038F: "\u03A9\u0301", \u1FFA: "\u03A9\u0300" };
-          const hn = ["bin", "op", "open", "punct", "rel"], mn = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/, pn = /^ *\\text/;
+          const mn = ["bin", "op", "open", "punct", "rel"], hn = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/, pn = /^ *\\text/;
           class fn {
             constructor(t3, e3, r3 = false) {
               this.mode = "math", this.gullet = new an(t3, e3, this.mode), this.settings = e3, this.isPreamble = r3, this.leftrightDepth = 0, this.prevAtomType = "";
@@ -23310,7 +23322,7 @@ ${t3.join("")}
               let r3, n3 = false;
               if (this.gullet.consumeSpaces(), r3 = t3 || "{" === this.gullet.future().text ? this.parseStringGroup("size", t3) : this.parseRegexGroup(/^[-+]? *(?:$|\d+|\d+\.\d*|\.\d*) *[a-z]{0,2} *$/, "size"), !r3) return null;
               t3 || 0 !== r3.text.length || (r3.text = "0pt", n3 = true);
-              const o2 = mn.exec(r3.text);
+              const o2 = hn.exec(r3.text);
               if (!o2) throw new e2("Invalid size: '" + r3.text + "'", r3);
               const i2 = { number: +(o2[1] + o2[2]), unit: o2[3] };
               if (!Tt(i2)) throw new e2("Invalid unit: '" + i2.unit + "'", r3);
@@ -23374,7 +23386,7 @@ ${t3.join("")}
               let o2;
               if (n3 && (r3 = r3.substring(0, n3.index), "i" === r3 ? r3 = "\u0131" : "j" === r3 && (r3 = "\u0237")), P[this.mode][r3]) {
                 let e3 = P[this.mode][r3].group;
-                "bin" !== e3 || !hn.includes(this.prevAtomType) && "" !== this.prevAtomType || (e3 = "open");
+                "bin" !== e3 || !mn.includes(this.prevAtomType) && "" !== this.prevAtomType || (e3 = "open");
                 const n4 = zt.range(t3);
                 let i2;
                 if (Object.prototype.hasOwnProperty.call(M, e3)) {
@@ -23555,7 +23567,7 @@ ${t3.join("")}
             throw new e2("Temml doesn't work in quirks mode.");
           });
           const Nn = function(t3, r3) {
-            const n3 = new h(r3);
+            const n3 = new m(r3);
             try {
               const e3 = gn(t3, n3);
               return vt(e3, t3, new bn({ level: n3.displayMode ? Gt : Vt, maxSize: n3.maxSize }), n3);
@@ -23579,13 +23591,13 @@ ${t3.join("")}
               return "ams" === t4 ? Cn : "all" === t4 ? An["("].concat(An.$).concat(Cn) : En;
             })(r3.fences) : r3.delimiters = r3.delimiters || En, r3.ignoredTags = r3.ignoredTags || ["script", "noscript", "style", "textarea", "pre", "code", "option"], r3.ignoredClasses = r3.ignoredClasses || [], r3.errorCallback = r3.errorCallback || console.error, r3.macros = r3.macros || {}, Tn(t3, r3), vn(t3);
           }, postProcess: vn, ParseError: e2, definePreamble: function(t3, e3) {
-            const r3 = new h(e3);
+            const r3 = new m(e3);
             if (r3.macros = {}, !("string" == typeof t3 || t3 instanceof String)) throw new TypeError("Temml can only parse string typed expression");
             const n3 = new fn(t3, r3, true);
             delete n3.gullet.macros.current["\\df@tag"];
             return n3.parse();
           }, __parse: function(t3, e3) {
-            const r3 = new h(e3);
+            const r3 = new m(e3);
             return gn(t3, r3);
           }, __renderToMathMLTree: Nn, __defineSymbol: F, __defineMacro: Zt };
           t2.exports = qn;
