@@ -2,11 +2,14 @@ name: Sync upstream
 
 "on":
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/sync-upstream.yml]
   schedule:
     - cron: "17 0 * * *"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-upstream
@@ -20,22 +23,21 @@ env:
   TEST_TZ: America/Los_Angeles
 
 jobs:
-  sync:
-    name: Merge upstream and publish tag
-    runs-on: macos-latest
-    timeout-minutes: 45
-
+  check:
+    name: Check for upstream changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has_update: ${{ steps.upstream.outputs.has_update }}
+      upstream_sha: ${{ steps.upstream.outputs.sha }}
+      fork_sha: ${{ steps.upstream.outputs.fork_sha }}
     steps:
       - name: Checkout fork
         uses: actions/checkout@v4
         with:
           ref: ${{ env.TARGET_BRANCH }}
           fetch-depth: 0
-
-      - name: Configure Git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          persist-credentials: false
 
       - name: Fetch upstream
         id: upstream
@@ -44,6 +46,7 @@ jobs:
           git fetch --no-tags upstream "${UPSTREAM_BRANCH}"
           upstream_sha="$(git rev-parse FETCH_HEAD)"
           echo "sha=${upstream_sha}" >> "$GITHUB_OUTPUT"
+          echo "fork_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
           if git merge-base --is-ancestor "${upstream_sha}" HEAD; then
             echo "has_update=false" >> "$GITHUB_OUTPUT"
@@ -52,10 +55,33 @@ jobs:
             echo "has_update=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Merge upstream
-        if: steps.upstream.outputs.has_update == 'true'
+  sync:
+    name: Merge upstream and publish tag
+    needs: check
+    if: needs.check.outputs.has_update == 'true'
+    # Hosted macOS arm64 capacity has caused jobs to be cancelled before checkout.
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout fork snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.check.outputs.fork_sha }}
+          fetch-depth: 0
+
+      - name: Configure Git
         run: |
-          if ! git merge --no-edit --no-ff "${{ steps.upstream.outputs.sha }}"; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge upstream
+        env:
+          UPSTREAM_SHA: ${{ needs.check.outputs.upstream_sha }}
+        run: |
+          git fetch --no-tags "https://github.com/${UPSTREAM_REPOSITORY}.git" "${UPSTREAM_SHA}"
+          if ! git merge --no-edit --no-ff "${UPSTREAM_SHA}"; then
             conflicts="$(git diff --name-only --diff-filter=U)"
             if [ "${conflicts}" != "package-lock.json" ]; then
               echo "Upstream merge failed; manual resolution is required." >&2
@@ -69,14 +95,12 @@ jobs:
           fi
 
       - name: Set up Node
-        if: steps.upstream.outputs.has_update == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
 
       - name: Read upstream version
-        if: steps.upstream.outputs.has_update == 'true'
         id: version
         run: |
           version="$(node -p "require('./package.json').version")"
@@ -88,23 +112,19 @@ jobs:
           echo "tag=${version}" >> "$GITHUB_OUTPUT"
 
       - name: Refresh lockfile and Swift extractor
-        if: steps.upstream.outputs.has_update == 'true'
         run: |
           npm install --package-lock-only --ignore-scripts
           swift/Scripts/update-defuddle-resource.sh
 
       - name: Test JavaScript package
-        if: steps.upstream.outputs.has_update == 'true'
         run: npm test
         env:
           TZ: ${{ env.TEST_TZ }}
 
       - name: Test Swift package
-        if: steps.upstream.outputs.has_update == 'true'
-        run: swift test
+        run: swift test --scratch-path "$RUNNER_TEMP/obsidian-clipper-swift-build"
 
       - name: Commit generated changes
-        if: steps.upstream.outputs.has_update == 'true'
         run: |
           git add package-lock.json swift/Sources/ObsidianClipper/Resources/obsidian-clipper-extractor.js
           if git diff --cached --quiet; then
@@ -114,7 +134,6 @@ jobs:
           fi
 
       - name: Tag integrated version
-        if: steps.upstream.outputs.has_update == 'true'
         id: tag
         run: |
           tag="${{ steps.version.outputs.tag }}"
@@ -127,7 +146,6 @@ jobs:
           fi
 
       - name: Push fork update
-        if: steps.upstream.outputs.has_update == 'true'
         run: |
           git push origin "HEAD:${TARGET_BRANCH}"
           if [ "${{ steps.tag.outputs.created }}" = "true" ]; then
@@ -135,10 +153,8 @@ jobs:
           fi
 
       - name: Summary
+        env:
+          UPSTREAM_SHA: ${{ needs.check.outputs.upstream_sha }}
         run: |
-          if [ "${{ steps.upstream.outputs.has_update }}" = "true" ]; then
-            echo "Merged upstream ${UPSTREAM_REPOSITORY}@${{ steps.upstream.outputs.sha }}."
-            echo "Published integrated version tag ${{ steps.version.outputs.tag }} when it did not already exist."
-          else
-            echo "No upstream changes were found."
-          fi
+          echo "Merged upstream ${UPSTREAM_REPOSITORY}@${UPSTREAM_SHA}."
+          echo "Published integrated version tag ${{ steps.version.outputs.tag }} when it did not already exist."
